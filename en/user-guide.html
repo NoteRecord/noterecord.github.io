@@ -26,6 +26,81 @@
 </style>
 </head>
 <body>
+<style>
+.nr-ust{--nz:#fff;--nz2:#f3f7fc;--ny:#12213a;--ns:#4d5a70;--na:#013678;--nau:#fff;--nc:#dde6f2;
+position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--nz) 92%,transparent);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+@media (prefers-color-scheme:dark){.nr-ust{--nz:#0f1724;--nz2:#152033;--ny:#e8eef7;--ns:#a9b8cc;--na:#6cc4ee;--nau:#08203a;--nc:#26354d}}
+.nr-ust *{box-sizing:border-box}
+.nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
+.nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
+.nr-marka{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-weight:700;font-size:1.15rem;color:var(--ny);text-decoration:none;margin-right:auto}
+.nr-marka img{width:36px;height:36px;border-radius:8px;flex:0 0 auto;display:block}
+.nr-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-dil{flex:0 0 auto;display:flex;border:1px solid var(--nc);border-radius:999px;overflow:hidden}
+.nr-dil a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;color:var(--ns);text-decoration:none}
+.nr-dil a[aria-current="true"]{background:var(--na);color:var(--nau)}
+.nr-menu-dugme{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--nc);border-radius:10px;background:transparent;color:var(--ny);cursor:pointer}
+.nr-ust ul{list-style:none;margin:0;padding:0}
+#nr-menu{position:absolute;left:0;right:0;top:60px;background:var(--nz);border-bottom:1px solid var(--nc);display:none;padding:8px 20px 16px}
+#nr-menu.acik{display:block}
+#nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
+#nr-menu li:last-child a{border-bottom:0}
+#nr-menu a[aria-current="page"]{color:var(--na);font-weight:700}
+.nr-ust :focus-visible{outline:3px solid var(--na);outline-offset:2px;border-radius:6px}
+@media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
+@media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
+#nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
+[id]{scroll-margin-top:72px}
+</style>
+<header class="nr-ust" data-dil="en" data-sabit-dil="en"><div class="nr-kap">
+<a class="nr-marka" href="../index.html?lang=en" data-href-tr="../index.html?lang=tr" data-href-en="../index.html?lang=en" aria-label="NoteRecord"><img src="../assets/logo.png" alt="" width="36" height="36"><span class="nr-ad">NoteRecord</span></a>
+<nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu"><ul id="nr-menu">
+<li><a href="../index.html?lang=en#ozellikler" data-href-tr="../index.html?lang=tr#ozellikler" data-href-en="../index.html?lang=en#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a></li>
+<li><a href="../index.html?lang=en#ekranlar" data-href-tr="../index.html?lang=tr#ekranlar" data-href-en="../index.html?lang=en#ekranlar"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></a></li>
+<li><a href="../index.html?lang=en#nasil" data-href-tr="../index.html?lang=tr#nasil" data-href-en="../index.html?lang=en#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a></li>
+<li><a href="../index.html?lang=en#sss" data-href-tr="../index.html?lang=tr#sss" data-href-en="../index.html?lang=en#sss"><span lang="tr">SSS</span><span lang="en">FAQ</span></a></li>
+<li><a href="../index.html?lang=en#iletisim" data-href-tr="../index.html?lang=tr#iletisim" data-href-en="../index.html?lang=en#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
+<li><a href="../en/user-guide.html" data-href-tr="../kullanim-kilavuzu.html" data-href-en="../en/user-guide.html" aria-current="page"><span lang="tr">Kılavuz</span><span lang="en">Guide</span></a></li>
+<li><a href="../gizlilik-politikasi.html#en" data-href-tr="../gizlilik-politikasi.html#tr" data-href-en="../gizlilik-politikasi.html#en"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></li>
+<li><a href="../kullanim-kosullari.html#en" data-href-tr="../kullanim-kosullari.html#tr" data-href-en="../kullanim-kosullari.html#en"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a></li>
+</ul></nav>
+<div class="nr-dil" role="group" aria-label="Dil / Language"><a href="../kullanim-kilavuzu.html" data-dil-sec="tr" lang="tr" aria-label="Türkçe">TR</a><a href="user-guide.html" data-dil-sec="en" lang="en" aria-label="English">EN</a></div>
+<button class="nr-menu-dugme" type="button" aria-expanded="false" aria-controls="nr-menu" aria-label="Menüyü aç"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<script>
+(function () {
+  var u = document.querySelector('.nr-ust'), sabit = u.getAttribute('data-sabit-dil');
+  var menu = document.getElementById('nr-menu'), dugme = u.querySelector('.nr-menu-dugme');
+  function etiket() {
+    var tr = u.getAttribute('data-dil') === 'tr', acik = menu.classList.contains('acik');
+    dugme.setAttribute('aria-label', acik ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu'));
+  }
+  function ayarla(d) {
+    u.setAttribute('data-dil', d);
+    u.querySelectorAll('[data-href-' + d + ']').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-' + d)); });
+    u.querySelectorAll('[data-aria-' + d + ']').forEach(function (a) { a.setAttribute('aria-label', a.getAttribute('data-aria-' + d)); });
+    u.querySelectorAll('[data-dil-sec]').forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('data-dil-sec') === d)); });
+    etiket();
+  }
+  function adrestenDil() { return location.hash === '#en' ? 'en' : 'tr'; }
+  ayarla(sabit || adrestenDil());
+  if (!sabit) window.addEventListener('hashchange', function () { ayarla(adrestenDil()); });
+  u.querySelectorAll('[data-dil-sec]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('noterecord-dil', a.getAttribute('data-dil-sec')); } catch (h) {} });
+  });
+  function kapat() { menu.classList.remove('acik'); dugme.setAttribute('aria-expanded', 'false'); etiket(); }
+  dugme.addEventListener('click', function () {
+    var acik = menu.classList.toggle('acik');
+    dugme.setAttribute('aria-expanded', String(acik)); etiket();
+    if (acik) { var ilk = menu.querySelector('a'); if (ilk) ilk.focus(); }
+  });
+  menu.addEventListener('click', function (o) { if (o.target.closest('a')) kapat(); });
+  document.addEventListener('keydown', function (o) {
+    if (o.key === 'Escape' && menu.classList.contains('acik')) { kapat(); dugme.focus(); }
+  });
+})();
+</script>
 <main>
 
 <h1>NoteRecord User Guide</h1>
@@ -112,7 +187,7 @@
   <li><strong>Adding something shared with you:</strong> When a list or note is shared from another app (e.g. WhatsApp), pick the NoteRecord entry in the share menu (it is labelled “Add to NoteRecord”). Or copy the message and tap <strong>⚙ Settings → Notes and backup → Add copied list</strong> in NoteRecord. What will be added (a new list, items for an existing list, an appointment or a note) is shown and you are asked <strong>Add to NoteRecord?</strong>; tap <strong>Add</strong> to add it or <strong>Cancel</strong> to drop it.</li>
   <li><strong>Note Flight game:</strong> The <strong>Note Flight game</strong>, opened with the game controller icon at the top right, is a small game; tap the screen to fly the note between the pencils. It uses no credits.</li>
   <li><strong>Rate the app:</strong> <strong>⚙ Settings → Rate the app</strong> opens the Google Play page. After a few days of use, the app may also rarely (at most every two months) show Google’s rating window after a successful entry; rating is optional and does not earn credits.</li>
-  <li><strong>Help and documents:</strong> <strong>⚙ Settings → Help and documents</strong> opens this user guide and the privacy policy. The app version is shown at the very bottom of the screen (e.g. “Version 1.3.4”).</li>
+  <li><strong>Help and documents:</strong> <strong>⚙ Settings → Help and documents</strong> opens this user guide and the privacy policy. The app version is shown at the very bottom of the screen (e.g. “Version 1.3.5”).</li>
 </ul>
 
 <h2>Saying the command explicitly: “Take a note”, “Create an appointment”</h2>
@@ -181,7 +256,7 @@
   <li><strong>Listening environment:</strong> the screen opens with <strong>Meeting room</strong> and amplification <strong>Auto</strong> selected (your choice is remembered). The people icon in the top bar switches between <strong>Meeting room</strong> and <strong>Close-up speech</strong>; each tap on the <strong>Auto / 4x / 2x</strong> button next to it moves to the next amplification level (also while listening; it is dimmed in Close-up speech). Meeting room amplifies a speaker 2–3 m away across the table; a <strong>Meeting mode</strong> label and a sound level bar appear at the top. Android 13 or later is required: on older phones the icon is dimmed and tapping it explains why and gives a tip (place the phone in the middle of the table near the speakers, keep the case off the microphone, then tidy the note with <strong>Clean up</strong>). If the level bar moves but nothing is written for 10 seconds, a short note below the bar says so. When you stop, the app waits up to 2 seconds for the last word.</li>
   <li>Choose the spoken language in the <strong>Speech language</strong> box at the top (your choice is remembered).</li>
   <li>Tap the microphone. What is said is written down sentence by sentence in that language, without translation.</li>
-  <li>Tap stop when done; everything is saved as one voice note and can be shared. As on the home screen, you can also <strong>hold</strong> the microphone and speak; it is saved when you lift your finger. Because lessons and meetings have natural pauses, the stop reminder does not apply here; recording continues until you stop it.</li>
+  <li>Tap stop when done; everything is saved as one voice note and can be shared. As on the home screen, you can also <strong>hold</strong> the microphone and speak; it is saved when you lift your finger. While listening, a bubble appears above the microphone. Because lessons and meetings have natural pauses, the stop reminder does not apply here; recording continues until you stop it.</li>
   <li><strong>Automatic punctuation:</strong> Voice notes on the home screen are punctuated with the same rules. Every finished sentence starts with a capital letter and ends with a full stop. In Turkish, a sentence ending in a question particle (mi, mı, mu, mü, “mısınız” etc.) gets a “?”; in English, a sentence starting with words like what, how, do or is gets a “?”. In Turkish, a long line is split with a full stop at strong sentence-ending verbs such as “gerekmektedir”, “alınmıştır”, “geliyor” or “gitti”, after words such as “gerekir” or “sorulur”, and before sentence-starting words such as “kısacası”, “acaba” or “bu yüzden”. A full stop is also added before words such as “peki” and “örneğin”. Sentences with question words such as “ne zaman”, “nasıl” or “neden” get a “?”. A comma is added before “ancak”, “fakat”, “ama” and “çünkü”; adjectives such as “inanılmaz bir” do not end a sentence. Verbs that speech recognition capitalises mid-sentence (“Tanıyor”) are lowercased. In English, a comma is added before “but” and “so”, a full stop goes before words such as “also”, “for example”, “honestly” and “in short”, followed by a comma (“Also, it is…”), and “however” gets commas around it. In German (following Duden and the official rules), a comma goes before words such as aber, sondern, dass, weil, ob and wenn and before “um/ohne … zu”; a sentence starting with a question word or a verb gets a “?”. In Russian (official rules, gramota.ru), a comma goes before а, но, что, чтобы, если, когда, который, потому что and так как; a sentence starting with a question word, or whose second word is “ли”, gets a “?”. In French (OQLF), a comma goes before mais, car and cependant; a sentence starting with a question word, “est-ce que” or an inverted verb (“viens-tu”) gets a “?”. In Arabic, “،” is added after a vocative (“يا أحمد،”), “نعم” and “والله”; a sentence starting with هل, متى, كيف, لماذا and similar words gets “؟”. Based on test texts read aloud on the phone, long lines are also split into new sentences: in German before “nein”, before pronoun and verb pairs such as “ich glaube / wir müssen”, before direct questions such as “wann treffen wir” and verb-first questions such as “kannst du”; in French before “néanmoins” and “est-ce que”, before inverted questions and before “je pense”; in Russian before pronouns and question words that speech recognition capitalises (“Я думаю”). In Spanish (“¿…?”) and Italian no official source could be read, so only established usage is applied: a comma before “pero / ma” in long sentences, a full stop before “sin embargo / comunque”, and “creo que / penso che” starts a new sentence. In Arabic, “،” is added before “لكن”; “هل”, “نعم”, “يا” and “أعتقد” start a new sentence. This is a rule-based system: most commas are not added, and some sentence ends may be missed or placed wrongly; edit the note if needed.</li>
   <li>The text stays on the screen. Open, read, share or delete earlier notes with the <strong>Saved notes</strong> (clock icon) button at the top.</li>
   <li><strong>Distant voices:</strong> The phone’s speech recognition is tuned for speech close to the phone; speech from a TV or from across a meeting room may be hard to transcribe or not appear at all. Place the phone in the middle of the table with the screen facing up; keep speakers close; for best results use a wired or Bluetooth external microphone (Android uses it automatically). This tip is shown on screen before listening starts. For distant speakers across the table, you can use <strong>Meeting room</strong> at the top of the screen (the default).</li>

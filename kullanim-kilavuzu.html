@@ -27,6 +27,81 @@
 </style>
 </head>
 <body>
+<style>
+.nr-ust{--nz:#fff;--nz2:#f3f7fc;--ny:#12213a;--ns:#4d5a70;--na:#013678;--nau:#fff;--nc:#dde6f2;
+position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--nz) 92%,transparent);backdrop-filter:blur(8px);
+border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+@media (prefers-color-scheme:dark){.nr-ust{--nz:#0f1724;--nz2:#152033;--ny:#e8eef7;--ns:#a9b8cc;--na:#6cc4ee;--nau:#08203a;--nc:#26354d}}
+.nr-ust *{box-sizing:border-box}
+.nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
+.nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
+.nr-marka{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-weight:700;font-size:1.15rem;color:var(--ny);text-decoration:none;margin-right:auto}
+.nr-marka img{width:36px;height:36px;border-radius:8px;flex:0 0 auto;display:block}
+.nr-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-dil{flex:0 0 auto;display:flex;border:1px solid var(--nc);border-radius:999px;overflow:hidden}
+.nr-dil a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;color:var(--ns);text-decoration:none}
+.nr-dil a[aria-current="true"]{background:var(--na);color:var(--nau)}
+.nr-menu-dugme{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--nc);border-radius:10px;background:transparent;color:var(--ny);cursor:pointer}
+.nr-ust ul{list-style:none;margin:0;padding:0}
+#nr-menu{position:absolute;left:0;right:0;top:60px;background:var(--nz);border-bottom:1px solid var(--nc);display:none;padding:8px 20px 16px}
+#nr-menu.acik{display:block}
+#nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
+#nr-menu li:last-child a{border-bottom:0}
+#nr-menu a[aria-current="page"]{color:var(--na);font-weight:700}
+.nr-ust :focus-visible{outline:3px solid var(--na);outline-offset:2px;border-radius:6px}
+@media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
+@media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
+#nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
+[id]{scroll-margin-top:72px}
+</style>
+<header class="nr-ust" data-dil="tr" data-sabit-dil="tr"><div class="nr-kap">
+<a class="nr-marka" href="index.html?lang=tr" data-href-tr="index.html?lang=tr" data-href-en="index.html?lang=en" aria-label="NoteRecord"><img src="assets/logo.png" alt="" width="36" height="36"><span class="nr-ad">NoteRecord</span></a>
+<nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu"><ul id="nr-menu">
+<li><a href="index.html?lang=tr#ozellikler" data-href-tr="index.html?lang=tr#ozellikler" data-href-en="index.html?lang=en#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a></li>
+<li><a href="index.html?lang=tr#ekranlar" data-href-tr="index.html?lang=tr#ekranlar" data-href-en="index.html?lang=en#ekranlar"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></a></li>
+<li><a href="index.html?lang=tr#nasil" data-href-tr="index.html?lang=tr#nasil" data-href-en="index.html?lang=en#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a></li>
+<li><a href="index.html?lang=tr#sss" data-href-tr="index.html?lang=tr#sss" data-href-en="index.html?lang=en#sss"><span lang="tr">SSS</span><span lang="en">FAQ</span></a></li>
+<li><a href="index.html?lang=tr#iletisim" data-href-tr="index.html?lang=tr#iletisim" data-href-en="index.html?lang=en#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
+<li><a href="kullanim-kilavuzu.html" data-href-tr="kullanim-kilavuzu.html" data-href-en="en/user-guide.html" aria-current="page"><span lang="tr">Kılavuz</span><span lang="en">Guide</span></a></li>
+<li><a href="gizlilik-politikasi.html#tr" data-href-tr="gizlilik-politikasi.html#tr" data-href-en="gizlilik-politikasi.html#en"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></li>
+<li><a href="kullanim-kosullari.html#tr" data-href-tr="kullanim-kosullari.html#tr" data-href-en="kullanim-kosullari.html#en"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a></li>
+</ul></nav>
+<div class="nr-dil" role="group" aria-label="Dil / Language"><a href="kullanim-kilavuzu.html" data-dil-sec="tr" lang="tr" aria-label="Türkçe">TR</a><a href="en/user-guide.html" data-dil-sec="en" lang="en" aria-label="English">EN</a></div>
+<button class="nr-menu-dugme" type="button" aria-expanded="false" aria-controls="nr-menu" aria-label="Menüyü aç"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<script>
+(function () {
+  var u = document.querySelector('.nr-ust'), sabit = u.getAttribute('data-sabit-dil');
+  var menu = document.getElementById('nr-menu'), dugme = u.querySelector('.nr-menu-dugme');
+  function etiket() {
+    var tr = u.getAttribute('data-dil') === 'tr', acik = menu.classList.contains('acik');
+    dugme.setAttribute('aria-label', acik ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu'));
+  }
+  function ayarla(d) {
+    u.setAttribute('data-dil', d);
+    u.querySelectorAll('[data-href-' + d + ']').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-' + d)); });
+    u.querySelectorAll('[data-aria-' + d + ']').forEach(function (a) { a.setAttribute('aria-label', a.getAttribute('data-aria-' + d)); });
+    u.querySelectorAll('[data-dil-sec]').forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('data-dil-sec') === d)); });
+    etiket();
+  }
+  function adrestenDil() { return location.hash === '#en' ? 'en' : 'tr'; }
+  ayarla(sabit || adrestenDil());
+  if (!sabit) window.addEventListener('hashchange', function () { ayarla(adrestenDil()); });
+  u.querySelectorAll('[data-dil-sec]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('noterecord-dil', a.getAttribute('data-dil-sec')); } catch (h) {} });
+  });
+  function kapat() { menu.classList.remove('acik'); dugme.setAttribute('aria-expanded', 'false'); etiket(); }
+  dugme.addEventListener('click', function () {
+    var acik = menu.classList.toggle('acik');
+    dugme.setAttribute('aria-expanded', String(acik)); etiket();
+    if (acik) { var ilk = menu.querySelector('a'); if (ilk) ilk.focus(); }
+  });
+  menu.addEventListener('click', function (o) { if (o.target.closest('a')) kapat(); });
+  document.addEventListener('keydown', function (o) {
+    if (o.key === 'Escape' && menu.classList.contains('acik')) { kapat(); dugme.focus(); }
+  });
+})();
+</script>
 <main>
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
@@ -81,7 +156,7 @@
   <li><strong>Dinleme ortamı:</strong> Ekran <strong>Toplantı odası</strong> ve ses yükseltme <strong>Oto</strong> seçili açılır (seçiminiz hatırlanır). Üst çubuktaki kişiler simgesi <strong>Toplantı odası</strong> ile <strong>Yakın konuşma</strong> arasında geçer; yanındaki <strong>Oto / 4x / 2x</strong> düğmesine her dokunuşta ses yükseltme sıradakine geçer (dinlerken de; Yakın konuşmada soluk görünür). Toplantı odası, masadaki 2–3 m uzaktaki konuşmacının sesini telefonda yükseltir; üstte <strong>Toplantı modu</strong> etiketi ve ses çubuğu görünür. Android 13 ve üstü gerekir: daha eski telefonlarda simge soluk görünür, dokununca nedenini ve ipucunu yazar (telefonu masanın ortasına, konuşanlara yakın koyun, kılıf mikrofonu kapatmasın; kayıttan sonra notu <strong>Temize çek</strong> ile düzenleyin). Ses çubuğu hareket ettiği hâlde 10 saniye boyunca hiçbir şey yazılmazsa çubuğun altında bunu anlatan kısa bir not çıkar. Durdurunca son kelimenin yazılması için uygulama en çok 2 saniye bekler.</li>
   <li>Üstteki <strong>Konuşma dili</strong> kutusundan konuşulan dili seçin (seçiminiz hatırlanır).</li>
   <li>Mikrofona dokunun. Konuşulanlar çevrilmeden, cümle cümle o dilde yazıya dökülür.</li>
-  <li>Bitince durdur’a basın; hepsi tek bir sesli not olarak kaydedilir ve paylaşılabilir. Ana ekrandaki gibi mikrofonu <strong>basılı tutup</strong> da konuşabilirsiniz; parmağınızı kaldırınca kaydedilir. Derste ve toplantıda doğal duraklamalar olduğu için burada durdur hatırlatması çalışmaz; kayıt siz durdurana kadar sürer.</li>
+  <li>Bitince durdur’a basın; hepsi tek bir sesli not olarak kaydedilir ve paylaşılabilir. Ana ekrandaki gibi mikrofonu <strong>basılı tutup</strong> da konuşabilirsiniz; parmağınızı kaldırınca kaydedilir. Dinlerken mikrofonun üstünde baloncuk çıkar. Derste ve toplantıda doğal duraklamalar olduğu için burada durdur hatırlatması çalışmaz; kayıt siz durdurana kadar sürer.</li>
   <li><strong>Otomatik noktalama:</strong> Ana ekrandaki sesli notlar da aynı kurallarla noktalanır. Kesinleşen her cümle büyük harfle başlar ve sonuna nokta konur. Türkçede soru ekiyle (mi, mı, mu, mü, “mısınız” vb.) biten cümle “?” alır; İngilizcede what, how, do, is gibi sözcüklerle başlayan cümle “?” alır. Türkçede uzun bir satır, “gerekmektedir”, “alınmıştır”, “geliyor”, “gitti” gibi güçlü cümle sonu fiillerinde, “gerekir”, “sorulur” gibi sözlerden sonra ve “kısacası”, “acaba”, “bu yüzden” gibi yeni cümle başlatan sözlerden önce nokta ile bölünür. “peki”, “örneğin” gibi sözlerden önce de nokta konur. “ne zaman”, “nasıl”, “neden” gibi soru sözlü cümleler “?” alır. “ancak”, “fakat”, “ama”, “çünkü” önüne ve iş sırası söylerken “akşam”, “ardından” gibi sözlerin önüne virgül konur (“çiçekleri sula, akşam annemi ziyaret et”); “inanılmaz bir” gibi sıfatlar cümleyi bitirmez. Ses tanımanın cümle ortasında büyük harfle yazdığı fiiller (“Tanıyor”) küçültülür. İngilizcede “but” ve “so” önüne virgül konur; “also”, “for example”, “honestly”, “in short” gibi sözlerden önce nokta, sonra virgül gelir (“Also, it is…”); “however” virgüllerle ayrılır. Almancada (Duden ve resmî kurallara göre) aber, sondern, dass, weil, ob, wenn gibi sözlerin ve “um/ohne … zu”nun önüne virgül konur; soru sözüyle ya da fiille başlayan cümle “?” alır. Rusçada (resmî kurallar, gramota.ru) а, но, что, чтобы, если, когда, который, потому что, так как önüne virgül konur; soru sözüyle başlayan ya da ikinci sözü “ли” olan cümle “?” alır. Fransızcada (OQLF) mais, car, cependant önüne virgül konur; soru sözü, “est-ce que” ya da devrik fiille (“viens-tu”) başlayan cümle “?” alır. Arapçada nida (“يا أحمد،”), “نعم،” ve “والله،” sonrasına “،” konur; هل, متى, كيف, لماذا gibi sözlerle başlayan cümle “؟” alır. Uzun satırlar, telefonda okutulan deneme metinlerine göre şu yerlerden de yeni cümleye bölünür: Almancada “nein”den, “ich glaube / wir müssen” gibi zamir ve fiil ikilisinden, “wann treffen wir” gibi doğrudan sorudan ve “kannst du” gibi fiille başlayan sorudan önce; Fransızcada “néanmoins” ve “est-ce que”dan, devrik sorudan ve “je pense” ikilisinden önce; Rusçada ses tanımanın büyük harfle yazdığı zamir ve soru sözlerinden (“Я думаю”) önce. İspanyolcada (“¿…?”) ve İtalyancada resmî kaynak okunamadığı için yalnız yerleşik kullanımlar uygulanır: uzun cümlede “pero / ma” önüne virgül, “sin embargo / comunque” önüne nokta, “creo que / penso che” yeni cümle. Arapçada “لكن” önüne “،” konur; “هل”, “نعم”, “يا” ve “أعتقد” yeni cümle başlatır. Bu bir kural sistemidir: virgüller çoğunlukla konmaz, bazı cümle sonları kaçabilir ya da yanlış yerde olabilir; gerekirse notu düzenleyin.</li>
   <li>Metin ekranda kalır. Önceki kayıtları üstteki <strong>Kayıtlar</strong> (saat simgesi) düğmesiyle açıp okuyabilir, paylaşabilir veya silebilirsiniz.</li>
   <li><strong>Uzaktaki sesler:</strong> Telefonun konuşma tanıma hizmeti telefona yakın konuşmaya ayarlıdır; televizyondaki ya da toplantı odasında uzaktaki konuşmalar zor ya da hiç yazılmayabilir. Telefonu masanın ortasına, ekranı yukarı bakacak biçimde koyun; konuşanlar yakın olsun; en iyi sonuç için kablolu ya da Bluetooth harici mikrofon kullanın (Android harici mikrofonu kendiliğinden kullanır). Ekranda dinleme başlamadan önce bu ipucu görünür. Masadaki uzak konuşmacılar için ekranın üstündeki <strong>Toplantı odası</strong> seçimi (varsayılan) kullanılabilir.</li>
@@ -220,7 +295,7 @@ yalnızca o telefonda kalır ve sonraki kullanımlarda o dille çeviri <strong>i
   <li><strong>Gelen paylaşımı eklemek:</strong> Başka bir uygulamada (ör. WhatsApp) liste ya da notu paylaşırken paylaşım menüsünden <strong>NoteRecord’a ekle</strong>’yi seçin. Ya da mesajı kopyalayıp NoteRecord’da <strong>⚙ Ayarlar → Notlar ve yedekleme → Kopyalanan listeyi ekle</strong>’ye dokunun. Ne ekleneceği (yeni liste, mevcut listeye maddeler, randevu ya da not) gösterilir ve <strong>NoteRecord’a eklensin mi?</strong> diye sorulur; <strong>Ekle</strong>’ye basarsanız eklenir, <strong>Vazgeç</strong> ile vazgeçersiniz.</li>
   <li><strong>Not Uçuşu oyunu:</strong> Sağ üstteki oyun kolu simgesiyle açılan <strong>Not Uçuşu oyunu</strong> küçük bir oyundur; notu kalemlerin arasından geçirmek için ekrana dokunun. Kullanım hakkı harcamaz.</li>
   <li><strong>Uygulamayı değerlendir:</strong> <strong>⚙ Ayarlar → Uygulamayı değerlendir</strong> Google Play sayfasını açar. Uygulama, birkaç gün kullandıktan sonra başarılı bir kaydın ardından nadiren (en çok iki ayda bir) Google’ın puan penceresini de gösterebilir; puan vermek isteğe bağlıdır ve hak kazandırmaz.</li>
-  <li><strong>Yardım ve belgeler:</strong> <strong>⚙ Ayarlar → Yardım ve belgeler</strong> bu kullanım kılavuzunu ve gizlilik politikasını açar. Ekranın en altında uygulamanın sürümü yazar (ör. “Sürüm 1.3.4”).</li>
+  <li><strong>Yardım ve belgeler:</strong> <strong>⚙ Ayarlar → Yardım ve belgeler</strong> bu kullanım kılavuzunu ve gizlilik politikasını açar. Ekranın en altında uygulamanın sürümü yazar (ör. “Sürüm 1.3.5”).</li>
 </ul>
 
 <h2>Komutu açıkça söyleme:“Not al”, “Randevu oluştur”</h2>
