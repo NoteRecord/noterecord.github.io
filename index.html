@@ -61,6 +61,22 @@ nav ul{list-style:none;margin:0;padding:0}
 #menu a{display:block;padding:12px 4px;color:var(--yazi);text-decoration:none;font-weight:500;border-bottom:1px solid var(--cizgi)}
 #menu li:last-child a{border-bottom:0}
 @media (min-width:1120px){.menu-dugme{display:none}#menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}#menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#menu a:hover{background:var(--zemin2)}.ust{gap:16px}}
+/* 1.3.7 (kullanıcı isteği): üst menü, altındaki kapak şeridinin lacivertinde; üzerine
+   gelince ve bulunulan sayfada belirgin açık mavi vurgu ve alt çizgi. Açık ve koyu temada aynı. */
+header{background:#0B2552;border-bottom:1px solid #1d3d73;backdrop-filter:none}
+header .marka,header .menu-dugme,#menu a{color:#EAF2FC}
+.dil{border-color:rgba(234,242,252,.35)}
+.dil button{color:#C9D4E6;transition:background-color .15s,color .15s}
+.dil button:hover{background:rgba(31,177,227,.2);color:#fff}
+.dil button[aria-pressed="true"]{background:#1FB1E3;color:#0B2552}
+.menu-dugme{border-color:rgba(234,242,252,.35)}
+.menu-dugme:hover{background:rgba(31,177,227,.2)}
+#menu{background:#0B2552;border-bottom-color:#1d3d73}
+#menu a{border-bottom-color:rgba(234,242,252,.12);transition:background-color .15s,color .15s,box-shadow .15s}
+#menu a:hover,#menu a:focus-visible,#menu a[aria-current]{background:rgba(31,177,227,.2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+header :focus-visible{outline-color:#5FD0F5}
+@media (min-width:1120px){#menu{background:transparent}}
+@media (prefers-reduced-motion:reduce){.dil button,#menu a{transition:none}}
 /* Düğmeler */
 .dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
 .dugme.ana{background:var(--ana);color:var(--ana-ust)}
@@ -69,6 +85,7 @@ nav ul{list-style:none;margin:0;padding:0}
 /* Hero */
 .hero{padding:40px 0 56px;background:linear-gradient(180deg,var(--zemin2),var(--zemin))}
 .hero .kap{display:grid;gap:36px;align-items:center}
+.kapak-serit{padding-top:16px}.kapak-serit img{width:100%;border-radius:16px}
 .hero h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.02em}
 .hero p.giris{font-size:1.15rem;color:var(--soluk);margin:0 0 24px;max-width:560px}
 .eylemler{display:flex;flex-wrap:wrap;gap:12px}
@@ -172,6 +189,11 @@ footer a{color:var(--soluk)}
 </header>
 
 <main id="icerik">
+  <!-- 1.3.7 (kullanıcı isteği): menünün altında geniş mavi kapak şeridi; dile göre biri görünür. -->
+  <div class="kap kapak-serit">
+    <img lang="tr" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
+    <img lang="en" src="en/kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
+  </div>
   <section class="hero" id="ust" aria-labelledby="baslik">
     <div class="kap">
       <div>
@@ -195,9 +217,9 @@ footer a{color:var(--soluk)}
       </div>
       <div class="hero-gorsel">
         <img src="assets/ekran/tr/1.png" data-ekran="1" width="1080" height="1920" fetchpriority="high"
-             alt="NoteRecord ana ekranı: ortada Anla Yaz, çevresinde renkli yuvarlak düğmeler"
-             data-alt-tr="NoteRecord ana ekranı: ortada Anla Yaz, çevresinde renkli yuvarlak düğmeler"
-             data-alt-en="NoteRecord home screen: Smart write in the middle, colourful round buttons around it">
+             alt="NoteRecord ana ekranı: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"
+             data-alt-tr="NoteRecord ana ekranı: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"
+             data-alt-en="NoteRecord home screen: All records in the middle, colourful round buttons around it">
       </div>
     </div>
   </section>
@@ -236,7 +258,7 @@ footer a{color:var(--soluk)}
           <p><span lang="tr">Önemli kayıtları yıldızlayın. Basılı tutup birden çok kaydı birlikte paylaşın ya da silin; silinenler 30 gün çöp kutusunda bekler, geri yüklenebilir.</span><span lang="en">Star important records. Press and hold to share or delete several at once; deleted records wait 30 days in the trash and can be restored.</span></p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-ayar"/></svg></div>
           <h3><span lang="tr">Sade ve renkli</span><span lang="en">Simple and colourful</span></h3>
-          <p><span lang="tr">Ana ekranda ortada Anla Yaz, çevresinde renkli yuvarlak düğmeler; basılı tutunca ne yaptığı yazar. Ayarlar tek yerde (⚙); ☰ menüsünden kayıtlar kendi sayfasında açılır.</span><span lang="en">On the home screen, Smart write in the middle with colourful round buttons around it; press and hold one to see what it does. All settings in one place (⚙); the ☰ menu opens your records on their own page.</span></p></li>
+          <p><span lang="tr">Ana ekranda ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler; basılı tutunca ne yaptığı yazar. Ayarlar tek yerde (⚙); ☰ menüsünden kayıtlar kendi sayfasında açılır.</span><span lang="en">On the home screen, All records in the middle with colourful round buttons around it; press and hold one to see what it does. All settings in one place (⚙); the ☰ menu opens your records on their own page.</span></p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-hediye"/></svg></div>
           <h3><span lang="tr">Ücretsiz</span><span lang="en">Free</span></h3>
           <p><span lang="tr">20 kullanım hakkıyla başlayın; hakkınız bitince isterseniz kısa bir reklam izleyip 5 hak daha alın. Reklamsız kullanım için tek seferlik Destekçi paketi.</span><span lang="en">Start with 20 credits; when they run out, watch a short ad if you like to get 5 more. A one-time Supporter pack removes ads.</span></p></li>
@@ -253,7 +275,7 @@ footer a{color:var(--soluk)}
       <p class="alt-baslik"><span lang="tr">Kaydırarak ya da oklarla gezinin.</span><span lang="en">Swipe or use the arrows.</span></p>
       <div class="galeri-kap">
         <ul class="galeri telefon" id="galeri-telefon" tabindex="0" data-aria-tr="Telefon ekran görüntüleri" data-aria-en="Phone screenshots" aria-label="Telefon ekran görüntüleri">
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/1.png" data-ekran="1" alt="Ana ekran: ortada Anla Yaz, çevresinde renkli yuvarlak düğmeler" data-alt-tr="Ana ekran: ortada Anla Yaz, çevresinde renkli yuvarlak düğmeler" data-alt-en="Home screen: Smart write in the middle, colourful round buttons around it"><figcaption><span lang="tr">Söyleyin, not olarak kaydedilsin</span><span lang="en">Say it, it's saved as a note</span></figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/1.png" data-ekran="1" alt="Ana ekran: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler" data-alt-tr="Ana ekran: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler" data-alt-en="Home screen: All records in the middle, colourful round buttons around it"><figcaption><span lang="tr">Söyleyin, not olarak kaydedilsin</span><span lang="en">Say it, it's saved as a note</span></figcaption></figure></li>
           <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/2.png" data-ekran="2" alt="Sesle oluşturulan market alışverişi listesi" data-alt-tr="Sesle oluşturulan market alışverişi listesi" data-alt-en="A grocery list created by voice"><figcaption><span lang="tr">Alışveriş listesi sesle hazır</span><span lang="en">Shopping lists by voice</span></figcaption></figure></li>
           <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/3.png" data-ekran="3" alt="Hatırlatmalı randevu takvimi" data-alt-tr="Hatırlatmalı randevu takvimi" data-alt-en="Appointment calendar with reminders"><figcaption><span lang="tr">Hatırlatmalı randevu takvimi</span><span lang="en">Appointments with reminders</span></figcaption></figure></li>
           <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/4.png" data-ekran="4" alt="Canlı not kayıt ekranında toplantı notu" data-alt-tr="Canlı not kayıt ekranında toplantı notu" data-alt-en="A meeting note on the live note-taking screen"><figcaption><span lang="tr">Toplantı notu, 8 dilde</span><span lang="en">Meeting notes in 8 languages</span></figcaption></figure></li>
@@ -461,6 +483,24 @@ footer a{color:var(--soluk)}
   });
 
   dilAyarla(istenen || kayitli || tarayici, false);
+
+  // 1.3.7 (kullanıcı isteği): kaydırırken bulunulan bölümün menüsü vurgulanır.
+  var bolumLinkleri = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
+  if ('IntersectionObserver' in window && bolumLinkleri.length) {
+    var gozcu = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        if (!g.isIntersecting) return;
+        bolumLinkleri.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + g.target.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    bolumLinkleri.forEach(function (a) {
+      var bolum = document.getElementById(a.getAttribute('href').slice(1));
+      if (bolum) gozcu.observe(bolum);
+    });
+  }
 })();
 </script>
 </body>

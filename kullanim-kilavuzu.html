@@ -24,14 +24,20 @@
   th, td { border:1px solid var(--cizgi); padding:8px 10px; text-align:left; vertical-align:top; }
   th { background:var(--kutu); }
   code { background:var(--kutu); padding:1px 5px; border-radius:4px; }
+  .kapak { display:block; width:100%; height:auto; border-radius:12px; margin:0 0 20px; }
+  nav.kutu ol { margin:6px 0 0; }
+  nav.kutu a { color:var(--vurgu); }
+  h2 { scroll-margin-top:72px; }
+  td:first-child { white-space:nowrap; }
+  @media (max-width:420px) { td:first-child { white-space:normal; } }
 </style>
 </head>
 <body>
 <style>
-.nr-ust{--nz:#fff;--nz2:#f3f7fc;--ny:#12213a;--ns:#4d5a70;--na:#013678;--nau:#fff;--nc:#dde6f2;
-position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--nz) 92%,transparent);backdrop-filter:blur(8px);
-border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
-@media (prefers-color-scheme:dark){.nr-ust{--nz:#0f1724;--nz2:#152033;--ny:#e8eef7;--ns:#a9b8cc;--na:#6cc4ee;--nau:#08203a;--nc:#26354d}}
+.nr-ust{--nz:#0B2552;--nz2:rgba(31,177,227,.2);--ny:#EAF2FC;--ns:#C9D4E6;--na:#1FB1E3;--nau:#0B2552;--nc:rgba(234,242,252,.25);
+position:sticky;top:0;z-index:50;background:var(--nz);
+border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+/* 1.3.7 (kullanıcı isteği): ana sayfadaki gibi kapak şeridinin lacivertinde; açık ve koyu temada aynı. */
 .nr-ust *{box-sizing:border-box}
 .nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
 .nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
@@ -47,8 +53,13 @@ border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe U
 #nr-menu.acik{display:block}
 #nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
 #nr-menu li:last-child a{border-bottom:0}
-#nr-menu a[aria-current="page"]{color:var(--na);font-weight:700}
-.nr-ust :focus-visible{outline:3px solid var(--na);outline-offset:2px;border-radius:6px}
+#nr-menu a{transition:background-color .15s,color .15s,box-shadow .15s}
+#nr-menu a:hover,#nr-menu a:focus-visible,#nr-menu a[aria-current="page"]{background:var(--nz2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+#nr-menu a[aria-current="page"]{font-weight:700}
+.nr-dil a:hover{background:var(--nz2);color:#fff}
+.nr-menu-dugme:hover{background:var(--nz2)}
+@media (prefers-reduced-motion:reduce){#nr-menu a{transition:none}}
+.nr-ust :focus-visible{outline:3px solid #5FD0F5;outline-offset:2px;border-radius:6px}
 @media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
 @media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
 #nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
@@ -104,354 +115,204 @@ border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe U
 </script>
 <main>
 
+<img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
+
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Çeviri ve internetsiz kullanım · Güncelleme: 3 Aralık 2026</p>
+<p class="tarih">Sürüm 1.3.7 · Güncelleme: 3 Aralık 2026</p>
 
-<h2>Gizlilik önce</h2>
-<p>NoteRecord ses kaydı tutmaz; hiçbir ses dosyası oluşturmaz ve saklamaz. Notlarınız, listeleriniz ve ayarlarınız yalnızca telefonunuzda saklanır; hesap, üyelik ya da NoteRecord sunucusu yoktur. Yedek dosyasını yalnız siz oluşturur ve nereye göndereceğinize siz karar verirsiniz. Açık söyleyelim: konuşmanız telefonunuzun konuşma tanıma hizmetiyle (genellikle Google) yazıya çevrilir ve bu hizmet sesi işleyebilir; ücretsiz sürümde reklamlar Google AdMob ile gösterilir, Destekçi paketinde reklam yoktur. Ayrıntılar gizlilik politikasındadır.</p>
+<p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
-<h2>İlk kullanım</h2>
-<p>NoteRecord’u ilk açtığınızda hoş geldin penceresi 20 hediye kullanım hakkı verir (ayrıntı: <em>Kullanım hakları ve Destekçi paketi</em>). Ana ekranda mikrofona basıp “Market listesine süt, ekmek ekle” ya da “Yarın saat 10’da diş randevusu” gibi bir cümle söyleyin, bitince durdurun. Mikrofonu ilk kullanmadan önce konuşma tanıma bilgisi ve mikrofon izni sorulur. Ayarlar sağ üstteki <strong>⚙</strong> simgesinin altındadır; <strong>Yardım ve belgeler</strong> de oradadır.</p>
-
-<h2>Uygulama dili</h2>
-<ul>
-  <li><strong>Arayüz dili yalnızca Türkçe ve İngilizce’dir.</strong> Sağ üstteki <strong>🌐</strong> simgesinde üç seçenek var: <strong>Telefonun dili</strong>, <strong>Türkçe</strong> ve <strong>English</strong>. Telefonunuz Türkçeyse uygulama Türkçe, değilse (hangi ülkede olursanız olun) İngilizce açılır. Telefonun dili öğrenilemezse Türkiye ve Azerbaycan’da Türkçe açılır.</li>
-  <li><strong>Kendi dilinize dönmek:</strong> Dili değiştirdiyseniz ana ekranın üstündeki <strong>🌐 dünya simgesine</strong> dokunun. Listenin en üstündeki <strong>Telefonun dili</strong> satırı uygulamayı telefonun diline döndürür. Dil değiştirdikten sonra 10 saniye boyunca önceki dilde bir <strong>Geri al</strong> bildirimi de görünür.</li>
-  <li><strong>Konuşma dilini kendiliğinden algılama:</strong> Mikrofon varsayılan olarak <strong>yalnız uygulama dilinde</strong> dinler: Türkçe seçiliyse Türkçe, İngilizce seçiliyse İngilizce yazar ve kaydeder. Bu en güvenilir yoldur; ör. “İmdat” her zaman doğru tanınır. Android 14 ve sonrasında, Google’ın Türkçe ve İngilizce konuşma tanıma paketleri yüklüyse <strong>⚙ Ayarlar → Genel ayarlar → Konuşma dilini kendiliğinden algıla</strong> ile iki dili birlikte dinletebilirsiniz. Açıkken de her dinleme uygulama diliyle başlar ve kayıt uygulama dilinde yapılır; başka dil algılanırsa “Konuşma dili kendiliğinden algılandı” uyarısı ve o dile geçiş düğmesi çıkar. Adı söylenmeyen liste her zaman uygulama dilinde (“Alışveriş listesi”) açılır. Ayar açıkken aşağıdaki dinleme dili uyarısı görünmez.</li>
-  <li><strong>Mikrofonun altındaki dil:</strong> Mikrofon düğmesinin altında geçerli uygulama dili yazar (ör. <strong>🌐 Türkçe · otomatik dil algılama</strong>; algılamanın olmadığı telefonlarda yalnız <strong>🌐 Türkçe</strong>). Dokununca dil seçimi açılır.</li>
-  <li><strong>Dinleme dili (eski telefonlar):</strong> Algılama yapılamayan telefonlarda mikrofon uygulamanın dilinde dinler. Uygulama dili telefonun dilinden farklıysa (ör. telefon Türkçe, uygulama İngilizce) ana ekranda kırmızı bir <strong>Dinleme dili</strong> uyarısı ve telefonun dilinde yazan bir düğme (<strong>Türkçe'ye geç</strong>) görünür. Başka dilde konuşursanız ses tanıma sözlerinizi o dilin kelimelerine çevirir ve anlamsız bir not çıkar; uygulama bunu metinden anlayamaz.</li>
-  <li>Seçilen dilde bütün menüler, açıklamalar, bildirimler ve <strong>sesli yanıtlar</strong> görünür ve okunur; mikrofon da o dili dinler.</li>
-  <li><strong>Sesli komutlar</strong> (not, alışveriş listesi, takvim, sesle arama, “Not al” / “Randevu oluştur”) yalnızca <strong>Türkçe ve İngilizce</strong> tanınır. Örnekler: “Market alışverişine süt ve ekmek ekle”, “Yarın saat 3’te diş randevusu”, “Add milk and eggs to my shopping list”, “Dentist appointment tomorrow at 3 pm”.</li>
-  <li><strong>Üç ayrı kavram:</strong> (1) <em>Arayüz dili</em>: menüler ve sesli yanıtlar, Türkçe ya da İngilizce. (2) <em>Çeviri dilleri</em>: karşılıklı konuşma (çeviri) ve canlı not kayıt 8 dilde çalışır (Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça, Rusça); uygulama dili Türkçe ya da İngilizce olsa da bu dillerden herhangi biriyle konuşabilirsiniz. (3) <em>Acil durum sözleri</em>: özellik açıkken 8 dilde tanınır (aşağıda “Acil durum” bölümüne bakın). <strong>Çeviri kalitesi:</strong> çeviriler Google ML Kit’in telefonda çalışan çeviri motoruyla yapılır; anlamı yaklaşık verir, kusursuz değildir. Önemli metinlerde çeviriyi kontrol edin.</li>
-  <li>Ses ayarlarında yalnızca seçilen dildeki sesler listelenir. O dilde ses yoksa telefonun metin okuma ayarlarından indirebilirsiniz.</li>
-  <li><strong>Tablet ve katlanabilir telefon:</strong> Uygulama ekranın tamamını kullanır, döndürmede ve katla-aç sırasında seçimleriniz korunur. Geniş ekranda okunur kalsın diye içerik ortada, en çok yaklaşık telefonun iki katı genişlikte durur. Bölünmüş ekranda öbür uygulamaya geçseniz de dinleme sürer.</li>
-  <li><strong>Karanlık mod:</strong> Telefon karanlık moddaysa uygulama da kendiliğinden karanlık açılır. Yazı boyutu telefonun ayarına uyar; ekran okuyucu (TalkBack) düğmeleri sesli okur.</li>
-</ul>
-
-<h2>Ana ekran, kayıtlar ve arama</h2>
-<ul>
-  <li><strong>Ana ekranın düzeni:</strong> Üstte durum kutusu, hemen altında <strong>☰ Tüm kayıtlar</strong>, <strong>🔍 arama</strong> ve <strong>📅 takvim</strong>; ortada yedi yuvarlak düğme, en altta mikrofon. Ana ekranda kayıt listesi yoktur; kayıtlar ☰ menüsünden açılan sayfalardadır.</li>
-  <li><strong>Yedi düğme:</strong> Ortada <strong>Anla Yaz</strong> (✨), çevresinde <strong>Sesli not al</strong>, <strong>Alışveriş Listesi</strong>, <strong>Randevu / Takvim</strong>, <strong>Canlı not kayıt</strong>, <strong>Karşılıklı konuşma</strong> ve <strong>Rehbere ekle / Tel. Ara</strong>. Hepsi aynı büyüklükte ve kendi renginde; içlerinde simge, ad ve o türden kaç kayıt olduğu yazar. Seçtiğiniz düğme o renkle dolar, durum kutusu da aynı renge bürünüp kısa bir an parlar. Bir düğmeye <strong>basılı tutunca</strong> ne yaptığını anlatan ayrıntılı bir balon çıkar (basılı tutmak düğmeyi seçmez). Ekran küçükse ya da telefonun yazısı çok büyükse önce mikrofon biraz küçülür; yine sığmazsa düğmeler iki sütuna dizilir.</li>
-  <li><strong>Mikrofonu iki şekilde kullanabilirsiniz:</strong> (1) <strong>Dokunun</strong>, konuşun, bitince <strong>■ Durdur</strong>’a basın. (2) <strong>Basılı tutup</strong> konuşun; parmağınızı kaldırınca kendiliğinden kaydedilir (telsiz gibi). Dinlerken mikrofonun üstündeki baloncuk o an ne yapılacağını söyler (“Dinliyorum… Bitince ■ Durdur”; basılı tutarken “Dinliyorum… Bırakınca kaydedilir”). Mikrofonun altında yazı yoktur; uygulama dili sağ üstteki 🌐 ile değişir. Mikrofon <strong>Karşılıklı konuşma</strong> ve <strong>Canlı not kayıt</strong> ekranlarında da aynı şekilde çalışır.</li>
-  <li><strong>Durdur’u unutursanız:</strong> Konuşmanız bittikten 4 saniye sonra durdur düğmesi nabız gibi atar, üstündeki baloncukta “Bitirdiyseniz ■ Durdur’a basın” yazar ve telefon kısa titrer. Dinleme kesilmez; konuşmaya devam edebilirsiniz.</li>
-  <li><strong>Durum kutusu:</strong> Kutu hep aynı boyda kalır. Söyledikleriniz ve uygulamanın yanıtı en çok iki satır görünür; sığmazsa yazı yavaşça kayar (dinlerken en son söyledikleriniz görünür). Altında seçili düğmenin ne yaptığı kısaca yazar. Telefonda “animasyonları kaldır” açıksa yazı kaymaz; parmakla kaydırabilirsiniz. Mikrofon/durdur düğmesi yerinde kalır.</li>
-  <li><strong>Seçili düğme ve mikrofon:</strong> <strong>Anla Yaz</strong>: söylediğinize göre not, alışveriş listesi ya da randevu olur; telefonla arama ve rehbere ekleme de yapılır. <strong>Sesli not al</strong>: ne söylerseniz söyleyin not olarak kaydedilir; sesli notlar listede not sayfası simgesiyle görünür. <strong>Alışveriş Listesi</strong>: “liste” demeden söyledikleriniz alışveriş listesi olur (ör. “2 kg domates, 1 kg şeker”); madde anlaşılmazsa kaydedilmez ve uyarılırsınız. <strong>Randevu / Takvim</strong>: “randevu” demeseniz de tarih ya da saat söylerseniz takvime eklenir (ör. “yarın saat 3’te diş hekimi”); tarih ya da saat yoksa kaydedilmez ve uyarılırsınız. <strong>Rehbere ekle / Tel. Ara</strong>: yalnız arama (“Ahmet’i ara”) ve rehbere ekleme (“Ahmet’i rehbere ekle 0532 …”) yapılır; başka bir şey söylerseniz “Bu düğme seçili iken sadece telefonla arama ve rehbere ekleme yaptırabilirsiniz” uyarısı çıkar. <strong>Canlı not kayıt</strong> ve <strong>Karşılıklı konuşma</strong> düğmeleri seçilmez, dokununca o ekranı açar; kayıt orada mikrofona basınca başlar. Acil durum sözleri her düğmede çalışır; rehbere ekleme ve numara ekleme de her düğmede çalışır, sesle arama <strong>Anla Yaz</strong> ve <strong>Rehbere ekle / Tel. Ara</strong> seçiliyken. Uyarı çıkan durumlarda kullanım hakkı düşmez. Başka bir düğmeye geçince durum kutusundaki önceki uyarı silinir, “Mikrofona basıp konuşun...” yazısı geri gelir. Uygulama her açılışta <strong>Anla Yaz</strong> ile başlar.</li>
-  <li><strong>Kayıttan sonra:</strong> Ana ekranda söyledikleriniz kaydedilince kaydın kendi sayfası açılır (not → <strong>Notlar</strong>, alışveriş listesi → <strong>Listeler</strong>, randevu → <strong>Randevular</strong>); yeni kayıt en üstte görünür ve birkaç saniye sarı renkle vurgulanır. Var olan listeye madde eklenince de Listeler sayfası açılır. Canlı not ve karşılıklı konuşma kaydedilince de kendi sayfası açılır. Sayfadaki <strong>←</strong> ya da telefonun geri tuşu ana ekrana döner.</li>
-  <li><strong>Notu açmak ve sesli okumak:</strong> Bir nota dokunun; açılan pencerede sırasıyla <strong>Sesli oku</strong>, <strong>Kopyala</strong>, <strong>Paylaş</strong> ve <strong>Düzenle</strong> düğmeleri vardır (canlı not kayıtlarında ve eski canlı çeviri kayıtlarında Paylaş’ın yanında <strong>PDF’e çevir</strong> de vardır; çeviri kayıtlarında <strong>Sesli oku</strong> çeviriyi kendi dilinde okur, <strong>Kopyala</strong> çeviriyi kopyalar; canlı not kayıtlarında sonra <strong>Temize çek</strong> ve <strong>Temize çek ve özetle</strong> gelir). Okuma sürerken düğme <strong>Okumayı durdur</strong> olur; dokununca okuma hemen durur. Pencereyi kapatınca da okuma durur. Canlı not kayıtları da aynı pencerede açılır.</li>
-  <li><strong>Arama:</strong> Durum kutusunun altındaki 🔍 simgesine dokunun; arama <strong>Tüm kayıtlar</strong> sayfasında açılır. Bir kelime yazın: başlıklarda, liste maddelerinde ve çevirilerin hem çevirisinde hem orijinalinde aranır; büyük/küçük harf ve Türkçe karakter farkı önemli değildir. Geri okuyla aramadan çıkılır.</li>
-  <li><strong>Pencere menüsü:</strong> ☰’ye dokununca soldan açılır; başlığın solundaki <strong>←</strong> ya da telefonun geri tuşu menüyü kapatır. <strong>Tüm kayıtlar</strong> altında Tümü, Notlar, Listeler, Randevular, Konuşmalar, Canlı notlar ve <strong>Favoriler</strong> sayılarıyla yazar; en altta <strong>Çöp kutusu</strong> vardır. Seçtiğiniz bölüm ana ekranın yerine kendi sayfasında açılır: üstte büyük başlık ve sayı (ör. “Notlar · 26 not”), altında ☰, arama, takvim ve ⋮, sonra yalnız o kayıtlar. Bu sayfada mikrofon yoktur; başlığın solundaki <strong>←</strong> ya da telefonun geri tuşu ana ekrana döner.</li>
-  <li><strong>Kayıt sayfalarındaki satır:</strong> Solda <strong>☰</strong>, sağda <strong>🔍 arama</strong>, <strong>📅 takvim</strong> ve <strong>⋮</strong> vardır (ana ekranda ⋮ yoktur). ⋮ menüsünde <strong>Seç</strong> (çoklu seçimi başlatır) ve <strong>Sırala</strong> bulunur: <strong>Yeniden eskiye</strong> (varsayılan; en yeni kayıt en üstte), <strong>Eskiden yeniye</strong> (en eski kayıt en üstte) ya da <strong>Favoriler üstte</strong> (favoriler en üstte; hepsi en son seçtiğiniz sıraya göre). Liste her zaman en üstten başlar; diğer kayıtları parmağınızla yukarı kaydırarak görürsünüz. Tercih hatırlanır.</li>
-  <li><strong>Renkler:</strong> Her kayıt kendi türünün düğme renginde görünür (Not mor, Liste yeşil, Randevu turuncu, Konuşma camgöbeği, Canlı not pembe). <strong>Canlı not kayıt</strong> ve <strong>Karşılıklı konuşma</strong> ekranlarının zemini de kendi düğmesinin açık renginde olur; başlığın solunda düğmedeki simge görünür.</li>
-  <li><strong>Favori:</strong> Her kaydın sağındaki <strong>☆ yıldıza</strong> dokununca kayıt favori olur (★). Paylaşmak için kaydı açın ya da çoklu seçimi kullanın.</li>
-  <li><strong>Çoklu seçim:</strong> Kayıt sayfasında bir kayda <strong>basılı tutun</strong>; seçim başlar ve üstte <strong>Hepsi</strong>, kaç kayıt seçildiği, <strong>★</strong> (favorilere ekle/çıkar), <strong>paylaş</strong>, <strong>çöp</strong> ve <strong>İptal et</strong> görünür. Kayıtlara dokunarak seçin ya da bırakın; geri tuşu seçimden çıkar. Birden çok kayıt tek mesajda paylaşılır.</li>
-  <li>Her notun altında türü yazar: <strong>Sesli not</strong>, <strong>Canlı not kayıt</strong>, <strong>Canlı çeviri (TR → EN)</strong> (yalnız eski kayıtlarda), <strong>Karşılıklı konuşma (TR → EN)</strong>, <strong>Alışveriş listesi · 0 / 3 alındı</strong>, <strong>Takvim · 20 Ekim Salı 15:00</strong>. Yanında parantez içinde kaydın yazıldığı tarih ve saat görünür, ör. <strong>Sesli not (25.11.2026-22:35)</strong>.</li>
-  <li><strong>Silme ve çöp kutusu:</strong> Kaydı çoklu seçimdeki çöp simgesiyle ya da kaydı açınca çıkan <strong>Sil</strong> düğmesiyle silin. Silinen kayıt <strong>çöp kutusuna</strong> gider; altta 5 saniye <strong>Geri al</strong> da çıkar. Çöp kutusunda (☰ → Çöp kutusu) her kaydın kaç gün sonra kalıcı silineceği yazar; kayıtlar <strong>30 gün</strong> sonra kendiliğinden silinir. Kayda dokunarak <strong>Geri yükle</strong> ya da <strong>Kalıcı sil</strong>; üstteki <strong>Çöpü boşalt</strong> hepsini kalıcı siler (önce sorulur, geri alınamaz). Geri yüklenen randevunun hatırlatması yeniden kurulur. Çöp kutusu yedek dosyasına girmez.</li>
-</ul>
-
-<h2>Eski canlı çeviri kayıtları</h2>
-<p>Canlı çeviri özelliği uygulamadan kaldırıldı; çeviri için <strong>Karşılıklı konuşma</strong>’yı kullanın. Daha önce kaydedilmiş canlı çeviri kayıtları silinmez: ☰ → <strong>Çeviriler</strong> sayfasında görünür, açılır, paylaşılır ve <strong>PDF’e çevir</strong> ile PDF yapılır. Bu kayıtların hepsini silerseniz <strong>Çeviri</strong> düğmesi de kalkar.</p>
-
-<h2>Canlı not kayıt (toplantı / ders)</h2>
+<nav class="kutu" aria-label="İçindekiler">
+<strong>İçindekiler</strong>
 <ol>
-  <li>Ana ekranda <strong>Canlı not kayıt</strong> yuvarlak düğmesine dokunun; ekran açılır (zemini düğmenin pembe renginde).</li>
-  <li><strong>Dinleme ortamı:</strong> Ekran <strong>Toplantı odası</strong> ve ses yükseltme <strong>Oto</strong> seçili açılır (seçiminiz hatırlanır). Üst çubuktaki kişiler simgesi <strong>Toplantı odası</strong> ile <strong>Yakın konuşma</strong> arasında geçer; yanındaki <strong>Oto / 4x / 2x</strong> düğmesine her dokunuşta ses yükseltme sıradakine geçer (dinlerken de; Yakın konuşmada soluk görünür). Toplantı odası, masadaki 2–3 m uzaktaki konuşmacının sesini telefonda yükseltir; üstte <strong>Toplantı modu</strong> etiketi ve ses çubuğu görünür. Android 13 ve üstü gerekir: daha eski telefonlarda simge soluk görünür, dokununca nedenini ve ipucunu yazar (telefonu masanın ortasına, konuşanlara yakın koyun, kılıf mikrofonu kapatmasın; kayıttan sonra notu <strong>Temize çek</strong> ile düzenleyin). Ses çubuğu hareket ettiği hâlde 10 saniye boyunca hiçbir şey yazılmazsa çubuğun altında bunu anlatan kısa bir not çıkar. Durdurunca son kelimenin yazılması için uygulama en çok 2 saniye bekler.</li>
-  <li>Üstteki <strong>Konuşma dili</strong> kutusundan konuşulan dili seçin (seçiminiz hatırlanır).</li>
-  <li>Mikrofona dokunun. Konuşulanlar çevrilmeden, cümle cümle o dilde yazıya dökülür.</li>
-  <li>Bitince durdur’a basın; hepsi tek bir sesli not olarak kaydedilir ve paylaşılabilir. Ana ekrandaki gibi mikrofonu <strong>basılı tutup</strong> da konuşabilirsiniz; parmağınızı kaldırınca kaydedilir. Dinlerken mikrofonun üstünde baloncuk çıkar. Derste ve toplantıda doğal duraklamalar olduğu için burada durdur hatırlatması çalışmaz; kayıt siz durdurana kadar sürer.</li>
-  <li><strong>Otomatik noktalama:</strong> Ana ekrandaki sesli notlar da aynı kurallarla noktalanır. Kesinleşen her cümle büyük harfle başlar ve sonuna nokta konur. Türkçede soru ekiyle (mi, mı, mu, mü, “mısınız” vb.) biten cümle “?” alır; İngilizcede what, how, do, is gibi sözcüklerle başlayan cümle “?” alır. Türkçede uzun bir satır, “gerekmektedir”, “alınmıştır”, “geliyor”, “gitti” gibi güçlü cümle sonu fiillerinde, “gerekir”, “sorulur” gibi sözlerden sonra ve “kısacası”, “acaba”, “bu yüzden” gibi yeni cümle başlatan sözlerden önce nokta ile bölünür. “peki”, “örneğin” gibi sözlerden önce de nokta konur. “ne zaman”, “nasıl”, “neden” gibi soru sözlü cümleler “?” alır. “ancak”, “fakat”, “ama”, “çünkü” önüne ve iş sırası söylerken “akşam”, “ardından” gibi sözlerin önüne virgül konur (“çiçekleri sula, akşam annemi ziyaret et”); “inanılmaz bir” gibi sıfatlar cümleyi bitirmez. Ses tanımanın cümle ortasında büyük harfle yazdığı fiiller (“Tanıyor”) küçültülür. İngilizcede “but” ve “so” önüne virgül konur; “also”, “for example”, “honestly”, “in short” gibi sözlerden önce nokta, sonra virgül gelir (“Also, it is…”); “however” virgüllerle ayrılır. Almancada (Duden ve resmî kurallara göre) aber, sondern, dass, weil, ob, wenn gibi sözlerin ve “um/ohne … zu”nun önüne virgül konur; soru sözüyle ya da fiille başlayan cümle “?” alır. Rusçada (resmî kurallar, gramota.ru) а, но, что, чтобы, если, когда, который, потому что, так как önüne virgül konur; soru sözüyle başlayan ya da ikinci sözü “ли” olan cümle “?” alır. Fransızcada (OQLF) mais, car, cependant önüne virgül konur; soru sözü, “est-ce que” ya da devrik fiille (“viens-tu”) başlayan cümle “?” alır. Arapçada nida (“يا أحمد،”), “نعم،” ve “والله،” sonrasına “،” konur; هل, متى, كيف, لماذا gibi sözlerle başlayan cümle “؟” alır. Uzun satırlar, telefonda okutulan deneme metinlerine göre şu yerlerden de yeni cümleye bölünür: Almancada “nein”den, “ich glaube / wir müssen” gibi zamir ve fiil ikilisinden, “wann treffen wir” gibi doğrudan sorudan ve “kannst du” gibi fiille başlayan sorudan önce; Fransızcada “néanmoins” ve “est-ce que”dan, devrik sorudan ve “je pense” ikilisinden önce; Rusçada ses tanımanın büyük harfle yazdığı zamir ve soru sözlerinden (“Я думаю”) önce. İspanyolcada (“¿…?”) ve İtalyancada resmî kaynak okunamadığı için yalnız yerleşik kullanımlar uygulanır: uzun cümlede “pero / ma” önüne virgül, “sin embargo / comunque” önüne nokta, “creo que / penso che” yeni cümle. Arapçada “لكن” önüne “،” konur; “هل”, “نعم”, “يا” ve “أعتقد” yeni cümle başlatır. Bu bir kural sistemidir: virgüller çoğunlukla konmaz, bazı cümle sonları kaçabilir ya da yanlış yerde olabilir; gerekirse notu düzenleyin.</li>
-  <li>Metin ekranda kalır. Önceki kayıtları üstteki <strong>Kayıtlar</strong> (saat simgesi) düğmesiyle açıp okuyabilir, paylaşabilir veya silebilirsiniz.</li>
-  <li><strong>Uzaktaki sesler:</strong> Telefonun konuşma tanıma hizmeti telefona yakın konuşmaya ayarlıdır; televizyondaki ya da toplantı odasında uzaktaki konuşmalar zor ya da hiç yazılmayabilir. Telefonu masanın ortasına, ekranı yukarı bakacak biçimde koyun; konuşanlar yakın olsun; en iyi sonuç için kablolu ya da Bluetooth harici mikrofon kullanın (Android harici mikrofonu kendiliğinden kullanır). Ekranda dinleme başlamadan önce bu ipucu görünür. Masadaki uzak konuşmacılar için ekranın üstündeki <strong>Toplantı odası</strong> seçimi (varsayılan) kullanılabilir.</li>
-  <li><strong>Uygulamadan çıkınca:</strong> Ana ekrana dönünce ya da başka bir uygulamaya geçince dinleme durur; o ana kadar yazılanlar hemen kaydedilir (bkz. “Mikrofon ve konuşma tanıma”).</li>
+  <li><a href="#baslangic">İlk adımlar</a></li>
+  <li><a href="#ana-ekran">Ana ekran ve düğmeler</a></li>
+  <li><a href="#sesle">Sesle kayıt</a></li>
+  <li><a href="#kayitlar">Kayıtlarınız</a></li>
+  <li><a href="#liste">Alışveriş listesi</a></li>
+  <li><a href="#takvim">Takvim ve hatırlatma</a></li>
+  <li><a href="#rehber">Sesle arama ve rehber</a></li>
+  <li><a href="#canli-not">Canlı not kayıt</a></li>
+  <li><a href="#konusma">Karşılıklı konuşma</a></li>
+  <li><a href="#internetsiz">İnternetsiz çeviri</a></li>
+  <li><a href="#acil">Acil durum</a></li>
+  <li><a href="#ayarlar">Ayarlar</a></li>
+  <li><a href="#yedek">Yedekleme</a></li>
+  <li><a href="#haklar">Kullanım hakkı ve Destekçi paketi</a></li>
+  <li><a href="#sorunlar">Sık sorunlar ve izinler</a></li>
+  <li><a href="#gizlilik">Gizlilik ve iletişim</a></li>
 </ol>
-<h3>Temize çek ve özetle</h3>
-<p>Bir canlı not kaydını ☰ → <strong>Canlı notlar</strong> sayfasından ya da canlı not ekranındaki <strong>Kayıtlar</strong>’dan açın. Açılan pencerede düğmeler şu sırayladır: <strong>Sesli oku</strong>, <strong>Kopyala</strong>, <strong>Paylaş</strong>, <strong>PDF’e çevir</strong>, <strong>Düzenle</strong>, <strong>Temize çek</strong>, <strong>Temize çek ve özetle</strong>.</p>
-<h3>PDF’e çevir</h3>
-<p>Yalnız <strong>canlı not kayıt</strong> ve eski <strong>canlı çeviri</strong> kayıtlarında, kaydı açınca <strong>PDF’e çevir</strong> düğmesi vardır. Kayıt başlık, tarih ve metinle A4 PDF olur; çeviride önce çeviri, altında asıl metin yer alır. Ardından paylaşım menüsü açılır: Dosyalar’a kaydedebilir, Drive’a yükleyebilir ya da e-posta veya WhatsApp ile gönderebilirsiniz. PDF telefonda oluşturulur; internet ve ek izin gerekmez.</p>
-<p></p>
-<ul>
-  <li><strong>Temize çek:</strong> “ee”, “ııı”, “yani/işte” gibi dolgu sözleri, takılmalar (“ben ben ben”), yarım başlanıp düzeltilen sözler (“Gerçek gerçekten” → “gerçekten”) ve fazla boşluk atılır; cümle başları büyük harf yapılır, sonlarına nokta konur ve metin paragraflara bölünür. İngilizce kayıtlarda cümle başında virgülle ayrılan “So,”, “Well,”, “Basically,” gibi sözler de atılır.</li>
-  <li><strong>Temize çek ve özetle:</strong> ayrıca en önemli 3–4 cümle madde olarak ve <strong>Sonuç</strong> altında 2 cümle gösterilir. Üç cümle ve daha kısa kayıtlar özetlenmez.</li>
-  <li><strong>Temiz kopya:</strong> “Yeni not olarak kaydet” ile oluşan kopyanın altında “Temize çek işlemi yapıldı.” ya da “Temize çek ve özetle işlemi yapıldı.” yazar. Kopyada Temize çek düğmeleri yoktur; sesli oku, kopyala, paylaş ve düzenle vardır.</li>
-  <li>Yeni cümle yazılmaz, anlam değiştirilmez; dil bilgisi düzeltilmez. İşlem telefonda yapılır, metin telefondan çıkmaz ve kullanım hakkı düşmez.</li>
-  <li><strong>Yeni not olarak kaydet</strong> ayrı bir kayıt yapar; orijinal kayıt olduğu gibi kalır.</li>
-  <li>Çeviri kayıtlarında bu düğmeler yoktur.</li>
-</ul>
+</nav>
 
-<p>Konuşulanı başka bir dile çevirmek için <strong>Karşılıklı konuşma</strong>’yı kullanın.</p>
-
-<h2>Karşılıklı konuşma</h2>
+<h2 id="baslangic">1. İlk adımlar</h2>
 <ol>
-  <li>Ana ekranda <strong>Karşılıklı konuşma</strong> yuvarlak düğmesine dokunun (ekranın zemini düğmenin camgöbeği renginde) ve telefonu iki kişinin arasına koyun.</li>
-  <li>Ekranın alt yarısı sizin, üst yarısı (ters çevrili) karşınızdakinindir. Herkes kendi yarısındaki kutudan dilini seçer.</li>
-  <li>Konuşacak kişi kendi mikrofonuna dokunur, bitince tekrar dokunur. Ya da mikrofonu <strong>basılı tutup</strong> konuşur; parmağını kaldırınca söylenen çevrilir. Söylenen karşı tarafın diline çevrilip onun yarısında yazılır ve sesli okunur (🔊 ile kapatılabilir). Ana ekrandaki gibi konuşma bittikten 4 saniye sonra durdur hatırlatılır. Dinlerken mikrofonun üstünde baloncuk çıkar ve liste konuşulan söze kayar.</li>
-  <li>💾 ile konuşmayı not olarak kaydedin. Kaydetmeden çıkarken “Konuşma kaydedilsin mi?” sorulur: üstte ortada <strong>Geri dön</strong> (ekranda kalırsınız), altında solda <strong>Kaydetme</strong>, sağda <strong>Kaydet</strong>.</li>
+  <li>Uygulamayı açın. Hoş geldin penceresi size <strong>20 hediye kullanım hakkı</strong> verir.</li>
+  <li>Ekranın altındaki <strong>mikrofona</strong> dokunun ve bir cümle söyleyin, ör. “Market listesine süt, ekmek ekle”.</li>
+  <li>Bitince <strong>■ Durdur</strong>’a basın. Kayıt, kendi sayfasında en üstte açılır.</li>
 </ol>
-<p><strong>Çeviri kalitesi:</strong> Çeviriler, Google ML Kit’in telefonda çalışan çeviri motoruyla yapılır; anlamı yaklaşık verir, kusursuz değildir. Önemli metinlerde çeviriyi kontrol edin. Konuşulan metin çevrilmeden önce canlı notta olduğu gibi otomatik noktalanır (ör. “Merhaba, en yakın eczane nerede?”); noktalı cümle daha doğru çevrilir. Cümleler arasında kısa duraklar verin. Bu not, konuşma başlamadan Karşılıklı konuşma ekranında da görünür.</p>
-<p>Kullanılabilen çeviri dilleri: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça, Rusça.
-Mikrofon açıkken dil kutuları kilitlenir; dili değiştirmek için önce dinlemeyi durdurun.</p>
+<p>Mikrofonu ilk kullanırken mikrofon izni ve konuşma tanıma hakkında kısa bir bilgi istenir. Uygulamanın dili Türkçe ya da İngilizcedir; sağ üstteki <strong>🌐</strong> simgesinden değiştirilir.</p>
 
-<h2>Yanlış dil uyarısı</h2>
-<p>Canlı not kayıt ve karşılıklı konuşmada seçili dilden başka bir dilde konuşulursa yazılanlar anlamsızlaşır. Uygulama bunu sezdiğinde kırmızı bir uyarı gösterir: konuşulan dil anlaşılabiliyorsa <strong>“Türkçe seç”</strong> gibi tek dokunuşluk bir düğme çıkar ve dinleme yeni dille sürer; anlaşılamıyorsa <strong>Başka dil seç</strong> ile listeden seçebilirsiniz. Karşılıklı konuşmada yanlış kişinin mikrofonuna basıldıysa diğer mikrofon açılır; lütfen tekrar söyleyin. Uyarı bir tahmindir; doğru dil seçiliyse <strong>Tamam</strong> ile kapatın. Not: Seçili dil İngilizceyken Türkçe konuşulursa telefon sözleri İngilizce kelimelere çevirdiği için bu her zaman sezilemez. Bu yüzden dinlenen dil uygulamanın dilinden farklıysa, mikrofona ilk basışta <strong>“Dinlenen dil: …”</strong> hatırlatması çıkar; tek dokunuşla uygulamanın diline geçebilirsiniz.</p>
-
-<h2>Dil paketleri ve internetsiz çeviri</h2>
-
-<h3>Dil paketleri uygulamanın içinde mi geliyor?</h3>
-<p><strong>Hayır.</strong> Google Play’den indirilen NoteRecord’da çeviri motoru vardır ama dil
-paketleri yoktur. Her telefon, bir dili <strong>ilk kullandığında</strong> o dilin paketini (yaklaşık
-30 MB) Google’dan <strong>bir kez</strong> indirir; bunun için o anda internet gerekir. İndirilen paket
-yalnızca o telefonda kalır ve sonraki kullanımlarda o dille çeviri <strong>internetsiz</strong> yapılır.</p>
+<h2 id="ana-ekran">2. Ana ekran ve düğmeler</h2>
+<p>Üstte <strong>durum kutusu</strong>, altında <strong>☰ Tüm kayıtlar</strong>, <strong>🔍 arama</strong> ve <strong>📅 takvim</strong>; ortada yedi yuvarlak düğme, en altta mikrofon vardır. Sağ üstte oyun, 🌐 dil ve <strong>⚙ Ayarlar</strong> simgeleri bulunur.</p>
+<div class="tablo"><table>
+  <tr><th>Düğme</th><th>Ne yapar?</th></tr>
+  <tr><td><strong>Tüm Kayıtlar</strong> (ortada)</td><td>Söylediğinize göre not, alışveriş listesi ya da randevu olur; telefonla arama ve rehbere ekleme de yapılır.</td></tr>
+  <tr><td><strong>Notlar</strong></td><td>Ne söylerseniz söyleyin not olarak kaydedilir.</td></tr>
+  <tr><td><strong>Alışveriş Listesi</strong></td><td>Söyledikleriniz alışveriş listesine eklenir.</td></tr>
+  <tr><td><strong>Randevu / Takvim</strong></td><td>Tarih ya da saat söyleyin, takvime eklensin.</td></tr>
+  <tr><td><strong>Rehbere ekle / Tel. Ara</strong></td><td>Yalnız telefonla arama ve rehbere ekleme yapılır.</td></tr>
+  <tr><td><strong>Canlı not kayıt</strong></td><td>Toplantı ve ders kayıt ekranını açar.</td></tr>
+  <tr><td><strong>Karşılıklı konuşma</strong></td><td>İki kişi arasında çeviri ekranını açar.</td></tr>
+</table></div>
 <ul>
-  <li>Bir kullanıcının indirdiği paketler başka kullanıcıları etkilemez; herkes ihtiyaç duyduğu dili kendi telefonuna indirir.</li>
-  <li>Uygulama kaldırılırsa veya Android ayarlarından uygulama verileri temizlenirse paketler de silinir.</li>
-  <li>Paketler, Google’ın çeviri motoru buna izin vermediği için uygulamaya gömülemez; gömülebilseydi bile 9 çeviri dili uygulamayı yaklaşık 270 MB büyütürdü.</li>
+  <li>Düğmelerin içinde o türden kaç kayıt olduğu yazar. Seçilen düğme kendi rengiyle dolar.</li>
+  <li>Bir düğmeye <strong>basılı tutarsanız</strong>, ne yaptığını anlatan bir balon çıkar.</li>
+  <li>Durum kutusu hep aynı boydadır. Uzun yazılar iki satırda kayarak görünür.</li>
+  <li>Uygulama her açılışta <strong>Tüm Kayıtlar</strong> seçili başlar.</li>
 </ul>
 
-<h3>Dilleri önceden indirmek (yolculuktan önce)</h3>
+<h2 id="sesle">3. Sesle kayıt</h2>
+<p>Mikrofonu iki şekilde kullanabilirsiniz:</p>
+<ul>
+  <li><strong>Dokunun</strong>, konuşun, bitince <strong>■ Durdur</strong>’a basın.</li>
+  <li><strong>Basılı tutun</strong>, konuşun, parmağınızı kaldırınca kaydedilir.</li>
+</ul>
+<p>Dinlerken mikrofonun üstündeki baloncuk ne yapacağınızı söyler. Konuşmanız bittikten 4 saniye sonra durdur düğmesi hatırlatılır.</p>
+<div class="tablo"><table>
+  <tr><th>Söyleyin</th><th>Sonuç</th></tr>
+  <tr><td>“Arabanın lastiklerine bak”</td><td>Not</td></tr>
+  <tr><td>“Market listesine süt, ekmek ekle”</td><td>Alışveriş listesi</td></tr>
+  <tr><td>“Yarın saat 3’te diş hekimi”</td><td>Takvim randevusu</td></tr>
+  <tr><td>“Annemi ara”</td><td>Rehberden arama</td></tr>
+  <tr><td>“Rehbere ekle Ahmet Yılmaz 0532 123 45 67”</td><td>Rehbere yeni kişi</td></tr>
+</table></div>
+<p>Bir cümle yanlış anlaşılırsa başına komutu ekleyin: “<strong>Not al:</strong> yarın anneme çiçek al” her zaman not, “<strong>Randevu oluştur:</strong> cuma saat 14’te kuaför” her zaman randevu olur.</p>
+<p>Kaydedilen kayıt kendi sayfasında (ör. Notlar) en üstte, birkaç saniye vurgulu açılır. Sayfanın solundaki <strong>←</strong> ya da telefonun geri tuşu ana ekrana döner.</p>
+
+<h2 id="kayitlar">4. Kayıtlarınız</h2>
+<ul>
+  <li><strong>☰</strong> simgesine dokununca <strong>Tüm kayıtlar</strong> menüsü açılır: Tümü, Notlar, Listeler, Randevular, Konuşmalar, Canlı notlar, <strong>Favoriler</strong> ve <strong>Çöp kutusu</strong>. Menüyü ← ya da geri tuşuyla kapatırsınız.</li>
+  <li><strong>Arama:</strong> 🔍 simgesine dokunup bir kelime yazın. Geri tuşu önce aramayı kapatır.</li>
+  <li><strong>Kaydı açmak:</strong> Kayda dokunun; Sesli oku, Kopyala, Paylaş, Düzenle ve Sil düğmeleri çıkar.</li>
+  <li><strong>Favori:</strong> Kaydın sağındaki ☆ yıldıza dokunun.</li>
+  <li><strong>Çoklu seçim:</strong> Bir kayda basılı tutun; birden çok kaydı birlikte paylaşın, favorilere ekleyin ya da silin.</li>
+  <li><strong>Sıralama:</strong> Kayıt sayfasındaki ⋮ menüsünden Seç ve Sırala (Yeniden eskiye, Eskiden yeniye, Favoriler üstte).</li>
+  <li><strong>Çöp kutusu:</strong> Silinen kayıtlar 30 gün çöp kutusunda bekler; Geri yükle ile geri alınır, sonra kendiliğinden silinir.</li>
+  <li><strong>Renkler:</strong> Not mor, Liste yeşil, Randevu turuncu, Canlı not camgöbeği, Konuşma pembedir.</li>
+</ul>
+
+<h2 id="liste">5. Alışveriş listesi</h2>
+<ul>
+  <li>“Market alışverişine süt ve ekmek ekle” derseniz o adlı liste açılır ya da maddeler ona eklenir.</li>
+  <li>Liste adı söylemezseniz (“2 kilo domates ekle”) maddeler son listenize eklenir.</li>
+  <li>Maddeleri ayırmak için aralarında “ve” deyin ya da kısa duraklayın.</li>
+  <li>Listeyi açınca maddeleri işaretleyip alındı yapın, yeni madde yazın ya da listeyi WhatsApp ile paylaşın.</li>
+  <li>Cümlede gün ya da saat varsa (“Yarın markete süt ve ekmek”) takvime hatırlatma da eklenmesi önerilir.</li>
+</ul>
+
+<h2 id="takvim">6. Takvim ve hatırlatma</h2>
+<ul>
+  <li>Örnekler: “Yarın saat 3’te diş randevusu”, “Haftaya salı 10:30’da kuaför”, “Bu akşam sinema”, “Ayın 15’inde kira öde”.</li>
+  <li><strong>Tekrar:</strong> “Her gün saat 8’de yürüyüş”, “her pazartesi”, “her ayın 5’i”, “her yıl” gibi.</li>
+  <li><strong>Geçmiş gün:</strong> Tarihi yılıyla söylerseniz kaydedilir (“12 Kasım 2026’da dişim çekildi”); hatırlatma kurulmaz.</li>
+  <li>Saat söylenmezse randevu ayarlardaki saate (varsayılan 09:00) yazılır.</li>
+  <li><strong>Takvim ekranı</strong> (📅): Randevuları hafta, iki hafta ya da ay olarak gösterir. Randevu ekleyebilir, <strong>✎</strong> ile düzenleyebilir, telefon takvimine ekleyebilir ya da silebilirsiniz.</li>
+  <li>Hatırlatma, randevudan 15 dakika önce gelir; süre ve ses <strong>⚙ Ayarlar → Ses ve bildirim</strong>’den değişir.</li>
+  <li>Hatırlatma gelmiyorsa bildirim ve “Alarmlar ve hatırlatıcılar” iznini açın; Samsung’da ayrıca Pil → Kısıtlanmamış seçin.</li>
+</ul>
+
+<h2 id="rehber">7. Sesle arama ve rehber</h2>
+<ul>
+  <li><strong>Arama:</strong> “Ahmet’i ara”, “Annemi ara” deyin. Kişinin adı ve numarası gösterilir, 3 saniye sonra aranır; yanlışsa Vazgeç’e basın.</li>
+  <li><strong>Rehbere ekleme:</strong> “Rehbere ekle Ahmet Yılmaz 0532 123 45 67”. Numarayı rakam rakam söylemek daha doğru sonuç verir. Kartta ad ve numarayı düzeltebilirsiniz; Kişiler uygulaması dolu açılır, son Kaydet’e siz basarsınız.</li>
+  <li><strong>Var olan kişiye numara:</strong> “Ahmet’e numara ekle 0533 111 22 33”.</li>
+  <li>Rehberiniz yalnız telefonda okunur. Rehbere ekleme hak harcamaz; arama bir hak harcar.</li>
+</ul>
+
+<h2 id="canli-not">8. Canlı not kayıt</h2>
 <ol>
-  <li><strong>⚙ Ayarlar → Dil ve çeviri paketleri</strong>’ni açın (Karşılıklı konuşma ekranında da üstteki indirme simgesinden açılır).</li>
-  <li>İstediğiniz dilin yanındaki indirme simgesine veya <strong>Tümünü indir</strong>’e basın. Uygulama “her biri yaklaşık 30 MB; Wi-Fi önerilir” diye sorar; indirmeyi mümkünse Wi-Fi’dayken yapın. Yüklü diller ✓ ile görünür.</li>
-  <li><strong>Sadece Wi-Fi ile indir</strong> açıksa mobil veri harcanmaz; Wi-Fi yoksa indirme Wi-Fi’a bağlanınca başlar. Bu seçenek kapatılırken mobil veri harcanacağı sorulur.</li>
-  <li>Kullanmadığınız dilleri çöp kutusu simgesiyle silip yer açabilirsiniz. İngilizce paketi çeviri motorunun parçasıdır, silinemez.</li>
+  <li>Ana ekranda <strong>Canlı not kayıt</strong> düğmesine dokunun.</li>
+  <li>Üstteki <strong>Konuşma dili</strong> kutusundan dili seçin (8 dil).</li>
+  <li>Mikrofona dokunun ya da basılı tutun; konuşulanlar cümle cümle yazılır ve otomatik noktalanır.</li>
+  <li>Bitince durdurun; hepsi tek not olarak kaydedilir.</li>
 </ol>
+<ul>
+  <li>Eski kayıtlar üstteki <strong>Kayıtlar</strong> (saat simgesi) düğmesindedir.</li>
+  <li><strong>Toplantı odası</strong> modu uzaktaki konuşmacının sesini yükseltir (Android 13 ve üstü). Telefonu masanın ortasına koyun.</li>
+  <li>Kaydı açınca <strong>Temize çek</strong> (dolgu sözleri atar), <strong>Temize çek ve özetle</strong> ve <strong>PDF’e çevir</strong> düğmeleri vardır. Bunlar telefonda çalışır, hak harcamaz.</li>
+  <li>Başkalarının konuşmasını kaydetmeden önce katılımcıları bilgilendirin.</li>
+</ul>
 
-<h3>Tamamen internetsiz kullanım için üç parça</h3>
-<div class="tablo">
-<table>
-  <tr><th>Parça</th><th>Ne işe yarar</th><th>İnternetsiz çalışması için</th></tr>
-  <tr><td><strong>Çeviri</strong></td><td>Metni diğer dile çevirir</td><td>Dil paketini NoteRecord’da bir kez indirmek yeterli (Dil paketleri ekranı)</td></tr>
-  <tr><td><strong>Ses tanıma</strong></td><td>Konuşmayı yazıya çevirir</td><td>Telefonun <strong>çevrimdışı ses paketi</strong> ayrıca indirilmeli: <em>Google uygulaması → profil resmi → Ayarlar → Ses → Çevrimdışı konuşma tanıma → dili indir</em>. Bu NoteRecord’un değil, telefonun ayarıdır.</td></tr>
-  <tr><td><strong>Sesli okuma</strong></td><td>Karşılıklı konuşmada çeviriyi okur</td><td>O dilin sesi telefonun metin okuma ayarlarında yüklü olmalı (Samsung’da genellikle <em>Ayarlar → Genel yönetim → Metin okuma çıkışı</em>).</td></tr>
-</table>
-</div>
-
-<div class="kutu">
-<strong>Özetle:</strong> Çeviri paketini indirmek tek başına yetmez. Konuşmanın yazıya
-çevrilmesi için telefonun çevrimdışı ses paketi de gerekir. Yolculuktan önce Wi-Fi’dayken
-üçünü de hazırlarsanız NoteRecord internetsiz çalışır.
-</div>
-
-<h3>İnternetsiz çalışıp çalışmadığını deneme</h3>
+<h2 id="konusma">9. Karşılıklı konuşma</h2>
 <ol>
-  <li>Telefonu uçak moduna alın (Wi-Fi da kapalı olsun).</li>
-  <li>Karşılıklı konuşmada mikrofona basıp birkaç cümle söyleyin.</li>
-  <li>Konuşma yazıya dönüşüyor ve çevriliyorsa her şey hazırdır. Yazıya dönmüyorsa ses paketi, yazıya dönüp çevrilmiyorsa çeviri paketi eksiktir.</li>
+  <li>Ana ekranda <strong>Karşılıklı konuşma</strong> düğmesine dokunun ve telefonu iki kişinin arasına koyun.</li>
+  <li>Alt yarı sizin, üst yarı (ters) karşınızdakinindir. Herkes kendi dilini seçer.</li>
+  <li>Konuşan kişi kendi mikrofonuna dokunur ya da basılı tutar. Söylenen, karşı tarafın dilinde yazılır ve sesli okunur.</li>
+  <li><strong>💾</strong> ile konuşmayı kaydedin.</li>
 </ol>
+<p>Diller: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça ve Rusça. Çeviri telefonda yapılır ve anlamı yaklaşık verir; önemli metinlerde kontrol edin.</p>
 
-<h2>Alışveriş listesine sesle ekleme</h2>
+<h2 id="internetsiz">10. İnternetsiz çeviri</h2>
+<p>Dil paketleri uygulamanın içinde gelmez. Her dil, ilk kullanımda (yaklaşık 30 MB) bir kez indirilir; sonra o dille çeviri internetsiz çalışır.</p>
 <ul>
-  <li><strong>Listenin adıyla:</strong> “Market alışverişine süt ve ekmek ekle” — o adlı liste yoksa açılır, varsa maddeler ona eklenir.</li>
-  <li><strong>Liste adı söylemeden:</strong> “6 elektrik prizi ekle”, “süt, ekmek ve 2 kilo domates ekle” — maddeler <strong>en son kullandığınız alışveriş listesine</strong> eklenir. Hiç liste yoksa söylenen not olarak kaydedilir.</li>
-  <li>“Elektrik prizi”, “zeytin yağı”, “diş macunu” gibi iki kelimelik adlar tek madde olarak eklenir. Farklı maddeleri ayırmak için aralarında “ve” deyin ya da kısa duraklayın.</li>
-  <li>Daha önce alınıp işaretlenmiş bir madde yeniden istenirse yeni satır açılmaz, yeniden “alınacak” olarak işaretlenir.</li>
-  <li>Malzemeleri önce, liste adını sonra da söyleyebilirsiniz: “1 kilogram et, 2 kilogram şeker malzeme listesine ekle” → <strong>Malzeme listesi</strong>; “Diş macunu, beyaz deterjan alışveriş listesi oluştur” → <strong>Alışveriş listesi</strong>. “Alınacak”, “ekle” gibi kelimeler madde olmaz; “kilogram”, “paket” gibi birimler ürünle tek madde kalır.</li>
-  <li>“Daha”, “bir tane daha”, “biraz daha”, “de/da” ve yer adları (markete, bakkala, manava, pazara, eczaneye, marketten…) da madde olmaz: “Markete 2 süt daha ekle” → <strong>2 süt</strong>. “Ayrıca”, “yine”, “tekrar”, “fazladan”, “bir daha”, sayıdan önceki “ekstra” ve “koy”, “ilave et”, “eklensin”, “ekleyelim” de madde olmaz; “2 ekmekle 3 süt” iki madde olur (<strong>2 ekmek</strong>, <strong>3 süt</strong>).</li>
-  <li><strong>Liste cümlesi gün ya da saat de içeriyorsa</strong> (“Yarın marketten bir adet mangal kömürü ve iki adet çıra alınacak.”) önce liste oluşturulur. Ardından “… için takvime hatırlatma da ekleyeyim mi?” diye sorulur. <strong>Evet, ekle</strong> derseniz “Market alışverişi” adlı bir hatırlatma eklenir; maddeler hatırlatmanın notuna yazılır, saat söylenmediyse 09:00 olur. Sonuç mesajı hem listenin hem hatırlatmanın oluştuğunu söyler. <strong>Hayır, yalnız liste</strong> derseniz yalnız liste kalır. Toplam 1 hak düşer.</li>
+  <li>Yolculuktan önce <strong>⚙ Ayarlar → Dil ve çeviri paketleri</strong>’nden dilleri Wi-Fi’dayken indirin.</li>
+  <li>Konuşmanın internetsiz yazıya dökülmesi için telefonun çevrimdışı ses paketi de gerekir: Google uygulaması → Ayarlar → Ses → Çevrimdışı konuşma tanıma.</li>
+  <li>Denemek için uçak modunu açıp Karşılıklı konuşmada birkaç cümle söyleyin.</li>
 </ul>
 
-<h2>Sesle takvime ekleme</h2>
+<h2 id="acil">11. Acil durum</h2>
+<div class="kutu"><strong>Bu özellik başlangıçta kapalıdır.</strong> NoteRecord resmî acil çağrı hizmetinin yerini tutmaz.</div>
+<ol>
+  <li><strong>⚙ Ayarlar → Acil durum</strong>’dan özelliği açın, yakın kişinizi seçin ve ev adresinizi yazın. <strong>Acil çağrıyı dene</strong> ile hiçbir numara aranmadan deneyin.</li>
+  <li>Acil durumda mikrofona “İmdat”, “Yardım edin”, “Ambulans” deyin ya da ana ekrandaki kırmızı ACİL düğmesine basın. Sözler 8 dilde tanınır; kullanım hakkı gerekmez.</li>
+  <li>15 saniyelik geri sayım başlar; yanlışsa ekrana dokunup iptal edin.</li>
+  <li>Önce yakınınız aranır. Sonra acil numaranın (Türkiye’de 112) arama ekranı açılır; yeşil tuşa siz basarsınız.</li>
+  <li>Konumunuzu içeren mesaj hazır açılır; Gönder’e siz basarsınız.</li>
+</ol>
+<p>Android, uygulamaların acil numarayı kendiliğinden aramasına ve SMS göndermesine izin vermez. Telefonunuzun kendi acil SOS özelliği (güç tuşuna art arda 5 kez basmak) da vardır.</p>
+
+<h2 id="ayarlar">12. Ayarlar</h2>
+<p>Sağ üstteki <strong>⚙</strong> simgesi <strong>Ayarlar</strong>’ı açar.</p>
+<div class="tablo"><table>
+  <tr><th>Bölüm</th><th>İçinde</th></tr>
+  <tr><td><strong>Ses ve bildirim</strong></td><td>Hatırlatma süresi ve sesi, varsayılan randevu saati, kaydedince titreşim, sesli yanıtlar, <strong>Konuşma sesi</strong> (ses, hız, perde).</td></tr>
+  <tr><td><strong>Genel ayarlar</strong></td><td>Tema, konuşma dilini kendiliğinden algılama, silmeden önce sorma, kişisel kelimeler, tüm verileri silme.</td></tr>
+  <tr><td><strong>Notlar ve yedekleme</strong></td><td>Kopyalanan listeyi ekle, <strong>Notları dışa aktar</strong>, <strong>Notları içe aktar</strong>, yedek hatırlatması.</td></tr>
+  <tr><td><strong>Dil ve çeviri paketleri</strong></td><td>Çeviri dillerini indirme ve silme.</td></tr>
+  <tr><td><strong>Yardım ve belgeler</strong></td><td>Bu kılavuz, gizlilik politikası, iletişim ve sürüm.</td></tr>
+  <tr><td><strong>Acil durum</strong></td><td>Özelliği açma, yakın kişi, ev adresi, deneme.</td></tr>
+  <tr><td>Ana ekrana düğme ekle</td><td>Kırmızı acil düğmesi ya da mikrofon widget’ı.</td></tr>
+  <tr><td>Diğerleri</td><td>Uygulamayı değerlendir, Reklam gizlilik seçenekleri, <strong>Destekçi ol</strong>.</td></tr>
+</table></div>
+
+<h2 id="yedek">13. Yedekleme</h2>
 <ul>
-  <li>Etkinliği tarih ya da saatle söyleyin: “Yarın saat 3’te diş randevusu”, “Haftaya salı 10:30’da kuaför”, “Üç gün sonra annemi ara”, “15 Mart saat 14’te toplantı takvime ekle”.</li>
-  <li>Anlaşılanlar: bugün, yarın, öbür gün, gün adları, “haftaya salı”, “önümüzdeki cuma”, “3 gün sonra / 2 hafta sonra”, “20 dakika sonra / 2 saat sonra / yarım saat sonra” (tam o kadar sonrası), “15 Mart” gibi tarihler, “ayın 15’inde” (bu ayın 15’i; geçtiyse gelecek ayın), “10:30”, “saat 9”, “akşam 8”, “akşam yedide”, “saat beşte” gibi saatler.</li>
-  <li><strong>Gün dilimi:</strong> Saat söylenmeden “bu akşam”, “yarın akşam”, “bu öğleden sonra”, “yarın sabah” derseniz randevu akşam <strong>20:00</strong>’ye, öğleden sonra 15:00’e, gece 22:00’ye, sabah ise ayarladığınız sabah saatine yazılır. Örnek: “Bu akşam sinema” → bugün 20:00. Geçmişi anlatan cümleler (“Bu sabah kahvaltıda yumurta yedim”) not olarak kalır.</li>
-  <li>Takvim başlığında adlar söylediğiniz gibi büyük harfle kalır: “Yarın Ayşe’yle kahve” → “Ayşe’yle kahve”.</li>
-  <li>Randevudan ayarlanan süre kadar önce (varsayılan 15 dakika) hatırlatma gösterilir; süre <strong>⚙ Ayarlar → Ses ve bildirim</strong>’den değişir. Takvim ekranından randevuyu telefonun kendi takvimine de ekleyebilirsiniz.</li>
-  <li>Alışveriş hatırlatmasının <strong>maddeleri</strong> ana ekrandaki kartta ve takvimde başlığın altında görünür. Küçük ekranda ya da büyük yazıda randevulara ulaşmak için takvim sayfasını yukarı kaydırın. <strong>Telefon takvimine ekle</strong> dediğinizde aynı detay telefon takviminde randevunun açıklamasına da yazılır.</li>
-  <li><strong>Geçmiş tarihli kayıt:</strong> Tarihi <strong>yılıyla</strong> söylerseniz geçmiş bir günü de takvime yazabilirsiniz: “12 Kasım 2026 tarihinde sabah dişim çekildi” → 12 Kasım 2026 09:00, “Dişim çekildi”. Mesajda “geçmiş tarih olarak yazıldı” görünür; hatırlatma kurulmaz. Yıl söylenmezse tarih eskisi gibi ileriye (gelecek yıla) yazılır.</li>
-  <li><strong>Belirsiz sözler randevu olmaz:</strong> “bir gün”, “günün birinde”, “günlerden” gibi belirsiz sözler geçen cümleler ve 25 kelimeden uzun olup saat, tarih ya da takvim sözü içermeyen cümleler randevu değil <strong>not</strong> olur.</li>
-  <li>“Sabah” ya da “gece” denmeden söylenen 1–6 arası saatler öğleden sonra sayılır: “saat üçte” <strong>15:00</strong>’tir, “sabah altıda” 06:00’dır. Saat yazıyla da anlaşılır (“on birde”, “dört buçukta”).</li>
-  <li><strong>Tekrarlayan randevu:</strong> Cümleye “her gün / her sabah / her akşam / her gece”, “her hafta / her pazartesi…”, “her ay / her ayın 5’i” ya da “her yıl” eklerseniz randevu tekrarlanır. Örnek: “Her gün saat 8’de yürüyüşe çıkmam lazım takvime ekle” → “Yürüyüşe çıkmam lazım”, her gün 08:00.
-    <ul>
-      <li>Randevu söylediğiniz saatte (saat söylemezseniz Ses ve bildirim ayarındaki saatte, varsayılan 09:00) gelecekteki ilk uygun günden başlar.</li>
-      <li>Takvimde her uygun günde <strong>Her gün</strong>, <strong>Her hafta</strong>, <strong>Her ay</strong> ya da <strong>Her yıl</strong> etiketiyle görünür; hatırlatma her seferinde ayarlanan süre kadar önce (varsayılan 15 dakika) gelir. Ana ekrandaki kartın alt yazısı “Takvim · Her gün · ilk tarih” biçimindedir.</li>
-      <li>Saat söylemediğiniz “her gün…” cümlesinde “takvim” ya da “hatırlat” demezseniz kayıt not olur.</li>
-      <li>Ay günü rakamla söylenmelidir (“her ayın 5’inde”). Ayın 31’i seçildiyse 31 çekmeyen aylarda randevu görünmez.</li>
-      <li>Tekrarlayan randevuyu silmek bütün tekrarları siler; tek bir gün silinemez.</li>
-      <li><strong>Telefon takvimine ekle</strong> de randevuyu tekrarlı ekler. Elle <strong>Randevu ekle</strong> penceresinde tekrar seçeneği yoktur.</li>
-    </ul>
-  </li>
-  <li>Hatırlatmanın uygulama kapalıyken de zamanında gelmesi için ilk randevuda açılan <strong>Alarmlar ve hatırlatıcılar</strong> iznini açın. Samsung telefonlarda ayrıca <strong>Ayarlar → Uygulamalar → NoteRecord → Pil → Kısıtlanmamış</strong> seçin. Bildirim telefonun kısa bildirim sesini bir kez çalar.</li>
+  <li><strong>Otomatik:</strong> Telefonda Google yedeklemesi açıksa notlarınız Google hesabınıza yedeklenir ve yeni telefonda geri gelir.</li>
+  <li><strong>Elle:</strong> <strong>⚙ Ayarlar → Notlar ve yedekleme → Notları dışa aktar</strong> bir yedek dosyası oluşturur; Drive’a ya da e-postaya gönderin. Geri almak için <strong>Notları içe aktar</strong>’ı kullanın; var olan notlarınız silinmez.</li>
+  <li>Yedek dosyası yakın kişi ve ev adresini de içerir; yalnız güvendiğiniz yerlere gönderin.</li>
 </ul>
 
-<h2>Ana ekran mikrofon widget’ı</h2>
+<h2 id="haklar">14. Kullanım hakkı ve Destekçi paketi</h2>
 <ul>
-  <li><strong>Ekleme:</strong> <strong>⚙ Ayarlar → Ana ekrana mikrofon ekle</strong> ile ekleyin ya da telefonun widget listesinden NoteRecord mikrofonunu elle ana ekrana yerleştirin.</li>
-  <li><strong>Kullanım:</strong> Widget’a dokununca uygulama açılır ve dinleme hemen başlar.</li>
-  <li><strong>Başka ekran açıksa</strong> (ör. Karşılıklı konuşma) o ekran kapanmaz ve dinleme başlamaz; “Dinleme ana ekrandan başlar. Bu ekranı kapatıp mikrofona yeniden dokunun.” mesajı çıkar.</li>
-  <li><strong>Kullanım hakkı bittiyse</strong> mikrofon düğmesine basmışsınız gibi aynı uyarı gelir.</li>
+  <li>Her sesli komut ve her kaydedilen canlı not ya da konuşma bir hak harcar. Rehbere ekleme ve acil durum hak harcamaz.</li>
+  <li>Hakkınız bitince <strong>Kullanım Hakkı Kazan</strong> ile kısa bir reklam izleyip 5 hak alırsınız.</li>
+  <li><strong>Destekçi ol</strong>: 6 ay, 1, 2 ya da 3 yıl boyunca reklamsız ve sınırsız kullanım. Tek seferlik ödemedir, otomatik yenilenmez.</li>
+  <li>Telefon değiştirince aynı Google hesabıyla <strong>Satın alımları geri yükle</strong>’ye basın.</li>
 </ul>
 
-<h2>Ana ekran acil durum düğmesi (kırmızı widget)</h2>
+<h2 id="sorunlar">15. Sık sorunlar ve izinler</h2>
 <ul>
-  <li><strong>Ekleme:</strong> <strong>⚙ Ayarlar → Ana ekrana acil durum düğmesi ekle</strong> ile ekleyin ya da telefonun widget listesinden <strong>NoteRecord acil durum</strong>’u seçin. Üzerinde büyük kırmızı <strong>ACİL</strong> yazar.</li>
-  <li><strong>Kullanım:</strong> Basınca konuşmanız gerekmez; acil ekranı hemen açılır ve sıra aynen işler: 15 saniye geri sayım, yakınınızın otomatik aranması, ardından acil numaranın arama ekranı ve konum mesajı.</li>
-  <li><strong>Yanlışlıkla basarsanız</strong> 15 saniye içinde ekrana dokunun; iptal olur.</li>
-  <li><strong>Acil durum özelliği kapalıysa</strong> düğmeye basınca sormadan açılır. Düğmeyi ana ekrana eklemek bu izni vermek sayılır.</li>
-  <li><strong>Yakın kişi seçmediyseniz</strong> yalnız acil numaranın arama ekranı açılır; yeşil tuşa siz basarsınız (Android, uygulamaların acil numarayı kendisinin aramasına izin vermez).</li>
+  <li><strong>Ses tanınmıyor:</strong> İnterneti ve mikrofon iznini kontrol edin. Play Store’dan Google ve Speech Services by Google uygulamalarını güncelleyin.</li>
+  <li><strong>Hatırlatma gelmiyor:</strong> Bildirim ve “Alarmlar ve hatırlatıcılar” iznini açın.</li>
+  <li><strong>Yanlış dil:</strong> Mikrofon uygulamanın dilinde dinler. Başka dilde konuşmak için 🌐 ile dili değiştirin.</li>
+  <li><strong>İzinler:</strong> Mikrofon (sesli komutlar), rehber ve telefon (arama ve acil durum), konum (yalnız acil durum), bildirim ve alarm (hatırlatmalar). Reddedilen izni Android Ayarlar → Uygulamalar → NoteRecord → İzinler’den verebilirsiniz.</li>
+  <li><strong>İnternet</strong> yalnız ses tanıma, dil paketi indirme, reklam ve satın alma için gerekir.</li>
 </ul>
 
-<h2>Listeler, takvim ekranı ve paylaşım</h2>
-<ul>
-  <li><strong>Liste:</strong> ☰ → <strong>Listeler</strong> sayfasında bir listeye dokunun. Maddeleri işaretleyerek “alındı” yapın, altta <strong>Madde ekle...</strong> alanından yenisini yazın. Bir maddeyi X ile ya da sola kaydırarak silerseniz 5 saniye <strong>Geri al</strong> çıkar; dokunursanız madde aynı yerine döner. Üstteki süpürge simgesi (<strong>Alınanları temizle</strong>) işaretlenmiş maddeleri listeden kaldırır; <strong>Paylaş (WhatsApp vb.)</strong> simgesi listeyi işaretlenebilir metin olarak paylaşır.</li>
-  <li><strong>Takvim:</strong> Tür düğmelerinin altındaki takvim simgesi (<strong>NoteRecord takvimi</strong>) randevuları gün gün gösterir. Görünümü <strong>Hafta</strong>, <strong>2 Hafta</strong> ya da <strong>Ay</strong> olarak seçin. <strong>Randevu ekle</strong> ile elle randevu girer; her randevuda <strong>Telefon takvimine ekle</strong>, <strong>Düzenle</strong> (✎), paylaşma ve silme düğmeleri bulunur. <strong>Düzenle</strong> ile randevunun başlığını, tarihini ve saatini değiştirirsiniz; hatırlatma yeni zamana kurulur. Tekrarlanan randevuda değişiklik bütün tekrarlara uygulanır. Randevuyu önceden telefon takvimine eklediyseniz oradaki kayıt kendiliğinden değişmez; gerekirse yeniden ekleyin. Geçmiş randevular <strong>Geçmiş randevu</strong> olarak işaretlenir.</li>
-  <li><strong>Gelen paylaşımı eklemek:</strong> Başka bir uygulamada (ör. WhatsApp) liste ya da notu paylaşırken paylaşım menüsünden <strong>NoteRecord’a ekle</strong>’yi seçin. Ya da mesajı kopyalayıp NoteRecord’da <strong>⚙ Ayarlar → Notlar ve yedekleme → Kopyalanan listeyi ekle</strong>’ye dokunun. Ne ekleneceği (yeni liste, mevcut listeye maddeler, randevu ya da not) gösterilir ve <strong>NoteRecord’a eklensin mi?</strong> diye sorulur; <strong>Ekle</strong>’ye basarsanız eklenir, <strong>Vazgeç</strong> ile vazgeçersiniz.</li>
-  <li><strong>Not Uçuşu oyunu:</strong> Sağ üstteki oyun kolu simgesiyle açılan <strong>Not Uçuşu oyunu</strong> küçük bir oyundur; notu kalemlerin arasından geçirmek için ekrana dokunun. Kullanım hakkı harcamaz.</li>
-  <li><strong>Uygulamayı değerlendir:</strong> <strong>⚙ Ayarlar → Uygulamayı değerlendir</strong> Google Play sayfasını açar. Uygulama, birkaç gün kullandıktan sonra başarılı bir kaydın ardından nadiren (en çok iki ayda bir) Google’ın puan penceresini de gösterebilir; puan vermek isteğe bağlıdır ve hak kazandırmaz.</li>
-  <li><strong>Yardım ve belgeler:</strong> <strong>⚙ Ayarlar → Yardım ve belgeler</strong> bu kullanım kılavuzunu ve gizlilik politikasını açar. Ekranın en altında uygulamanın sürümü yazar (ör. “Sürüm 1.3.6”).</li>
-</ul>
-
-<h2>Komutu açıkça söyleme:“Not al”, “Randevu oluştur”</h2>
-<p>Uygulama söylediğinizden ne istendiğini kendisi anlar. Bir cümle yanlış anlaşılırsa başına komutu ekleyin: <strong>“Not al: yarın anneme çiçek al”</strong> her zaman not olur, <strong>“Randevu oluştur: cuma saat 14’te kuaför”</strong> her zaman takvime eklenir. “… not al” diye cümlenin sonunda da söyleyebilirsiniz. Komutu söylemezseniz her şey eskisi gibi çalışır.</p>
-<ul>
-  <li><strong>Not sözleri (Türkçe):</strong> “Not al”, “Not et”, “Not yaz”, “Not olarak kaydet”. <strong>İngilizce:</strong> “Take a note”, “Make a note”, “Note down”, “Note”.</li>
-  <li><strong>Randevu sözleri (Türkçe):</strong> “Randevu oluştur”, “Randevu ekle”, “Randevu kaydet”, “Randevu kur”. <strong>İngilizce:</strong> “Create an appointment”, “Add an appointment”, “Make an appointment”, “Schedule”.</li>
-</ul>
-
-<h2>Sesle arama (rehberden)</h2>
-<ul>
-  <li>Mikrofona basın ve kişiyi rehberdeki adıyla söyleyin: “Ahmet’i ara”, “Annemi ara”, “Ayşe Kaya’yı ara”.</li>
-  <li>Kişinin <strong>fotoğrafı</strong> (yoksa baş harfleri), adı ve numarası ekranda görünür; 3 saniye sonra kendiliğinden aranır. Yanlış kişiyse <strong>Vazgeç</strong>’e, beklemeden aramak için <strong>Ara</strong>’ya basın.</li>
-  <li>Aynı adda birden çok kişi varsa hangisinin aranacağı sorulur; kişinin birden çok numarası varsa numarayı siz seçersiniz.</li>
-  <li>İlk kullanımda rehber ve arama izni istenir. Rehberiniz yalnızca telefonda okunur, hiçbir yere gönderilmez. Arama izni vermezseniz numara telefonun tuş takımında açılır. Ad rehberde yoksa “Rehberde … bulunamadı” denir; söylediğiniz not olarak kaydedilmez ve kullanım hakkı düşmez. Ses tanıma adı farklı yazsa bile (ör. uygulama İngilizceyken söylenen Türkçe ad) sesçe benzeyen kişi bulunur; emin olunamazsa kendiliğinden aranmaz, “Bu kişiyi mi arayalım?” diye sorulur. Her arama bir kullanım hakkı kullanır.</li>
-  <li>Sesle arama yalnızca Türkçe ve İngilizce söylenir. Türkçe: “… ara”. İngilizce: “Call John”, “Phone Mary”, “Ring Sarah”, “Dial Tom”. Rehberdeki ad hangi dilde yazılmış olursa olsun bulunur; Türkçe bir ad İngilizce söylenirse arama başlamadan önce “Bu kişiyi mi arayalım?” diye sorulur.</li>
-</ul>
-
-<h2>Sesle rehbere kişi ekleme</h2>
-<ul>
-  <li>Mikrofona basın; adı ve numarayı “rehbere ekle” ya da “kaydet” sözüyle söyleyin: “Rehbere ekle Ahmet Yılmaz 0532 123 45 67”, “Ayşe’nin numarasını kaydet 0212 555 44 33”, “Yeni kişi Annem 0533 …”. Numarayı rakam rakam ya da “sıfır beş yüz otuz iki…” diye söyleyebilirsiniz; ülke kodu için “artı doksan…” deyin. <strong>İpucu:</strong> Ses tanıma, numarayı rakam rakam söylediğinizde daha doğru yazar: “sıfır beş beş beş, bir iki üç…”. “Beş yüz elli beş” gibi öbek hâlinde söyleyince bazen bir rakam düşer; kart numaranın eksik göründüğünü söylerse kaydetmeden önce düzeltin.</li>
-  <li>Ad ve numara bir kartta gösterilir ve sesli okunur. Yanlış duyulduysa kartta düzeltin; ses tanıma numarayı eksik yazdıysa kart yine açılır ve numarayı orada tamamlarsınız. Söylediğiniz ad rehberde zaten varsa numaranın o kişiye mi ekleneceği, yoksa yeni kişi mi oluşturulacağı sorulur. Numara rehberinizde zaten kayıtlıysa kartta hangi adla kayıtlı olduğu yazar. Bu denetim için rehber izni verilmediyse ilk seferde sorulur; izin vermeseniz de kişiyi ekleyebilirsiniz.
-  <li><strong>Rehbere ekle</strong>’ye basınca telefonun <strong>Kişiler</strong> uygulaması ad ve numara dolu açılır. Kişinin hangi hesaba (Google ya da telefon) kaydedileceğini orada seçer, son <strong>Kaydet</strong>’e kendiniz basarsınız. NoteRecord rehberinize kendisi yazmaz; bunun için ek izin istemez.</li>
-  <li>Söylediğiniz not olarak kaydedilmez ve kullanım hakkı düşmez. Komut yalnızca Türkçe ve İngilizce söylenir. İngilizce: “Add contact John Smith 555 123 4567”, “Save Mary’s number to my contacts …”, “New contact Tom …”.</li>
-  <li><strong>Var olan kişiye ikinci numara:</strong> “Ahmet’e numara ekle 0533 111 22 33”, “Ahmet Yılmaz’ın iş numarası 0212 …”, “Annem’in ikinci numarasını kaydet 0544 …” deyin. Kişi rehberde bulunur; kartta kayıtlı numaraları ve yeni numara görünür, numarayı düzeltip türünü (Cep, Ev, İş, Diğer) seçebilirsiniz. <strong>Numara ekle</strong>’ye basınca o kişinin Kişiler’deki düzenleme ekranı yeni numara dolu açılır; <strong>Kaydet</strong>’e siz basarsınız. Numara o kişide zaten varsa söylenir. Aynı adda birden çok kişi varsa hangisi olduğu sorulur; kişi bulunamazsa yeni kişi olarak eklemek önerilir. Rehber izni vermezseniz Android’in kişi seçme ekranı açılır, kişiyi kendiniz seçersiniz. Bazı telefonlar seçilen türü göstermeyip numarayı Cep olarak ekleyebilir. İngilizce: “Add number 555 123 4567 to John”, “Add John’s work number …”, “Another number for Mary …”.</li>
-</ul>
-
-<h2>Acil durum (imdat çağrısı)</h2>
-<ul>
-  <li>Bu özellik başlangıçta <strong>KAPALI</strong>dır. Aşağıdakileri okuyup anladıktan sonra <strong>⚙ Ayarlar → Acil durum</strong>’dan açın; açıkken kırmızı <strong>AÇIK</strong> yazar ve istediğiniz zaman yeniden kapatabilirsiniz. Kapalıyken “İmdat” sözü normal not olarak kaydedilir.</li>
-  <li>Ana ekranda mikrofona basın ve “İmdat”, “Yardım edin”, “Ambulans”, “Polis”, “Yangın var” ya da “Düştüm, kalkamıyorum” deyin. Acil sözleri uygulama dili ne olursa olsun <strong>8 dilde</strong> tanınır (ör. “Help”, “Hilfe”, “Au secours”, “Socorro”, “Aiuto”, “النجدة”, “Помогите”): telefonu kullanan bir misafir ya da turist kendi dilinde yardım isteyebilir. Durdur tuşuna basmanız gerekmez; acil ekranı kendiliğinden açılır. Kullanım hakkı bitmiş olsa da çalışır ve hak harcamaz.</li>
-  <li>Acil durumu <strong>AÇIK</strong> yaparken (onay ve mikrofon bilgisinden sonra) izinler hemen istenir: önce <strong>konum</strong>, sonra <strong>telefon araması</strong> izni; her biri önce kısa bir açıklama penceresiyle sorulur. Arama izni verilirse acil durumda yakın kişi hiçbir tuşa basmadan aranır; verilmezse telefonun arama ekranı açılır ve <strong>yeşil tuşa</strong> basmanız gerekir. <strong>⚙ Ayarlar → Acil durum</strong> ekranında arama izninin durumu (“Arama izni var” / “Arama izni yok”) görünür; izin yoksa <strong>İzin ver</strong> düğmesiyle sonradan verebilirsiniz.</li>
-  <li>Kırmızı ekranda <strong>15 saniyelik geri sayım</strong> başlar. Ekran kaydırmadan tek sayfaya sığar. Yanlışlıkla söylendiyse ekranın herhangi bir yerine dokunarak iptal edin.</li>
-  <li>Süre dolunca (ya da <strong>Hemen ara</strong>’ya basınca) <strong>önce seçtiğiniz yakın kişi otomatik aranır</strong>; ekrana dokunmanız gerekmez. Yakın kişi seçmediyseniz doğrudan acil numaraya geçilir.</li>
-  <li>Görüşme bitince <strong>15 saniyelik ikinci geri sayım</strong> başlar; telefon hâlâ çalıyor ya da görüşme sürüyorsa geri sayım görüşme bitene kadar bekler; görüşme bittiğinde önde başka bir ekran (arama kaydı, rehber) kaldıysa geri sayım NoteRecord’a dönünce başlar. Bu durumda telefonda <strong>“Acil durum sürüyor”</strong> bildirimi çıkar; yakınınıza ulaşamadıysanız bildirime dokunun, geri sayım başlar. Acil durum ekranı açıkken telefon kilitlense de görüşme bitince NoteRecord kilit ekranının üstünde görünür. Anonsta “Yakınınız size ulaştıysa ya da yanlış alarmsa, acil numarayı aramamak için ekrana dokunun” denir; dokunursanız acil numara aranmaz. Dokunmazsanız telefonun arama ekranı bulunduğunuz ülkenin acil numarasıyla (Türkiye’de 112) açılır ve “yeşil tuşa basın” denir; aramak için <strong>yeşil tuşa</strong> basın. Arama ekranı birkaç saniye sonra hâlâ açıksa bu hatırlatma bir kez daha yapılır. Android, uygulamaların acil numarayı kendiliğinden aramasına izin vermez ve karşı tarafın aramayı açıp açmadığını uygulamalara bildirmez. Ardından konumunuzu içeren mesaj SMS uygulamasında hazır açılır; “Konum mesajı hazır, göndermek için Gönder düğmesine basın” diye sesli ve yazılı hatırlatılır, gönder tuşuna siz basarsınız. Google Mesajlar gibi destekleyen mesaj uygulamalarında gönderince NoteRecord’a kendiliğinden dönülür; dönülmezse geri tuşuna basın. Mesaj ekranından NoteRecord’a dönünce “Acil durum adımları tamamlandı. Gerektiğinde kırmızı acil düğmesine yeniden basabilirsiniz.” denir ve ekranda yazar. Ardından acil durum ekranı kapanır: kırmızı acil düğmesiyle başladıysanız uygulama tamamen kapanır (son kullanılanlarda da kalmaz) ve telefonun ana ekranına (kırmızı düğmenin olduğu yere), uygulamanın içinden “İmdat” diyerek başladıysanız NoteRecord’un ana ekranına dönülür. Yakın kişi seçilmediyse konum mesajı adımı yoktur; bu bitiş acil numaranın arama ekranından dönünce yapılır. Google Play kuralı gereği uygulama SMS’i kendiliğinden gönderemez. Anonslarda acil numara Türkiye, Almanya, Fransa, İspanya ve İtalya’da bütün sayı olarak (“yüz on iki”), diğer ülkelerde rakam rakam (“dokuz bir bir”) okunur.</li>
-  <li>Konumunuz (enlem, boylam ve adres) ekranda büyük yazılır; operatöre okuyabilirsiniz. Konum kapalıysa <strong>Konumu aç</strong> düğmesi çıkar; konum bulunamazsa kayıtlı ev adresiniz gösterilir. Telefonun kendi arama ekranından yapılan acil aramada telefon, ülkenizde destekleniyorsa konumunuzu acil çağrı merkezine kendisi iletir.</li>
-  <li><strong>⚙ Ayarlar → Acil durum</strong>: yakın kişiyi rehberden seçin, ev adresinizi yazın ve <strong>Acil çağrıyı dene</strong> ile her şeyi hiçbir numara aranmadan deneyin.</li>
-  <li>Acil durum özelliğini ilk açtığınızda, gerçek bir acil durumda gecikme olmasın diye, konuşma tanıma hakkında kısa bir bilgi penceresi çıkar (aşağıdaki “Mikrofon ve konuşma tanıma” bölümüne bakın). Yakın kişi ve ev adresi Google’ın otomatik yedeğine girmez; yeni telefonda yeniden girmeniz gerekir (bkz. “Notları yedekleme”).</li>
-  <li>Telefonunuzun kendi acil SOS özelliği de vardır: güç tuşuna art arda 5 kez basın; telefon kilitliyken de çalışır. Tam otomatik acil çağrı için bunu açabilirsiniz (Samsung’da: <strong>Ayarlar → Güvenlik ve acil durum → Acil SOS</strong>; yan tuşa art arda 5 kez basılır). Acil durum ayarları ekranında da bu kısıtları anlatan bir not vardır. NoteRecord resmî acil çağrı hizmetinin yerini tutmaz.</li>
-</ul>
-
-<h2>Konuşan ses (Konuşma sesi)</h2>
-<ul>
-  <li>NoteRecord’un sesli yanıtları telefonun metin okuma motoruyla okunur; uygulamada sabit bir ses yoktur.</li>
-  <li><strong>⚙ Ayarlar → Ses ve bildirim → Konuşma sesi</strong> ekranından telefonda yüklü, <strong>uygulama dilindeki sesler</strong> arasından seçim yapın, <strong>konuşma hızını</strong> ve <strong>ses perdesini</strong> ayarlayın. Her değişiklikte örnek cümle (“Merhaba, Market alışveriş listenize, süt ve ekmek eklendi.”) okunur; <strong>Dene</strong> ile tekrar dinleyebilirsiniz.</li>
-  <li>Bu ayarlar yalnızca NoteRecord’u etkiler; telefonun genel metin okuma ayarı değişmez. <strong>Varsayılan</strong> ile telefonun sesine geri dönülür.</li>
-  <li>Karşılıklı konuşmada diğer dillerdeki çeviriler o dilin varsayılan sesiyle, seçtiğiniz hız ve perdede okunur.</li>
-  <li>Telefonun ses motorunda uygulama dili için ses yoksa NoteRecord, yüklüyse Google ses motoruna kendiliğinden geçer. Hiç ses yoksa yanıt yabancı bir sesle okunmaz; yalnız ekranda yazılı kalır ve bir kez uyarı çıkar. <strong>Konuşma sesi</strong> ekranındaki <strong>{dil} sesi indir</strong> düğmesi (ör. “Türkçe sesi indir”) Android’in ses indirme ekranını açar.</li>
-  <li>Listede istediğiniz ses yoksa: telefonda <em>Ayarlar → Genel yönetim → Metin okuma çıkışı</em> bölümünden yeni ses indirebilirsiniz.</li>
-</ul>
-
-<h2>Ayarlar</h2>
-<p>Ana ekranın sağ üstündeki <strong>⚙ çark</strong> simgesi <strong>Ayarlar</strong>’ı açar. Sırasıyla: <strong>Ses ve bildirim</strong>, <strong>Genel ayarlar</strong>, <strong>Notlar ve yedekleme</strong>, <strong>Dil ve çeviri paketleri</strong>, <strong>Yardım ve belgeler</strong>, <strong>Acil durum</strong>, <strong>Ana ekrana acil durum düğmesi ekle</strong>, <strong>Ana ekrana mikrofon ekle</strong>, <strong>Uygulamayı değerlendir</strong>, <strong>Reklam gizlilik seçenekleri</strong> ve en altta <strong>Destekçi ol</strong>. Çarkın solunda <strong>🌐 uygulama dili</strong> ve <strong>Not Uçuşu oyunu</strong> simgeleri vardır.</p>
-<h3>Ses ve bildirim</h3>
-<ul>
-  <li><strong>Randevu hatırlatması:</strong> 5, 10, 15 (varsayılan), 30 ya da 60 dk önce. Değiştirince gelecekteki randevuların en yakın 100’ü yeni süreyle yeniden kurulur.</li>
-  <li><strong>Hatırlatma sesi:</strong> <strong>Bildirim sesi (kısa)</strong> (varsayılan) ya da <strong>Alarm melodisi</strong> 5, 10 veya 15 sn. Alarm melodisi alarm ses düzeyinde çalar ve süresi bitince kendiliğinden susar; bildirim ekranda kalır. Bildirimdeki <strong>Sustur</strong> düğmesi (kilit ekranında da) melodiyi hemen keser ve bildirimi kapatır; bildirime dokunmak, kaydırmak ya da telefonun ses veya güç tuşuna basmak da hemen susturur (Samsung’da Sustur düğmesi birkaç saniye gecikebilir). Alarm bildirimi kilit ekranında da görünür (randevu başlığıyla); telefonun “içeriği gizle” ayarı yine geçerlidir. Samsung telefonlarda bildirim ekranın üstünde yalnız kenar ışığı olarak görünüyorsa: Ayarlar → Bildirimler → Bildirim açılır penceresi stili → <strong>Ayrıntılı</strong>. Telefon Rahatsız etmeyin modundaysa Android ayarlarınıza göre çalmayabilir. Değiştirince gelecekteki randevuların hatırlatmaları yeni sesle yeniden kurulur.</li>
-  <li><strong>Saat söylenmezse randevu saati:</strong> 07:00–12:00 arası seçilir (varsayılan 09:00). Bugünün gün adı söylenip saat söylenmezse (ör. pazartesi akşamı “Pazartesi raporu bitir”) bu saat geçtiyse randevu gelecek haftaya yazılır. Aynı başlık ve saatte randevu zaten varsa yeniden eklenmez; “Bir kez daha ekleyeyim mi?” diye sorulur ve onaylarsanız eklenir.</li>
-  <li><strong>Kaydedince titreşim:</strong> Not, liste ve randevu kaydedilince telefon kısa titreşir (varsayılan açık); sesli yanıt ne olursa olsun açılıp kapatılabilir.</li>
-  <li><strong>Sesli yanıtlar:</strong> <strong>Açık</strong> (varsayılan) tam cümleyi okur; <strong>Kısa</strong> “Kaydedildi.” gibi kısa bir söz söyler; <strong>Kapalı</strong> hiçbir şey söylemez, yazı ekranda kalır. Acil durum, uyarılar (hak bitti, internet yok vb.) ve <strong>Sesli oku</strong> her zaman seslidir.</li>
-  <li><strong>Konuşma sesi:</strong> uygulamanın sesli yanıtlarındaki sesi, hızı ve perdeyi seçersiniz (ayrıntı: <em>Konuşan ses</em>).</li>
-</ul>
-<h3>Genel ayarlar</h3>
-<ul>
-  <li><strong>Tema:</strong> <strong>Telefona göre</strong>, <strong>Açık</strong> ya da <strong>Koyu</strong>.</li>
-  <li><strong>Konuşma dilini kendiliğinden algıla:</strong> Varsayılan kapalıdır; mikrofon yalnız uygulama dilinde dinler. Açarsanız Türkçe ve İngilizce birlikte dinlenir (Android 14 ve üstü); kayıt yine uygulama dilinde yapılır.</li>
-  <li><strong>Silmeden önce sor:</strong> Varsayılan <strong>açıktır</strong>; kayıt silinmeden önce “Silinsin mi?” diye sorulur. Kapatırsanız silme anında olur ve kısa süre <strong>Geri al</strong> çıkar. Silinen kayıt her durumda önce <strong>çöp kutusuna</strong> gider. Canlı not ve (eski) çeviri kayıtlarında silme her zaman sorulur.</li>
-  <li><strong>Alınanları listeden kaldır:</strong> Varsayılan kapalıdır; açıksa işaretlediğiniz liste maddesi listeden kalkar ve 5 saniye <strong>Geri al</strong> görünür.</li>
-  <li><strong>Kişisel kelimeler:</strong> Sık geçen adları, kurumları ve terimleri ekleyin (ör. “Ayşe Kaya”, “Oktay Hukuk”). Ses tanıma bunları yanlış ya da küçük harfle yazarsa Canlı not kayıt ve Karşılıklı konuşmada doğru yazımla düzeltilir; “oktaya” gibi ekli yazımda ek korunur (“Oktay’”). Çeviride bu adlar çevrilmeden aynen kalır. Liste yalnız telefonda durur, en çok 200 kelime; yedek dosyasına girmez.</li>
-  <li><strong>Çeviride adlar:</strong> Kişisel kelimeler çeviride çevrilmeden aynen aktarılır. Çeviri motoru bunu bozarsa metin korumasız çevrilir.</li>
-  <li><strong>Uzun konuşma:</strong> Noktalamasız uzun bir konuşma çeviriden önce yalnız doğal yerlerinden (ama, çünkü, aksi takdirde… ya da “gerekmektedir” gibi cümle sonu fiilleri) parçalara bölünür; böyle bir yer yoksa cümle bütün çevrilir. Çeviriler noktayla ve büyük harfle birleştirilir, art arda tekrar eden sözler ayıklanır. Canlı not kayıtta noktalamayı uygulama ekler (bkz. Otomatik noktalama); Türkçede Google ses tanıması kendiliğinden noktalama koymaz. Toplantı modunda (Android 13+) telefonun ses tanıması destekliyorsa o da noktalama ekleyebilir. Daha doğru çeviri için cümleler arasında kısa duraklar verin; uzun ve resmî cümlelerde telefon içi çevirinin sınırları vardır.</li>
-  <li><strong>Tüm verileri sil:</strong> Ayrıntı: <em>Gizlilik</em> bölümü.</li>
-</ul>
-<h3>Notlar ve yedekleme</h3>
-<ul>
-  <li><strong>Kopyalanan listeyi ekle</strong>, <strong>Notları dışa aktar</strong> ve <strong>Notları içe aktar</strong> (ayrıntı: <em>Notları yedekleme</em>). Seçince ana ekrana dönülür ve iş orada yapılır.</li>
-  <li><strong>Yedek hatırlatması:</strong> 7 günde bir, 30 günde bir (varsayılan), 90 günde bir ya da <strong>Kapalı</strong>.</li>
-</ul>
-
-<h2>Güncellemeler</h2>
-<ul>
-  <li>NoteRecord'un yeni sürümü Google Play'e çıktığında, uygulamayı açınca ekranın altında <strong>“NoteRecord'un yeni sürümü hazır.”</strong> şeridi ve <strong>Güncelle</strong> düğmesi çıkar. Güncelleme arka planda iner; bu sırada uygulamayı kullanmaya devam edebilirsiniz.</li>
-  <li>İndirme bitince <strong>Yeniden başlat</strong>’a basın; uygulama birkaç saniyede yeni sürümle açılır. Notlarınız ve ayarlarınız korunur. Şeridi kapatırsanız bir sonraki açılışta yeniden sorulur.</li>
-</ul>
-
-<h2>Notları yedekleme</h2>
-<ul>
-  <li><strong>Otomatik:</strong> Telefonunuzda Google yedeklemesi açıksa Android, NoteRecord notlarınızı ve diğer ayarlarınızı Google hesabınıza yedekler ve yeni telefonda ya da uygulamayı yeniden yüklediğinizde geri yükler. Bu durumda ilk açılışta <strong>Yedekten geri yüklendi</strong> penceresi kaç notun geldiğini söyler ve sorar: <strong>Kullan</strong> derseniz notlarla devam edersiniz; <strong>Sil ve temiz başla</strong> derseniz notlar ve ayarlar silinir (kalan hak ve Destekçi paketi korunur), uygulama kapanır ve kendi yedek dosyanızı <strong>Notları içe aktar</strong> ile seçip yükleyebilirsiniz. <strong>Acil durum bilgileri</strong> (yakın kişi adı ve numarası, ev adresi, acil durum özelliğinin açık/kapalı durumu) bu otomatik yedeğe ve telefon aktarımına <strong>dahil edilmez</strong>. Yeni telefona geçince yakın kişiyi ve ev adresini <strong>⚙ Ayarlar → Acil durum</strong>’dan yeniden girin (ya da aşağıdaki elle yedekten geri yükleyin).</li>
-  <li><strong>Elle:</strong> <strong>⚙ Ayarlar → Notlar ve yedekleme → Notları dışa aktar</strong> bir yedek dosyası oluşturur; paylaşım menüsünden Google Drive'a veya e-postaya gönderin. Bu dosya yakın kişi adı ve numarasını ile ev adresinizi de içerir (acil durum özelliğinin açık/kapalı ayarını içermez); dosyayı yalnız güvendiğiniz yerlere gönderin.</li>
-  <li><strong>Geri yükleme:</strong> <strong>⚙ Ayarlar → Notlar ve yedekleme → Notları içe aktar</strong> ile dosyayı seçin. Yalnızca telefonda olmayan notlar eklenir; mevcut notlarınız silinmez, aynı dosyayı iki kez yüklemek notları çoğaltmaz.</li>
-  <li>Yedekte acil durum bilgileri varsa ayrı bir pencere çıkar (<strong>Acil durum bilgileri</strong>): yakın kişi, numara ve ev adresi gösterilir, <strong>Kullanılsın mı?</strong> diye sorulur. Yalnız <strong>Kullan</strong>’a basarsanız kaydedilir; <strong>Kullanma</strong> derseniz telefondaki bilgiler değişmez. Yedekteki telefon numarası geçersizse o numara alınmaz ve size söylenir. Yedek, acil durum özelliğini <strong>asla açmaz</strong>; özellik olduğu gibi kalır, açmak için <strong>Ayarlar → Acil durum</strong>’u kullanın.</li>
-  <li>Güvenlik için yedek dosyası en çok <strong>5 MB</strong> ve en çok <strong>10.000 not</strong> içerebilir; aksi halde açık bir hata mesajı gösterilir ve içe aktarılmaz.</li>
-  <li>İçe aktarmada gelecekteki ve tekrarlanan randevuların en yakın <strong>100</strong> tanesine hatırlatma kurulur; fazlası hatırlatmasız eklenir ve bu bir mesajla söylenir.</li>
-</ul>
-
-<h2>Kullanım hakları ve Destekçi paketi</h2>
-<ul>
-  <li>Uygulamayı ilk kurduğunuzda <strong>20 hediye kullanım hakkı</strong> verilir; hoş geldin penceresi, isteğe bağlı olarak ekranın üst kısmındaki <strong>Kullanım Hakkı Kazan</strong> düğmesiyle her reklam izlediğinizde 5 hak daha kazanacağınızı da söyler.</li>
-  <li>Her sesli komut bir kullanım hakkı harcar. Haklar bitince <strong>Kullanım Hakkı Kazan</strong> ile kısa bir reklam izleyerek 5 hak kazanılır. Reklam penceresinde <strong>Vazgeç</strong> ve <strong>Reklamı İzle</strong> düğmelerinin altındaki <strong>Reklamsız hak için Destekçi ol</strong> düğmesi Destekçi paketlerini açar.</li>
-  <li>Canlı not kayıt ve karşılıklı konuşmada <strong>kaydedilen her konuşma</strong> da bir hak harcar. Hak bitince yeni dinleme başlamaz; sürmekte olan kayıt yine de kaydedilir.</li>
-  <li><strong>⚙ Ayarlar → Destekçi ol</strong> (listenin en altı) ekranında <strong>6 ay, 1 yıl, 2 yıl ve 3 yıl</strong> paketleri var: seçtiğiniz süre boyunca hak sayacı ve reklam olmadan sınırsız kullanım. Tek seferlik ödemedir, <strong>otomatik yenilenmez</strong>. Süreniz bitmeden yeni paket alırsanız süre üstüne eklenir.</li>
-  <li>Telefon değiştirdiyseniz veya uygulamayı yeniden yüklediyseniz aynı Google hesabıyla <strong>Satın alımları geri yükle</strong>’ye basın. Destekçiyseniz uygulamayı silip yeniden kurduğunuzda hoş geldin hediyesi penceresi ve reklam izni formu gösterilmez.</li>
-  <li>Ödemeler Google Play üzerinden alınır; iade ve fatura işlemleri Google Play hesabınızdan yapılır.</li>
-</ul>
-
-<h2>Mikrofon ve konuşma tanıma</h2>
-<ul>
-  <li>Mikrofon yalnız uygulama ekrandayken dinler. Ana ekrana dönerseniz ya da başka uygulamaya geçerseniz dinleme hemen durur ve mikrofon bırakılır. O ana kadar söyledikleriniz kaybolmaz: uygulamaya dönünce durdur tuşuna basılmış gibi işlenir (canlı not kayıtta hemen kaydedilir). Hiçbir şey söylenmediyse “Uygulamadan çıkıldığı için dinleme durduruldu.” yazar. Bildirim panelini indirmek dinlemeyi kesmez. Karşılıklı konuşmada da konuşanın dinlemesi durur, söylenen yazılır ve çevrilir; çeviri o an sesli okunmaz.</li>
-  <li><strong>Uzun toplantıda ekran kararmaz:</strong> Canlı not kayıt dinlerken, Karşılıklı konuşma ekranı açıkken telefon kendiliğinden kararmaz ve kilitlenmez. 1 dakika ekrana dokunulmazsa ekran yalnız bu uygulamada kısılır; dokununca eski parlaklığına döner. Dinlerken ekranın üstünde bunu anlatan kısa bir not görünür. <strong>Güç tuşuna basarsanız</strong> ekran kapanır ve kayıt durur. Dinleme bitince telefon normale döner; telefonun ayarları değişmez.</li>
-  <li>Mikrofonu ilk kullanmadan önce (ve acil durum özelliğini ilk açtığınızda) bir kereye mahsus <strong>Konuşma tanıma hakkında</strong> penceresi çıkar: söyledikleriniz telefonun konuşma tanıma hizmetiyle (Google) yazıya çevrilir, bu hizmet sesi internet üzerinden işleyebilir. NoteRecord ses kaydı saklamaz.</li>
-  <li><strong>Dinleme hatası</strong> çıkarsa mesaj nedenini söyler: internet yok, dil tanınmıyor, mikrofon izni yok, mikrofonu başka bir uygulama kullanıyor ya da tanıma hizmeti çalışmadı. Dil tanınmıyorsa ana ekranda Google’ın sesli giriş penceresi açılır (aşağıya bakın). Özellikle Tecno, Infinix gibi telefonlarda Play Store’dan <strong>Google</strong> ve <strong>Speech Services by Google</strong> uygulamalarını güncellemek çoğu zaman sorunu çözer. Mesajdaki parantez içindeki kodu bize bildirirseniz nedeni bulmamıza yardım eder.</li>
-  <li>Bazı telefonlarda (ör. Tecno) telefonun konuşma tanıma hizmeti Türkçeyi tanımaz. NoteRecord bu durumda ana ekranda Google’ın sesli giriş penceresini kendiliğinden açar; söylediğiniz yine not, liste, randevu ya da arama olur. Bu telefonda sonraki basışlarda (ana ekran widget’ı dahil) pencere doğrudan açılır. Canlı not kayıt ve karşılıklı konuşmada bu pencere kullanılamaz; bu ekranlar o telefonda hata mesajını kodu ile gösterir.</li>
-  <li>Mikrofon izni yoksa NoteRecord önce kısa bir açıklama (<strong>Mikrofon izni gerekli</strong>), sonra Android’in izin penceresini açar. “Bir daha sorma” seçildiyse çıkan pencerede <strong>Ayarları aç</strong> düğmesine dokunun ve İzinler → Mikrofon → İzin ver deyin. Android kuralı gereği uygulama izni kendi kendine veremez.</li>
-</ul>
-
-<h2>Reklamlar ve reklam izni</h2>
-<ul>
-  <li>Avrupa Ekonomik Alanı ve Birleşik Krallık’ta (Google’ın zorunlu tuttuğu yerlerde) ilk açılışta Google’ın reklam izni formu gösterilir. <strong>Kullanım Hakkı Kazan</strong> reklamı yalnız izin varsa yüklenir; izin verilmediyse reklam karşılığı hak verilmez. Reklam iznini vermediyseniz (AB/AEA ve Birleşik Krallık) ve gösterilecek reklam yoksa, haklarınız bittiğinde günde bir kez 3 ücretsiz hak verilir. Bu hediye internetli ve internetsiz kullanımda ortaktır. Bugünkü hediyeyi kullandıysanız “Reklam izni verilmedi” penceresinde üç seçenek çıkar: <strong>Reklam iznini değiştir</strong> (Google’ın formunu açar), <strong>Destekçi ol</strong> (tek seferlik, reklamsız paket) ve <strong>Vazgeç</strong>. İzin bilgisi yüklenemediyse izin formu uygulama oturumu başına en çok bir kez yeniden önerilir. Acil çağrı ve kayıtlı notlarınız her zaman kullanılabilir.</li>
-  <li>Ödüllü reklamda Google bazen birkaç kısa reklamı art arda gösterir. Hak genelde 30 saniye içinde kazanılır: telefon kısa titreşir ve ekranın üst köşesinde <strong>X</strong> çıkar; X’e basınca reklam kapanır. Reklam sırasında geri tuşu çalışmaz. Hak kazanılınca telefon titreşir ve “Ödül verildi, reklamı kapatabilirsiniz.” denir (sesli yanıtlar <strong>Kapalı</strong> ise yalnız titreşim olur); teşekkür penceresi kapanınca ses susar. Reklam ekranındaki “Ödül verildi” yazısı ve X Google’a aittir. Reklamı erken kapatırsanız hak verilmez. Reklam kapanınca “Teşekkürler, N kullanım hakkı kazanıldı.” penceresi çıkar ve sesli okunur. Çoğu reklam kalan süreyi köşesinde gösterir; reklam ekranı Google’a ait olduğundan NoteRecord oraya kendi süre çubuğunu ekleyemez. Reklamdan önceki pencere bunları kısaca anlatır.</li>
-  <li>Acil durum çağrısı hiçbir zaman engellenmez. Bölge dışındaysanız ya da Destekçiyseniz bir değişiklik olmaz. İzin durumu bilinmiyorsa (ör. ilk açılışta bağlantı yokken) uygulama önceki gibi çalışır.</li>
-  <li>İzninizi değiştirmek için <strong>⚙ Ayarlar → Reklam gizlilik seçenekleri</strong>’ni kullanın. Seçenek her bölgede görünür; Türkiye gibi Google’ın izin sormadığı bölgelerde dokununca bunu anlatan kısa bir bilgi çıkar.</li>
-</ul>
-
-<h2>İzinler</h2>
-<ul>
-  <li><strong>Mikrofon:</strong> Sesli komutlar için gerekir. Yalnız uygulama ekrandayken dinler.</li>
-  <li><strong>Rehber ve telefon:</strong> Yalnız “Annemi ara” gibi komutlarda ve acil durumda kullanılır. Rehber telefonda okunur, hiçbir yere gönderilmez.</li>
-  <li><strong>Konum:</strong> Yalnız acil durum özelliğinde adres ve koordinat için kullanılır.</li>
-  <li><strong>Bildirim ve alarmlar:</strong> Randevu hatırlatmaları için gerekir. Hatırlatma gelmiyorsa Android ayarlarında NoteRecord için bildirimleri ve “Alarmlar ve hatırlatıcılar” iznini açın.</li>
-  <li>Bir izni reddettiyseniz Android <strong>Ayarlar → Uygulamalar → NoteRecord → İzinler</strong> yoluyla verebilirsiniz.</li>
-</ul>
-
-<h2>İnternet gereken yerler</h2>
-<p>Notlar, listeler, takvim ve çeviri (dil paketi indirildikten sonra) telefonun içinde çalışır. İnternet şu durumlarda gerekir: ilk kez bir dil paketini indirirken; telefonun ses tanıma hizmeti çevrimdışı ses paketi olmadan konuşmayı yazıya çevirirken (Google hizmeti); <strong>Kullanım Hakkı Kazan</strong> reklamı için; Destekçi paketi satın alırken ya da geri yüklerken. Ayrıntı için <em>Dil paketleri ve internetsiz çeviri</em> bölümüne bakın.</p>
-
-<h2>Sık sorunlar</h2>
-<ul>
-  <li><strong>Ses tanınmıyor:</strong> İnterneti, mikrofon iznini ve başka bir uygulamanın mikrofonu kullanıp kullanmadığını kontrol edin. Dil tanınmıyorsa ana ekranda Google’ın sesli giriş penceresi açılır.</li>
-  <li><strong>Çeviri paketi inmiyor:</strong> Wi-Fi’a bağlanın ya da Dil paketleri’nde <strong>Sadece Wi-Fi ile indir</strong> seçeneğini kapatın, sonra yeniden deneyin. İnternet yokken indirme başlatırsanız uygulama uyarır; paket, internete bağlanınca kendiliğinden iner.</li>
-  <li><strong>Hatırlatma gelmiyor:</strong> Bildirim ve “Alarmlar ve hatırlatıcılar” iznini açın; Samsung’da Pil → Kısıtlanmamış seçin.</li>
-  <li><strong>Toplantı modu çalışmıyor:</strong> Bazı telefonlar bu özelliği desteklemez; uygulama bunu söyler ve normal dinlemeyi kullanır.</li>
-</ul>
-
-<h2>Gizlilik</h2>
-<p>Çeviri telefonun içinde yapılır; çevrilen metin hiçbir sunucuya gönderilmez. Ses kaydı
-saklanmaz. Başkalarının konuşmasını yazıya dökmeden önce katılımcıları bilgilendirin.
-Ayrıntılar için <a href="gizlilik-politikasi.html#tr">Gizlilik Politikası</a>’na bakın. Hizmetin koşulları için <a href="kullanim-kosullari.html#tr">Kullanım Koşulları</a>’na bakın.</p>
-
-<h2>Verilerinizi silme</h2>
-<p>Notlarınız yalnız telefonunuzdadır; hesap ya da sunucu yoktur. Notları tek tek silebilirsiniz. <strong>⚙ Ayarlar → Genel ayarlar → Tüm verileri sil</strong> notları, listeleri, randevuları, kayıtları, ayarları, kişisel kelimeleri ve acil durum bilgilerini siler, kurulu hatırlatmaları iptal eder; kalan kullanım hakkınız ve Destekçi paketiniz korunur. İki adımlı onaydan sonra uygulama kapanır, yeniden açınca boş başlar. Telefonun kendi takvimine eklenen etkinlikler telefonda kalır. Uygulamayı tümüyle sıfırlamak için uygulamayı kaldırın ya da Android <strong>Ayarlar → Uygulamalar → NoteRecord → Depolama → Verileri temizle</strong> yolunu kullanın; notlar, ayarlar ve indirilen dil paketleri silinir. Silmeden önce <strong>⚙ Ayarlar → Notlar ve yedekleme → Notları dışa aktar</strong> ile yedek alın. Android’in Google yedeği açıksa Google hesabınızdaki yedek ayrıca Google tarafından yönetilir. Destekçi paketi, Google Play’den <strong>Satın alımları geri yükle</strong> ile geri gelir. Ayrıntılar gizlilik politikasındadır.</p>
-
-<h2>İletişim</h2>
-<p>Soru, öneri ve hata bildirimleri için:<br>
-E-posta: <a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a><br>
-Web sitesi: <a href="https://noterecord.github.io">noterecord.github.io</a></p>
+<h2 id="gizlilik">16. Gizlilik ve iletişim</h2>
+<p>NoteRecord ses kaydı tutmaz. Notlarınız yalnız telefonunuzda saklanır; hesap ve sunucu yoktur. Konuşmanız, telefonunuzun konuşma tanıma hizmetiyle (genellikle Google) yazıya çevrilir. Ücretsiz sürümde reklamlar Google AdMob ile gösterilir.</p>
+<p>Verilerinizi silmek için <strong>⚙ Ayarlar → Genel ayarlar → Tüm verileri sil</strong>’i kullanın; önce yedek almanız önerilir. Ayrıntılar için <a href="gizlilik-politikasi.html#tr">Gizlilik Politikası</a>’na bakın.</p>
+<p>Soru ve önerileriniz için: <a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a> · <a href="https://noterecord.github.io">noterecord.github.io</a></p>
 
 </main>
 </body>

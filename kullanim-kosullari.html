@@ -25,10 +25,10 @@
 </head>
 <body>
 <style>
-.nr-ust{--nz:#fff;--nz2:#f3f7fc;--ny:#12213a;--ns:#4d5a70;--na:#013678;--nau:#fff;--nc:#dde6f2;
-position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--nz) 92%,transparent);backdrop-filter:blur(8px);
-border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
-@media (prefers-color-scheme:dark){.nr-ust{--nz:#0f1724;--nz2:#152033;--ny:#e8eef7;--ns:#a9b8cc;--na:#6cc4ee;--nau:#08203a;--nc:#26354d}}
+.nr-ust{--nz:#0B2552;--nz2:rgba(31,177,227,.2);--ny:#EAF2FC;--ns:#C9D4E6;--na:#1FB1E3;--nau:#0B2552;--nc:rgba(234,242,252,.25);
+position:sticky;top:0;z-index:50;background:var(--nz);
+border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+/* 1.3.7 (kullanıcı isteği): ana sayfadaki gibi kapak şeridinin lacivertinde; açık ve koyu temada aynı. */
 .nr-ust *{box-sizing:border-box}
 .nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
 .nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
@@ -44,8 +44,13 @@ border-bottom:1px solid var(--nc);font:16px/1.6 system-ui,-apple-system,"Segoe U
 #nr-menu.acik{display:block}
 #nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
 #nr-menu li:last-child a{border-bottom:0}
-#nr-menu a[aria-current="page"]{color:var(--na);font-weight:700}
-.nr-ust :focus-visible{outline:3px solid var(--na);outline-offset:2px;border-radius:6px}
+#nr-menu a{transition:background-color .15s,color .15s,box-shadow .15s}
+#nr-menu a:hover,#nr-menu a:focus-visible,#nr-menu a[aria-current="page"]{background:var(--nz2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+#nr-menu a[aria-current="page"]{font-weight:700}
+.nr-dil a:hover{background:var(--nz2);color:#fff}
+.nr-menu-dugme:hover{background:var(--nz2)}
+@media (prefers-reduced-motion:reduce){#nr-menu a{transition:none}}
+.nr-ust :focus-visible{outline:3px solid #5FD0F5;outline-offset:2px;border-radius:6px}
 @media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
 @media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
 #nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
