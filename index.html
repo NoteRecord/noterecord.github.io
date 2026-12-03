@@ -94,6 +94,17 @@ header :focus-visible{outline-color:#5FD0F5}
 .hero-gorsel{justify-self:center;width:min(280px,72vw)}
 .hero-gorsel img{border-radius:24px;box-shadow:var(--golge)}
 @media (min-width:860px){.hero{padding:72px 0 80px}.hero .kap{grid-template-columns:1.2fr .8fr}}
+/* Tanıtım videosu: oynatıcı yalnız tıklanınca yüklenir (youtube-nocookie) */
+#video{padding-top:24px}
+.video-kap{max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;box-shadow:var(--golge);background:#0B2552}
+.video-ac{position:relative;display:block;width:100%;height:100%}
+.video-ac img{width:100%;height:100%;object-fit:cover}
+.oynat{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:#1FB1E3;color:#0B2552;font-weight:700;font-size:1.05rem;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.oynat svg{width:26px;height:26px;fill:currentColor}
+.video-ac:hover .oynat,.video-ac:focus-visible .oynat{filter:brightness(1.1)}
+@media (max-width:600px){.oynat{right:8px;bottom:8px;min-height:36px;padding:0 12px 0 8px;font-size:.85rem;gap:6px}.oynat svg{width:20px;height:20px}}
+.video-kap iframe{width:100%;height:100%;border:0;display:block}
+.video-not{text-align:center;color:var(--soluk);font-size:.9rem;margin:12px auto 0;max-width:640px}
 /* Özellikler */
 .kartlar{display:grid;gap:16px;grid-template-columns:1fr;list-style:none;margin:0;padding:0}
 @media (min-width:600px){.kartlar{grid-template-columns:1fr 1fr}}
@@ -168,6 +179,7 @@ footer a{color:var(--soluk)}
     <a class="marka" href="#ust" aria-label="NoteRecord"><img src="assets/logo.png" alt="" width="36" height="36"><span class="marka-ad">NoteRecord</span></a>
     <nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu">
       <ul id="menu">
+        <li><a href="#video"><span lang="tr">Video</span><span lang="en">Video</span></a></li>
         <li><a href="#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a></li>
         <li><a href="#ekranlar"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></a></li>
         <li><a href="#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a></li>
@@ -221,6 +233,24 @@ footer a{color:var(--soluk)}
              data-alt-tr="NoteRecord ana ekranı: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"
              data-alt-en="NoteRecord home screen: All records in the middle, colourful round buttons around it">
       </div>
+    </div>
+  </section>
+
+  <section id="video" aria-labelledby="video-baslik">
+    <div class="kap">
+      <h2 id="video-baslik"><span lang="tr">Tanıtım videosu</span><span lang="en">Promo video</span></h2>
+      <p class="alt-baslik"><span lang="tr">İki buçuk dakikada NoteRecord: sesle kayıt, menüler, gizlilik ve ücretsiz kullanım. Önce Türkçe, 1:21'den sonra İngilizce.</span><span lang="en">NoteRecord in two and a half minutes: voice records, menus, privacy and free use. Turkish first; English starts at 1:21.</span></p>
+      <div class="video-kap">
+        <a class="video-ac" lang="tr" href="https://www.youtube.com/watch?v=_3ooKowVEss" data-video="_3ooKowVEss" data-baslangic="0" data-baslik="NoteRecord tanıtım videosu">
+          <img src="assets/video-kapak-tr.jpg" width="1280" height="720" loading="lazy" alt="">
+          <span class="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Videoyu oynat (2:34)</span>
+        </a>
+        <a class="video-ac" lang="en" href="https://www.youtube.com/watch?v=_3ooKowVEss&amp;t=81s" data-video="_3ooKowVEss" data-baslangic="81" data-baslik="NoteRecord promo video">
+          <img src="assets/video-kapak-en.jpg" width="1280" height="720" loading="lazy" alt="">
+          <span class="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play video (1:13)</span>
+        </a>
+      </div>
+      <p class="video-not"><span lang="tr">Oynat'a basınca video YouTube'dan (çerezsiz oynatıcı) yüklenir.</span><span lang="en">The video loads from YouTube (privacy-enhanced player) when you press Play.</span></p>
     </div>
   </section>
 
@@ -483,6 +513,24 @@ footer a{color:var(--soluk)}
   });
 
   dilAyarla(istenen || kayitli || tarayici, false);
+
+  // Tanıtım videosu: tıklanınca kapak görselinin yerine YouTube oynatıcısı gelir.
+  // Tıklanmadıkça YouTube'a bağlanılmaz; yeni sekmede açma (Ctrl/orta tık) bozulmaz.
+  document.querySelectorAll('.video-ac').forEach(function (a) {
+    a.addEventListener('click', function (o) {
+      if (o.ctrlKey || o.metaKey || o.shiftKey || o.button !== 0) return;
+      o.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-video') +
+        '?autoplay=1&rel=0&start=' + a.getAttribute('data-baslangic');
+      f.title = a.getAttribute('data-baslik');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.setAttribute('lang', a.getAttribute('lang'));
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
 
   // 1.3.7 (kullanıcı isteği): kaydırırken bulunulan bölümün menüsü vurgulanır.
   var bolumLinkleri = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
