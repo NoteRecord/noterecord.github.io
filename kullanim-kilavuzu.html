@@ -119,7 +119,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Sürüm 1.3.7 · Güncelleme: 3 Aralık 2026</p>
+<p class="tarih">Sürüm 1.3.8 · Güncelleme: 4 Aralık 2026</p>
 
 <p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
@@ -169,7 +169,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>Düğmelerin içinde o türden kaç kayıt olduğu yazar. Seçilen düğme kendi rengiyle dolar.</li>
   <li>Bir düğmeye <strong>basılı tutarsanız</strong>, ne yaptığını anlatan bir balon çıkar.</li>
   <li>Durum kutusu hep aynı boydadır. Uzun yazılar iki satırda kayarak görünür.</li>
-  <li>Uygulama her açılışta <strong>Tüm Kayıtlar</strong> seçili başlar.</li>
+  <li>Uygulama her açılışta <strong>Tüm Kayıtlar</strong> seçili başlar. Bir kayıt sayfasından, başka bir ekrandan ya da başka bir uygulamadan ana ekrana dönünce de yine <strong>Tüm Kayıtlar</strong> seçilir. Tek istisna: <strong>Rehbere ekle / Tel. Ara</strong> seçiliyken mikrofon dinliyorsa seçim korunur.</li>
 </ul>
 
 <h2 id="sesle">3. Sesle kayıt</h2>
@@ -186,7 +186,9 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td>“Yarın saat 3’te diş hekimi”</td><td>Takvim randevusu</td></tr>
   <tr><td>“Annemi ara”</td><td>Rehberden arama</td></tr>
   <tr><td>“Rehbere ekle Ahmet Yılmaz 0532 123 45 67”</td><td>Rehbere yeni kişi</td></tr>
+  <tr><td>“Bugünkü randevuları bana oku”</td><td>Bugünün randevuları sesli okunur</td></tr>
 </table></div>
+<p><strong>Bana oku:</strong> “Bugünkü randevuları bana oku”, “Bugünkü notları bana oku”, “Alışveriş listemi oku” ya da “Yarınki randevularımı bana oku” deyin. <strong>Tüm Kayıtlar</strong> seçiliyken yalnız “Bana oku” derseniz günün özeti (randevular, bugünkü notlar, listelerde alınacaklar) okunur. <strong>Notlar</strong>, <strong>Alışveriş Listesi</strong> ya da <strong>Randevu / Takvim</strong> seçiliyken “Bana oku” demek yeter; o düğmenin kayıtları okunur. Okuma hak harcamaz; Rehbere ekle / Tel. Ara seçiliyken çalışmaz. Cümlede başka söz varsa (“Süt al bana oku”) okunmaz, kayıt olur.</p>
 <p>Bir cümle yanlış anlaşılırsa başına komutu ekleyin: “<strong>Not al:</strong> yarın anneme çiçek al” her zaman not, “<strong>Randevu oluştur:</strong> cuma saat 14’te kuaför” her zaman randevu olur.</p>
 <p>Kaydedilen kayıt kendi sayfasında (ör. Notlar) en üstte, birkaç saniye vurgulu açılır. Sayfanın solundaki <strong>←</strong> ya da telefonun geri tuşu ana ekrana döner.</p>
 
@@ -227,6 +229,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li><strong>Arama:</strong> “Ahmet’i ara”, “Annemi ara” deyin. Kişinin adı ve numarası gösterilir, 3 saniye sonra aranır; yanlışsa Vazgeç’e basın.</li>
   <li><strong>Rehbere ekleme:</strong> “Rehbere ekle Ahmet Yılmaz 0532 123 45 67”. Numarayı rakam rakam söylemek daha doğru sonuç verir. Kartta ad ve numarayı düzeltebilirsiniz; Kişiler uygulaması dolu açılır, son Kaydet’e siz basarsınız.</li>
   <li><strong>Var olan kişiye numara:</strong> “Ahmet’e numara ekle 0533 111 22 33”.</li>
+  <li><strong>Kopyalanan numara:</strong> Rehbere ekle / Tel. Ara seçiliyken başka bir uygulamada bir telefon numarasını kopyalayıp NoteRecord’a dönerseniz, altta numara ile <strong>Ara</strong> ve <strong>Rehbere ekle</strong> düğmeleri çıkar. Pano yalnız bu düğme seçiliyken okunur.</li>
   <li>Rehberiniz yalnız telefonda okunur. Rehbere ekleme hak harcamaz; arama bir hak harcar.</li>
 </ul>
 
@@ -283,7 +286,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td><strong>Yardım ve belgeler</strong></td><td>Bu kılavuz, gizlilik politikası, iletişim ve sürüm.</td></tr>
   <tr><td><strong>Acil durum</strong></td><td>Özelliği açma, yakın kişi, ev adresi, deneme.</td></tr>
   <tr><td>Ana ekrana düğme ekle</td><td>Kırmızı acil düğmesi ya da mikrofon widget’ı.</td></tr>
-  <tr><td>Diğerleri</td><td>Uygulamayı değerlendir, Reklam gizlilik seçenekleri, <strong>Destekçi ol</strong>.</td></tr>
+  <tr><td>Diğerleri</td><td>Uygulamayı değerlendir, <strong>Sorun bildir / Öneri gönder</strong> (e-posta uygulamanız açılır), Reklam gizlilik seçenekleri, <strong>Destekçi ol</strong>.</td></tr>
 </table></div>
 
 <h2 id="yedek">13. Yedekleme</h2>
