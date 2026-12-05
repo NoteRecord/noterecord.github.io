@@ -430,6 +430,20 @@ footer a{color:var(--soluk)}
 <script>
 (function () {
   var kok = document.documentElement;
+  // Android'de Google Play bağlantıları Play Store uygulamasını doğrudan açar
+  // (tarayıcıda Play web sayfası açılıp kullanıcıda şüphe uyandırmasın, 2026-12-05).
+  // Chrome/Samsung İnternet: intent (açılmazsa web sayfası); uygulama içi tarayıcı: market.
+  function playUygulamaAdresi(adres) {
+    var ua = navigator.userAgent || '';
+    if (!/Android/i.test(ua)) return adres;
+    var id = 'com.ibrahimokt.noterecord';
+    if (/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua)) return 'market://details?id=' + id;
+    return 'intent://details?id=' + id + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent(adres) + ';end';
+  }
+  document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function (a) {
+    a.href = playUygulamaAdresi(a.href);
+  });
   var metinler = {
     tr: {
       baslik: 'NoteRecord – Sesli not, liste, randevu ve arama',
