@@ -118,7 +118,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
 
 <h1>NoteRecord User Guide</h1>
-<p class="tarih">Version 1.4.0 · Updated: 7 December 2026</p>
+<p class="tarih">Version 1.4.1 · Updated: 11 December 2026</p>
 
 <p>NoteRecord understands what you say and saves it as a note, a shopping list or a calendar appointment. It can also call a contact, turn meetings into text and translate between two people. This guide explains the app briefly, step by step.</p>
 
@@ -174,7 +174,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h2 id="sesle">3. Saving by voice</h2>
 <p>You can use the microphone in two ways:</p>
 <ul>
-  <li><strong>Tap</strong>, speak, then press <strong>■ Stop</strong>.</li>
+  <li><strong>Tap</strong>, speak, then press <strong>■ Stop</strong>. If you change your mind, tap <strong>Cancel</strong> next to the Stop button: nothing is processed or saved and no credit is used. In Two-way conversation that sentence isn’t translated. In Live note recording, Cancel deletes the whole recording (you are asked first if text has been written).</li>
   <li><strong>Hold</strong>, speak, and let go to save.</li>
 </ul>
 <p>While listening, a bubble above the microphone tells you what to do. Four seconds after you stop speaking, you are reminded to press Stop.</p>
@@ -277,7 +277,11 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>English needs no separate translation model; other languages are translated via English. Without a model, Google ML Kit translates.</li>
   <li>There is one option for detecting the language from voice: <strong>⚙ Settings → General settings → Detect the spoken language automatically</strong> (off by default; the selected language is used). When on, Lang Pro detects it if available, otherwise the phone’s recognizer. It may be wrong with an accent.</li>
   <li><strong>Delete models</strong> asks for confirmation; your notes aren’t deleted.</li>
-  <li>Lang Pro needs at least 6 GB of memory and a 64-bit processor. If your phone doesn’t qualify, the <strong>Supported features</strong> page shows your phone’s values and the features that work without Lang Pro.</li>
+  <li>Lang Pro needs at least 6 GB of memory and a 64-bit processor with dotprod and fp16 instructions (most phones from 2019 on; e.g. Kirin 970 and Snapdragon 835 are not supported). If your phone doesn’t qualify, the <strong>Supported features</strong> page shows your phone’s values and the features that work without Lang Pro.</li>
+  <li>After the models download, once per app version and before Lang Pro is used, the app tries it in the background for a few seconds (speech recognition and one translation). You don’t need to do anything. Until the test finishes, the phone’s own recognizer and Google ML Kit are used. If Lang Pro crashes, freezes or is too slow, it isn’t used on that phone; the app doesn’t close, works as before, and the <strong>Supported features</strong> page says why. On mid-speed phones only the fast model is used. It is tried again in the next version.</li>
+  <li>If the app closes twice in a row while Lang Pro is running, Lang Pro is turned off on that phone and tried again in the next version.</li>
+  <li>If your phone doesn’t support Lang Pro (processor, memory), Lang Pro models downloaded earlier are deleted automatically when the app updates, so they don’t waste space.</li>
+  <li>If the phone is low on free memory when Live note recording or Two-way conversation starts, that recording runs without Lang Pro and a message appears. Close other apps and Lang Pro is used again.</li>
   <li>If the models aren’t available yet, the screen says so.</li>
 </ul>
 
@@ -301,7 +305,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td><strong>Notes and backup</strong></td><td>Add copied list, <strong>Export notes</strong>, <strong>Import notes</strong>, backup reminder.</td></tr>
   <tr><td><strong>Language and translation packs</strong></td><td>Download and delete translation languages.</td></tr>
   <tr><td><strong>Lang Pro</strong></td><td>Lang Pro status (“On” as standard on supported phones), download speech recognition and translation models, <strong>Delete models</strong> (see section 10).</td></tr>
-  <tr><td><strong>Help and documents</strong></td><td>This guide, the privacy policy, contact and version.</td></tr>
+  <tr><td><strong>Help and documents</strong></td><td>This guide, the privacy policy, contact and version. <strong>Send error log</strong>: if the app closes, freezes or misbehaves, it shows phone details and saved errors; send them to us with <strong>Send by email</strong>, or via WhatsApp or as a file. Your speech and notes are not written to the log; you see the content before sending.</td></tr>
   <tr><td><strong>Emergency</strong></td><td>Turn the feature on, emergency contact, home address, test.</td></tr>
   <tr><td>Add to home screen</td><td>Red emergency button or microphone widget.</td></tr>
   <tr><td>Others</td><td>Rate the app, <strong>Report a problem / Send feedback</strong> (opens your email app), Ad privacy options, <strong>Become a supporter</strong>.</td></tr>
@@ -333,7 +337,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 
 <h2 id="gizlilik">16. Privacy and contact</h2>
 <p>NoteRecord does not record audio. Your notes are stored only on your phone; there is no account and no server. Your speech is turned into text by your phone’s speech recognition service (usually Google). In the free version, ads are shown by Google AdMob.</p>
-<p>To delete your data, use <strong>⚙ Settings → General settings → Delete all data</strong>; make a backup first. For details, see the <a href="../gizlilik-politikasi.html#en">Privacy Policy</a>.</p>
+<p>To delete your data, use <strong>⚙ Settings → General settings → Delete all data</strong>; make a backup first. Your credits, your Supporter pack and downloaded Lang Pro models are not deleted (delete the models separately with <strong>⚙ Settings → Lang Pro → Delete models</strong>). For details, see the <a href="../gizlilik-politikasi.html#en">Privacy Policy</a>.</p>
 <p>Questions and suggestions: <a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a> · <a href="https://noterecord.github.io">noterecord.github.io</a></p>
 
 </main>

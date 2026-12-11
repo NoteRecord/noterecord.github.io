@@ -119,7 +119,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Sürüm 1.4.0 · Güncelleme: 7 Aralık 2026</p>
+<p class="tarih">Sürüm 1.4.1 · Güncelleme: 11 Aralık 2026</p>
 
 <p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
@@ -175,7 +175,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h2 id="sesle">3. Sesle kayıt</h2>
 <p>Mikrofonu iki şekilde kullanabilirsiniz:</p>
 <ul>
-  <li><strong>Dokunun</strong>, konuşun, bitince <strong>■ Durdur</strong>’a basın.</li>
+  <li><strong>Dokunun</strong>, konuşun, bitince <strong>■ Durdur</strong>’a basın. Vazgeçerseniz durdur düğmesinin yanındaki <strong>İptal</strong>’e dokunun: söylenen işlenmez, kaydedilmez, hak harcanmaz. Karşılıklı konuşmada o cümle çevrilmez. Canlı not kayıtta İptal o kaydın tamamını siler (yazılmış metin varsa önce sorulur).</li>
   <li><strong>Basılı tutun</strong>, konuşun, parmağınızı kaldırınca kaydedilir.</li>
 </ul>
 <p>Dinlerken mikrofonun üstündeki baloncuk ne yapacağınızı söyler. Konuşmanız bittikten 4 saniye sonra durdur düğmesi hatırlatılır.</p>
@@ -278,7 +278,11 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>İngilizce için ayrı çeviri modeli gerekmez; diğer diller İngilizce üzerinden çevrilir. Model yoksa çeviri Google ML Kit ile yapılır.</li>
   <li>Dili sesten bulmak için tek seçenek vardır: <strong>⚙ Ayarlar → Genel ayarlar → Konuşma dilini kendiliğinden algıla</strong> (varsayılan kapalı; seçili dil dinlenir). Açıkken Lang Pro varsa Lang Pro, yoksa telefonun tanıması algılar. Aksanlı konuşmada yanılabilir.</li>
   <li><strong>Modelleri sil</strong> onay sorar; notlarınız silinmez.</li>
-  <li>Lang Pro en az 6 GB bellek ve 64 bit işlemci ister. Telefonunuz uygun değilse <strong>Desteklenen özellikler</strong> sayfası telefonunuzun değerlerini ve Lang Pro olmadan çalışan özellikleri gösterir.</li>
+  <li>Lang Pro en az 6 GB bellek ve dotprod ile fp16 komutlarını destekleyen 64 bit işlemci ister (çoğu 2019 ve sonrası telefon; ör. Kirin 970 ve Snapdragon 835 desteklemez). Telefonunuz uygun değilse <strong>Desteklenen özellikler</strong> sayfası telefonunuzun değerlerini ve Lang Pro olmadan çalışan özellikleri gösterir.</li>
+  <li>Modeller indikten sonra, her uygulama sürümünde bir kez, Lang Pro’yu kullanmadan önce uygulama onu arka planda birkaç saniye dener (konuşma tanıma ve bir çeviri). Sizin bir şey yapmanız gerekmez. Deneme bitene kadar telefonun kendi tanıyıcısı ve Google ML Kit kullanılır. Lang Pro çökerse, donarsa ya da çok yavaş kalırsa o telefonda kullanılmaz; uygulama kapanmaz ve eskisi gibi çalışır, <strong>Desteklenen özellikler</strong> sayfasında nedeni yazar. Orta hızlı telefonlarda yalnız hızlı model kullanılır. Yeni sürümde yeniden denenir.</li>
+  <li>Lang Pro çalışırken uygulama art arda 2 kez kapanırsa Lang Pro o telefonda kapatılır ve yeni sürümde yeniden denenir.</li>
+  <li>Telefonunuz Lang Pro'yu desteklemiyorsa (işlemci, bellek), daha önce indirilmiş Lang Pro modelleri uygulama güncellenince kendiliğinden silinir; boşuna yer kaplamaz.</li>
+  <li>Canlı not kayıt ya da Karşılıklı konuşma başlarken telefonda o anda boş bellek azsa, o kayıt Lang Pro olmadan yapılır ve bir mesaj çıkar. Açık uygulamaları kapatırsanız Lang Pro yeniden kullanılır.</li>
   <li>Modeller henüz yayında değilse ekran bunu söyler.</li>
 </ul>
 
@@ -302,7 +306,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td><strong>Notlar ve yedekleme</strong></td><td>Kopyalanan listeyi ekle, <strong>Notları dışa aktar</strong>, <strong>Notları içe aktar</strong>, yedek hatırlatması.</td></tr>
   <tr><td><strong>Dil ve çeviri paketleri</strong></td><td>Çeviri dillerini indirme ve silme.</td></tr>
   <tr><td><strong>Lang Pro</strong></td><td>Lang Pro durumu (uygun telefonda standart olarak “Açık”), konuşma tanıma ve çeviri modellerini indirme, <strong>Modelleri sil</strong> (bkz. Bölüm 10).</td></tr>
-  <tr><td><strong>Yardım ve belgeler</strong></td><td>Bu kılavuz, gizlilik politikası, iletişim ve sürüm.</td></tr>
+  <tr><td><strong>Yardım ve belgeler</strong></td><td>Bu kılavuz, gizlilik politikası, iletişim ve sürüm. <strong>Hata kaydını gönder</strong>: uygulama kapanır, donar ya da yanlış çalışırsa telefon bilgisi ve kaydedilen hatalar gösterilir; <strong>E-postayla gönder</strong> ile bize, ya da WhatsApp ya da dosya olarak gönderebilirsiniz. Konuşmalarınız ve notlarınız kayda yazılmaz; gönderilmeden önce içeriği görürsünüz.</td></tr>
   <tr><td><strong>Acil durum</strong></td><td>Özelliği açma, yakın kişi, ev adresi, deneme.</td></tr>
   <tr><td>Ana ekrana düğme ekle</td><td>Kırmızı acil düğmesi ya da mikrofon widget’ı.</td></tr>
   <tr><td>Diğerleri</td><td>Uygulamayı değerlendir, <strong>Sorun bildir / Öneri gönder</strong> (e-posta uygulamanız açılır), Reklam gizlilik seçenekleri, <strong>Destekçi ol</strong>.</td></tr>
@@ -334,7 +338,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 
 <h2 id="gizlilik">16. Gizlilik ve iletişim</h2>
 <p>NoteRecord ses kaydı tutmaz. Notlarınız yalnız telefonunuzda saklanır; hesap ve sunucu yoktur. Konuşmanız, telefonunuzun konuşma tanıma hizmetiyle (genellikle Google) yazıya çevrilir. Ücretsiz sürümde reklamlar Google AdMob ile gösterilir.</p>
-<p>Verilerinizi silmek için <strong>⚙ Ayarlar → Genel ayarlar → Tüm verileri sil</strong>’i kullanın; önce yedek almanız önerilir. Ayrıntılar için <a href="gizlilik-politikasi.html#tr">Gizlilik Politikası</a>’na bakın.</p>
+<p>Verilerinizi silmek için <strong>⚙ Ayarlar → Genel ayarlar → Tüm verileri sil</strong>’i kullanın; önce yedek almanız önerilir. Kullanım hakkınız, Destekçi paketiniz ve indirilmiş Lang Pro modelleri silinmez (modelleri <strong>⚙ Ayarlar → Lang Pro → Modelleri sil</strong> ile ayrıca silebilirsiniz). Ayrıntılar için <a href="gizlilik-politikasi.html#tr">Gizlilik Politikası</a>’na bakın.</p>
 <p>Soru ve önerileriniz için: <a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a> · <a href="https://noterecord.github.io">noterecord.github.io</a></p>
 
 </main>
