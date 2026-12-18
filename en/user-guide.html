@@ -118,7 +118,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
 
 <h1>NoteRecord User Guide</h1>
-<p class="tarih">Version 1.4.6 · Updated: 17 December 2026</p>
+<p class="tarih">Version 1.4.7 · Updated: 18 December 2026</p>
 
 <p>NoteRecord understands what you say and saves it as a note, a shopping list or a calendar appointment. It can also call a contact, turn meetings into text and translate between two people. This guide explains the app briefly, step by step.</p>
 
@@ -280,6 +280,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>The required models download <strong>without asking</strong>: the speech recognition models and the translation model for your phone’s language (English needs no separate model). To save your mobile data they download only on <strong>Wi-Fi</strong>; on mobile data they start by themselves once you connect to Wi-Fi. If you don’t want to wait, tap <strong>Download over mobile data</strong> in the window that opens or in <strong>⚙ Settings → Lang Pro</strong> (your carrier may charge for data). Progress is shown in <strong>⚙ Settings → Lang Pro</strong>. Until then, the app works as before.</li>
   <li>In Two-way conversation, if you choose another language whose model isn’t installed (e.g. German), you’re asked whether to download it for better translation (with its size). <strong>Download</strong> starts it right away; <strong>Not now</strong> means that language isn’t asked again in this session. If Lang Pro can’t be used (no model, an error), the app quietly switches to the phone’s speech recognition.</li>
   <li>Sound labels Lang Pro writes, such as “(music)” or “[applause]”, aren’t added to the note.</li>
+  <li>If Lang Pro writes the same word many times in a row (e.g. “again again again”), it is added to the note once; doubled words like “very very” are kept.</li>
   <li><strong>Read to me</strong> and reading aloud aren’t affected by Lang Pro.</li>
   <li>In <strong>⚙ Settings → Lang Pro</strong>, download the speech recognition models (about 606 MB) and the translation models for the languages you want. The size is shown before downloading; Wi-Fi is recommended. You can cancel a download at any time.</li>
   <li>English needs no separate translation model; other languages are translated via English. Without a model, Google ML Kit translates.</li>
@@ -290,6 +291,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>If the app closes twice in a row while Lang Pro is running, Lang Pro is turned off on that phone and tried again in the next version.</li>
   <li>If your phone doesn’t support Lang Pro (processor, memory), Lang Pro models downloaded earlier are deleted automatically when the app updates, so they don’t waste space.</li>
   <li>If the phone is low on free memory when Live note recording or Two-way conversation starts, that recording runs without Lang Pro and a message appears. Close other apps and Lang Pro is used again.</li>
+  <li>So that the phone’s memory isn’t filled for nothing, Lang Pro models are removed from memory a minute after listening stops or when you leave the app. They are prepared again for the next recording; the first sentence may take a second or two longer.</li>
   <li>If the models aren’t available yet, the screen says so.</li>
 </ul>
 
