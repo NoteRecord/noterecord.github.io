@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr" data-dil="tr">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,10 @@
 <meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://noterecord.github.io/">
+<!-- SEO (2026-12-22): Türkçe kökte, İngilizce /en/ altında; üretici bu kaynaktan iki sayfa yazar. -->
+<link rel="alternate" hreflang="tr" href="https://noterecord.github.io/">
+<link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NoteRecord">
@@ -21,7 +25,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"NoteRecord","operatingSystem":"Android","applicationCategory":"ProductivityApplication","inLanguage":["tr","en"],"url":"https://noterecord.github.io/","downloadUrl":"https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ibrahim Oktay"}}
+{"@context":"https://schema.org","@type":["SoftwareApplication","MobileApplication"],"name":"NoteRecord","description":"Sesli not, alışveriş listesi, hatırlatmalı randevu, sesle arama, canlı not kayıt ve 8 dilde karşılıklı konuşma çevirisi. Hesap ve sunucu yok; notlar telefonda saklanır.","operatingSystem":"Android 7.0+","applicationCategory":"ProductivityApplication","inLanguage":["tr","en"],"url":"https://noterecord.github.io/","image":"https://noterecord.github.io/assets/kapak.png","screenshot":"https://noterecord.github.io/assets/ekran/tr/1.png","downloadUrl":"https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_tr","installUrl":"https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_tr","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ibrahim Oktay"}}
 </script>
 <style>
 :root{--zemin:#fff;--zemin2:#f3f7fc;--kart:#fff;--yazi:#12213a;--soluk:#4d5a70;--ana:#013678;--ana-ust:#fff;--vurgu:#0a6fa8;--vurgu-acik:#6cc4ee;--cizgi:#dde6f2;--golge:0 1px 3px rgba(1,54,120,.08),0 4px 16px rgba(1,54,120,.06);--r:16px;--maks:1120px}
@@ -69,6 +73,14 @@ header .marka,header .menu-dugme,#menu a{color:#EAF2FC}
 .dil button{color:#C9D4E6;transition:background-color .15s,color .15s}
 .dil button:hover{background:rgba(31,177,227,.2);color:#fff}
 .dil button[aria-pressed="true"]{background:#1FB1E3;color:#0B2552}
+/* 2026-12-22: dil düğmeleri diğer dildeki sayfaya giden bağlantıdır (/ ve /en/). */
+.dil a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;color:#C9D4E6;text-decoration:none;transition:background-color .15s,color .15s}
+.dil a:hover{background:rgba(31,177,227,.2);color:#fff}
+.dil a[aria-current="true"]{background:#1FB1E3;color:#0B2552}
+/* Tarayıcı dili Türkçe değilse İngilizce sayfayı öneren şerit (kendiliğinden yönlendirme yok). */
+.dil-serit{background:#EAF2FC;color:#0B2552;text-align:center;padding:10px 0;font-weight:600}
+.dil-serit a{color:#013678}
+.dil-serit[hidden]{display:none}
 .menu-dugme{border-color:rgba(234,242,252,.35)}
 .menu-dugme:hover{background:rgba(31,177,227,.2)}
 #menu{background:#0B2552;border-bottom-color:#1d3d73}
@@ -153,6 +165,7 @@ footer{padding:28px 0 36px;border-top:1px solid var(--cizgi);color:var(--soluk);
 footer .kap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
 footer ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
 footer a{color:var(--soluk)}
+footer ul.konular{flex-basis:100%;font-size:.9rem}
 /* Bilgisayarda "Google Play'den indirin": karekod penceresi (2026-12-05) */
 #playPencere{border:0;border-radius:var(--r);padding:24px;max-width:min(380px,92vw);background:var(--kart);color:var(--yazi);box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
 #playPencere::backdrop{background:rgba(8,20,40,.55)}
@@ -168,7 +181,7 @@ footer a{color:var(--soluk)}
 </style>
 </head>
 <body>
-<a class="atla" href="#icerik"><span lang="tr">İçeriğe geç</span><span lang="en">Skip to content</span></a>
+<a class="atla" href="#icerik">İçeriğe geç</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="s-mik" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
@@ -189,189 +202,185 @@ footer a{color:var(--soluk)}
 <header>
   <div class="kap ust">
     <a class="marka" href="#ust" aria-label="NoteRecord"><img src="assets/logo.png" alt="" width="36" height="36"><span class="marka-ad">NoteRecord</span></a>
-    <nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu">
+    <nav aria-label="Ana menü">
       <ul id="menu">
-        <li><a href="#video"><span lang="tr">Video</span><span lang="en">Video</span></a></li>
-        <li><a href="#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a></li>
-        <li><a href="#ekranlar"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></a></li>
-        <li><a href="#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a></li>
-        <li><a href="#sss"><span lang="tr">SSS</span><span lang="en">FAQ</span></a></li>
-        <li><a href="#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
-        <li><a href="kullanim-kilavuzu.html" data-href-tr="kullanim-kilavuzu.html" data-href-en="en/user-guide.html"><span lang="tr">Kılavuz</span><span lang="en">Guide</span></a></li>
-        <li><a href="gizlilik-politikasi.html" data-href-tr="gizlilik-politikasi.html" data-href-en="gizlilik-politikasi.html#en"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></li>
-        <li><a href="kullanim-kosullari.html" data-href-tr="kullanim-kosullari.html" data-href-en="kullanim-kosullari.html#en"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#ozellikler">Özellikler</a></li>
+        <li><a href="#ekranlar">Ekran görüntüleri</a></li>
+        <li><a href="#nasil">Nasıl çalışır</a></li>
+        <li><a href="#sss">SSS</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+        <li><a href="kullanim-kilavuzu.html">Kılavuz</a></li>
+        <li><a href="gizlilik-politikasi.html">Gizlilik</a></li>
+        <li><a href="kullanim-kosullari.html">Koşullar</a></li>
       </ul>
     </nav>
     <div class="dil" role="group" aria-label="Dil / Language">
-      <button type="button" data-dil-sec="tr" aria-pressed="true" aria-label="Türkçe">TR</button>
-      <button type="button" data-dil-sec="en" aria-pressed="false" aria-label="English">EN</button>
+      <a href="index.html" hreflang="tr" data-dil-sec="tr" aria-label="Türkçe">TR</a>
+      <a href="en/index.html" hreflang="en" data-dil-sec="en" aria-label="English">EN</a>
     </div>
-    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" data-aria-tr="Menüyü aç" data-aria-en="Open menu" aria-label="Menüyü aç">
+    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç">
       <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#s-menu"/></svg>
     </button>
   </div>
 </header>
 
+<!--SERIT--><div class="dil-serit" id="dilSerit" hidden><div class="kap"><a href="en/index.html" hreflang="en" lang="en">This page is in Turkish. Read it in English →</a></div></div><!--/SERIT-->
 <main id="icerik">
   <!-- 1.3.7 (kullanıcı isteği): menünün altında geniş mavi kapak şeridi; dile göre biri görünür. -->
   <div class="kap kapak-serit">
     <img lang="tr" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
-    <img lang="en" src="en/kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
   </div>
   <section class="hero" id="ust" aria-labelledby="baslik">
     <div class="kap">
       <div>
-        <h1 id="baslik"><span lang="tr">Söyleyin, gerisini NoteRecord halletsin.</span><span lang="en">Say it once, NoteRecord sorts it out.</span></h1>
+        <h1 id="baslik">Söyleyin, gerisini NoteRecord halletsin.</h1>
         <p class="giris">
-          <span lang="tr">Notlarınızı, alışveriş listelerinizi ve randevularınızı yazmakla uğraşmadan sesinizle kaydedin. Rehberdeki kişileri sesle arayın; toplantıda ve derste konuşulanı yazıya dökün.</span>
-          <span lang="en">Save notes, shopping lists and appointments with your voice instead of typing. Call your contacts by voice and turn meetings and lectures into text.</span>
+          Notlarınızı, alışveriş listelerinizi ve randevularınızı yazmakla uğraşmadan sesinizle kaydedin. Rehberdeki kişileri sesle arayın; toplantıda ve derste konuşulanı yazıya dökün.
+          
         </p>
         <div class="eylemler">
-          <a class="dugme ana" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord">
+          <a class="dugme ana" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_tr">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" opacity=".85"/><path d="M13 12l3.2 3L20 12.8a1 1 0 0 0 0-1.6L16.2 9z"/></svg>
-            <span lang="tr">Google Play'den indirin</span><span lang="en">Get it on Google Play</span>
+            Google Play'den indirin
           </a>
-          <a class="dugme ikinci" href="#ozellikler"><span lang="tr">Özellikleri görün</span><span lang="en">See features</span></a>
+          <a class="dugme ikinci" href="#ozellikler">Özellikleri görün</a>
         </div>
         <ul class="rozetler">
-          <li><span lang="tr">Ücretsiz</span><span lang="en">Free</span></li>
-          <li><span lang="tr">Hesap gerekmez</span><span lang="en">No account needed</span></li>
-          <li><span lang="tr">Verileriniz telefonunuzda</span><span lang="en">Your data stays on your phone</span></li>
+          <li>Ücretsiz</li>
+          <li>Hesap gerekmez</li>
+          <li>Verileriniz telefonunuzda</li>
         </ul>
       </div>
       <div class="hero-gorsel">
-        <img src="assets/ekran/tr/1.png" data-ekran="1" width="1080" height="1920" fetchpriority="high"
+        <img src="assets/ekran/tr/1.png" width="1080" height="1920" fetchpriority="high"
              alt="NoteRecord ana ekranı: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"
-             data-alt-tr="NoteRecord ana ekranı: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"
-             data-alt-en="NoteRecord home screen: All records in the middle, colourful round buttons around it">
+            
+            >
       </div>
     </div>
   </section>
 
   <section id="video" aria-labelledby="video-baslik">
     <div class="kap">
-      <h2 id="video-baslik"><span lang="tr">Tanıtım videosu</span><span lang="en">Promo video</span></h2>
-      <p class="alt-baslik"><span lang="tr">İki buçuk dakikada NoteRecord: sesle kayıt, menüler, gizlilik ve ücretsiz kullanım. Önce Türkçe, 1:21'den sonra İngilizce.</span><span lang="en">NoteRecord in two and a half minutes: voice records, menus, privacy and free use. Turkish first; English starts at 1:21.</span></p>
+      <h2 id="video-baslik">Tanıtım videosu</h2>
+      <p class="alt-baslik">İki buçuk dakikada NoteRecord: sesle kayıt, menüler, gizlilik ve ücretsiz kullanım. Önce Türkçe, 1:21'den sonra İngilizce.</p>
       <div class="video-kap">
         <a class="video-ac" lang="tr" href="https://www.youtube.com/watch?v=_3ooKowVEss" data-video="_3ooKowVEss" data-baslangic="0" data-baslik="NoteRecord tanıtım videosu">
           <img src="assets/video-kapak-tr.jpg" width="1280" height="720" loading="lazy" alt="">
           <span class="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Videoyu oynat (2:34)</span>
         </a>
-        <a class="video-ac" lang="en" href="https://www.youtube.com/watch?v=_3ooKowVEss&amp;t=81s" data-video="_3ooKowVEss" data-baslangic="81" data-baslik="NoteRecord promo video">
-          <img src="assets/video-kapak-en.jpg" width="1280" height="720" loading="lazy" alt="">
-          <span class="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play video (1:13)</span>
-        </a>
       </div>
-      <p class="video-not"><span lang="tr">Oynat'a basınca video YouTube'dan (çerezsiz oynatıcı) yüklenir.</span><span lang="en">The video loads from YouTube (privacy-enhanced player) when you press Play.</span></p>
+      <p class="video-not">Oynat'a basınca video YouTube'dan (çerezsiz oynatıcı) yüklenir.</p>
     </div>
   </section>
 
   <section id="ozellikler" aria-labelledby="ozellikler-baslik">
     <div class="kap">
-      <h2 id="ozellikler-baslik"><span lang="tr">Neler yapar?</span><span lang="en">What it does</span></h2>
-      <p class="alt-baslik"><span lang="tr">Mikrofona dokunup ya da basılı tutup konuşun; NoteRecord ne istediğinizi cümleden anlar ve doğru yere kaydeder.</span><span lang="en">Tap or hold the microphone and speak; NoteRecord understands what you want from the sentence and puts it in the right place.</span></p>
+      <h2 id="ozellikler-baslik">Neler yapar?</h2>
+      <p class="alt-baslik">Mikrofona dokunup ya da basılı tutup konuşun; NoteRecord ne istediğinizi cümleden anlar ve doğru yere kaydeder.</p>
       <ul class="kartlar">
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-mik"/></svg></div>
-          <h3><span lang="tr">Sesle not</span><span lang="en">Voice notes</span></h3>
-          <p><span lang="tr">Dokunup konuşun ya da basılı tutup konuşun, bırakınca kaydedilsin. Mikrofonun üstündeki baloncuk ne yapacağınızı söyler; mikrofon seçtiğiniz dilde dinler.</span><span lang="en">Tap and speak, or hold and speak and let go to save. A bubble above the microphone tells you what to do; it listens in the language you choose.</span></p></li>
+          <h3>Sesle not</h3>
+          <p>Dokunup konuşun ya da basılı tutup konuşun, bırakınca kaydedilsin. Mikrofonun üstündeki baloncuk ne yapacağınızı söyler; mikrofon seçtiğiniz dilde dinler.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-liste"/></svg></div>
-          <h3><span lang="tr">Akıllı alışveriş listesi</span><span lang="en">Smart shopping lists</span></h3>
-          <p><span lang="tr">“Market listesine süt, ekmek ekle” deyin; işaretlenebilir liste hazır. WhatsApp ile aileyle paylaşın.</span><span lang="en">Say “Add milk and bread to my shopping list” and a checklist is ready. Share it with your family on WhatsApp.</span></p></li>
+          <h3>Akıllı alışveriş listesi</h3>
+          <p>“Market listesine süt, ekmek ekle” deyin; işaretlenebilir liste hazır. WhatsApp ile aileyle paylaşın.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-takvim"/></svg></div>
-          <h3><span lang="tr">Takvim ve hatırlatma</span><span lang="en">Calendar and reminders</span></h3>
-          <p><span lang="tr">“Bu akşam sinema” ya da “Ayın 15'inde kira öde” deyin; randevu takvime yazılır ve 5–60 dakika önce hatırlatılır. Telefon takviminizdeki randevuları toplu alabilir, sesle alarm kurabilir, “25 Aralık randevularımı oku” diyerek o günü dinleyebilirsiniz.</span><span lang="en">Say “Tonight dinner with Sarah” and the appointment goes into the calendar with a reminder 5–60 minutes before. Import from your phone calendar in bulk, set alarms by voice, and say “Read my appointments on December 25” to hear that day.</span></p></li>
+          <h3>Takvim ve hatırlatma</h3>
+          <p>“Bu akşam sinema” ya da “Ayın 15'inde kira öde” deyin; randevu takvime yazılır ve 5–60 dakika önce hatırlatılır. Telefon takviminizdeki randevuları toplu alabilir, sesle alarm kurabilir, “25 Aralık randevularımı oku” diyerek o günü dinleyebilirsiniz.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-tel"/></svg></div>
-          <h3><span lang="tr">Sesle arama ve rehber</span><span lang="en">Calls and contacts by voice</span></h3>
-          <p><span lang="tr">“Annemi ara” deyin, kişi bulunup aranır. “Rehbere ekle Ayşe 0532…” ile yeni kişi eklenir.</span><span lang="en">Say “Call John” and the contact is found and called. “Add contact Ayşe 555…” adds a new contact.</span></p></li>
+          <h3>Sesle arama ve rehber</h3>
+          <p>“Annemi ara” deyin, kişi bulunup aranır. “Rehbere ekle Ayşe 0532…” ile yeni kişi eklenir.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-not"/></svg></div>
-          <h3><span lang="tr">Canlı not kayıt (8 dil)</span><span lang="en">Live note-taking (8 languages)</span></h3>
-          <p><span lang="tr">Toplantı ve derste konuşulanı cümle cümle yazıya döker, noktalamayı otomatik koyar ve tek not olarak kaydeder.</span><span lang="en">Writes down meetings and classes sentence by sentence, adds punctuation automatically and saves them as one note.</span></p></li>
+          <h3>Canlı not kayıt (8 dil)</h3>
+          <p>Toplantı ve derste konuşulanı cümle cümle yazıya döker, noktalamayı otomatik koyar ve tek not olarak kaydeder.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-sohbet"/></svg></div>
-          <h3><span lang="tr">Karşılıklı konuşma (8 dil)</span><span lang="en">Two-way conversation (8 languages)</span></h3>
-          <p><span lang="tr">Telefonu aranıza koyun; herkes kendi dilinde konuşsun, çeviriler sesli okunsun. Dil paketleri indirildiyse internetsiz çalışır.</span><span lang="en">Put the phone between you; everyone speaks their own language and translations are read aloud. Works offline once language packs are downloaded.</span></p></li>
+          <h3>Karşılıklı konuşma (8 dil)</h3>
+          <p>Telefonu aranıza koyun; herkes kendi dilinde konuşsun, çeviriler sesli okunsun. Dil paketleri indirildiyse internetsiz çalışır.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-mik"/></svg></div>
-          <h3><span lang="tr">Lang Pro: internetsiz ve ücretsiz</span><span lang="en">Lang Pro: offline and free</span></h3>
-          <p><span lang="tr">Uygun telefonlarda canlı not kayıt ve karşılıklı konuşma, sesi telefonda yazıya döker ve çevirir; internet gerekmez, ek kullanım hakkı harcamaz. Modeller bir kez indirilir.</span><span lang="en">On suitable phones, live note-taking and two-way conversation transcribe and translate on the phone itself; no internet needed and no extra credit used. Models are downloaded once.</span></p></li>
+          <h3>Lang Pro: internetsiz ve ücretsiz</h3>
+          <p>Uygun telefonlarda canlı not kayıt ve karşılıklı konuşma, sesi telefonda yazıya döker ve çevirir; internet gerekmez, ek kullanım hakkı harcamaz. Modeller bir kez indirilir.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-isilti"/></svg></div>
-          <h3><span lang="tr">Temize çek, özetle, PDF</span><span lang="en">Clean up, summarize, PDF</span></h3>
-          <p><span lang="tr">Canlı not kayıtlarını telefonda temize çekin ve özetleyin; PDF'e çevirip paylaşın.</span><span lang="en">Clean up and summarize live notes on your phone; turn them into a PDF and share.</span></p></li>
+          <h3>Temize çek, özetle, PDF</h3>
+          <p>Canlı not kayıtlarını telefonda temize çekin ve özetleyin; PDF'e çevirip paylaşın.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-acil"/></svg></div>
-          <h3><span lang="tr">Acil durum</span><span lang="en">Emergency</span></h3>
-          <p><span lang="tr">“İmdat!” deyin ya da kırmızı ACİL düğmesine basın; önce yakınınız aranır, sonra acil numara ekranı açılır. Varsayılan olarak kapalıdır.</span><span lang="en">Say “Help!” or press the red SOS button; your contact is called first, then the emergency number screen opens. Off by default.</span></p></li>
+          <h3>Acil durum</h3>
+          <p>“İmdat!” deyin ya da kırmızı ACİL düğmesine basın; önce yakınınız aranır, sonra acil numara ekranı açılır. Varsayılan olarak kapalıdır.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-yildiz"/></svg></div>
-          <h3><span lang="tr">Favoriler ve çöp kutusu</span><span lang="en">Favourites and trash</span></h3>
-          <p><span lang="tr">Önemli kayıtları yıldızlayın. Basılı tutup birden çok kaydı birlikte paylaşın ya da silin; silinenler 30 gün çöp kutusunda bekler, geri yüklenebilir.</span><span lang="en">Star important records. Press and hold to share or delete several at once; deleted records wait 30 days in the trash and can be restored.</span></p></li>
+          <h3>Favoriler ve çöp kutusu</h3>
+          <p>Önemli kayıtları yıldızlayın. Basılı tutup birden çok kaydı birlikte paylaşın ya da silin; silinenler 30 gün çöp kutusunda bekler, geri yüklenebilir.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-ayar"/></svg></div>
-          <h3><span lang="tr">Sade ve renkli</span><span lang="en">Simple and colourful</span></h3>
-          <p><span lang="tr">Ana ekranda ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler; basılı tutunca ne yaptığı yazar. Ayarlar tek yerde (⚙); ☰ menüsünden kayıtlar kendi sayfasında açılır.</span><span lang="en">On the home screen, All records in the middle with colourful round buttons around it; press and hold one to see what it does. All settings in one place (⚙); the ☰ menu opens your records on their own page.</span></p></li>
+          <h3>Sade ve renkli</h3>
+          <p>Ana ekranda ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler; basılı tutunca ne yaptığı yazar. Ayarlar tek yerde (⚙); ☰ menüsünden kayıtlar kendi sayfasında açılır.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-hediye"/></svg></div>
-          <h3><span lang="tr">Ücretsiz</span><span lang="en">Free</span></h3>
-          <p><span lang="tr">20 kullanım hakkıyla başlayın; hakkınız bitince veya bitmeden, istediğiniz zaman ve istediğiniz kadar kısa bir reklam izleyip her seferinde 5 hak daha alın. Reklamsız kullanım için tek seferlik Destekçi paketi.</span><span lang="en">Start with 20 credits; before or after they run out, watch a short ad whenever you like, as often as you like, and get 5 more each time. A one-time Supporter pack removes ads.</span></p></li>
+          <h3>Ücretsiz</h3>
+          <p>20 kullanım hakkıyla başlayın; hakkınız bitince veya bitmeden, istediğiniz zaman ve istediğiniz kadar kısa bir reklam izleyip her seferinde 5 hak daha alın. Reklamsız kullanım için tek seferlik Destekçi paketi.</p></li>
         <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-kilit"/></svg></div>
-          <h3><span lang="tr">Gizlilik önce</span><span lang="en">Privacy first</span></h3>
-          <p><span lang="tr">Hesap yok, sunucu yok, ses kaydı tutulmaz. Notlarınız telefonunuzda saklanır.</span><span lang="en">No account, no server, no audio recordings. Your notes are stored on your phone.</span></p></li>
+          <h3>Gizlilik önce</h3>
+          <p>Hesap yok, sunucu yok, ses kaydı tutulmaz. Notlarınız telefonunuzda saklanır.</p></li>
       </ul>
     </div>
   </section>
 
   <section id="ekranlar" aria-labelledby="ekranlar-baslik">
     <div class="kap">
-      <h2 id="ekranlar-baslik"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></h2>
-      <p class="alt-baslik"><span lang="tr">Kaydırarak ya da oklarla gezinin.</span><span lang="en">Swipe or use the arrows.</span></p>
+      <h2 id="ekranlar-baslik">Ekran görüntüleri</h2>
+      <p class="alt-baslik">Kaydırarak ya da oklarla gezinin.</p>
       <div class="galeri-kap">
-        <ul class="galeri telefon" id="galeri-telefon" tabindex="0" data-aria-tr="Telefon ekran görüntüleri" data-aria-en="Phone screenshots" aria-label="Telefon ekran görüntüleri">
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/1.png" data-ekran="1" alt="Ana ekran: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler" data-alt-tr="Ana ekran: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler" data-alt-en="Home screen: All records in the middle, colourful round buttons around it"><figcaption><span lang="tr">Söyleyin, not olarak kaydedilsin</span><span lang="en">Say it, it's saved as a note</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/2.png" data-ekran="2" alt="Sesle oluşturulan market alışverişi listesi" data-alt-tr="Sesle oluşturulan market alışverişi listesi" data-alt-en="A grocery list created by voice"><figcaption><span lang="tr">Alışveriş listesi sesle hazır</span><span lang="en">Shopping lists by voice</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/3.png" data-ekran="3" alt="Hatırlatmalı randevu takvimi" data-alt-tr="Hatırlatmalı randevu takvimi" data-alt-en="Appointment calendar with reminders"><figcaption><span lang="tr">Hatırlatmalı randevu takvimi</span><span lang="en">Appointments with reminders</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/4.png" data-ekran="4" alt="Canlı not kayıt ekranında toplantı notu" data-alt-tr="Canlı not kayıt ekranında toplantı notu" data-alt-en="A meeting note on the live note-taking screen"><figcaption><span lang="tr">Toplantı notu, 8 dilde</span><span lang="en">Meeting notes in 8 languages</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/5.png" data-ekran="5" alt="Temize çekilmiş ve özetlenmiş not" data-alt-tr="Temize çekilmiş ve özetlenmiş not" data-alt-en="A cleaned up and summarized note"><figcaption><span lang="tr">Temize çek ve özetle</span><span lang="en">Clean up and summarize</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/6.png" data-ekran="6" alt="İki kişi arasında karşılıklı konuşma çevirisi" data-alt-tr="İki kişi arasında karşılıklı konuşma çevirisi" data-alt-en="Two-way conversation translation between two people"><figcaption><span lang="tr">Karşılıklı konuşma, 8 dilde çeviri</span><span lang="en">Two-way conversation in 8 languages</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/7.png" data-ekran="7" alt="Acil durum ekranı: önce yakın kişi aranır" data-alt-tr="Acil durum ekranı: önce yakın kişi aranır" data-alt-en="Emergency screen: your contact is called first"><figcaption><span lang="tr">Acil durumda önce yakınınız aranır</span><span lang="en">Emergency: your contact is called first</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/8.png" data-ekran="8" alt="Kullanım hakkı ve isteğe bağlı reklam" data-alt-tr="Kullanım hakkı ve isteğe bağlı reklam" data-alt-en="Usage credits and optional ads"><figcaption><span lang="tr">Ücretsiz: reklamı siz seçersiniz</span><span lang="en">Free: you choose when to watch ads</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/9.png" data-ekran="9" alt="Sesle rehbere yeni kişi ekleme" data-alt-tr="Sesle rehbere yeni kişi ekleme" data-alt-en="Adding a new contact by voice"><figcaption><span lang="tr">Söyleyin, rehbere eklensin</span><span lang="en">Say it, save the contact</span></figcaption></figure></li>
+        <ul class="galeri telefon" id="galeri-telefon" tabindex="0" aria-label="Telefon ekran görüntüleri">
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/1.png" alt="Ana ekran: ortada Tüm Kayıtlar, çevresinde renkli yuvarlak düğmeler"><figcaption>Söyleyin, not olarak kaydedilsin</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/2.png" alt="Sesle oluşturulan market alışverişi listesi"><figcaption>Alışveriş listesi sesle hazır</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/3.png" alt="Hatırlatmalı randevu takvimi"><figcaption>Hatırlatmalı randevu takvimi</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/4.png" alt="Canlı not kayıt ekranında toplantı notu"><figcaption>Toplantı notu, 8 dilde</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/5.png" alt="Temize çekilmiş ve özetlenmiş not"><figcaption>Temize çek ve özetle</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/6.png" alt="İki kişi arasında karşılıklı konuşma çevirisi"><figcaption>Karşılıklı konuşma, 8 dilde çeviri</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/7.png" alt="Acil durum ekranı: önce yakın kişi aranır"><figcaption>Acil durumda önce yakınınız aranır</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/8.png" alt="Kullanım hakkı ve isteğe bağlı reklam"><figcaption>Ücretsiz: reklamı siz seçersiniz</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="assets/ekran/tr/9.png" alt="Sesle rehbere yeni kişi ekleme"><figcaption>Söyleyin, rehbere eklensin</figcaption></figure></li>
         </ul>
         <div class="oklar">
-          <button type="button" data-kaydir="galeri-telefon" data-yon="-1" data-aria-tr="Önceki görüntüler" data-aria-en="Previous screenshots" aria-label="Önceki görüntüler">‹</button>
-          <button type="button" data-kaydir="galeri-telefon" data-yon="1" data-aria-tr="Sonraki görüntüler" data-aria-en="Next screenshots" aria-label="Sonraki görüntüler">›</button>
+          <button type="button" data-kaydir="galeri-telefon" data-yon="-1" aria-label="Önceki görüntüler">‹</button>
+          <button type="button" data-kaydir="galeri-telefon" data-yon="1" aria-label="Sonraki görüntüler">›</button>
         </div>
       </div>
 
-      <h3 class="galeri-baslik"><span lang="tr">Menüler ve ayarlar</span><span lang="en">Menus and settings</span></h3>
-      <p class="alt-baslik"><span lang="tr">Ana ekrandan başlayarak her menü ve ayar ekranı.</span><span lang="en">Every menu and settings screen, starting from the home screen.</span></p>
+      <h3 class="galeri-baslik">Menüler ve ayarlar</h3>
+      <p class="alt-baslik">Ana ekrandan başlayarak her menü ve ayar ekranı.</p>
       <div class="galeri-kap">
-        <ul class="galeri telefon" id="galeri-menu" tabindex="0" data-aria-tr="Menü ve ayar ekranları" data-aria-en="Menu and settings screens" aria-label="Menü ve ayar ekranları">
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/1.png" data-menu="1" alt="Ana ekran: kalan hak, durum kutusu, yedi yuvarlak düğme ve mikrofon" data-alt-tr="Ana ekran: kalan hak, durum kutusu, yedi yuvarlak düğme ve mikrofon" data-alt-en="Home screen: credits, status box, seven round buttons and microphone"><figcaption><span lang="tr">Ana ekran</span><span lang="en">Home screen</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/2.png" data-menu="2" alt="☰ menüsü: türlere göre bütün kayıtlar, favoriler ve çöp kutusu" data-alt-tr="☰ menüsü: türlere göre bütün kayıtlar, favoriler ve çöp kutusu" data-alt-en="☰ menu: all records by type, favourites and trash"><figcaption><span lang="tr">☰ Bütün kayıtlar</span><span lang="en">☰ All records</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/3.png" data-menu="3" alt="Yalnız notların gösterildiği tür sayfası" data-alt-tr="Yalnız notların gösterildiği tür sayfası" data-alt-en="A type page showing only notes"><figcaption><span lang="tr">Türe göre sayfa</span><span lang="en">A page per type</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/4.png" data-menu="4" alt="⋮ menüsü: Seç ve Sırala" data-alt-tr="⋮ menüsü: Seç ve Sırala" data-alt-en="⋮ menu: Select and Sort"><figcaption><span lang="tr">⋮ Seç ve sırala</span><span lang="en">⋮ Select and sort</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/5.png" data-menu="5" alt="Sıralama seçenekleri: yeniden eskiye, eskiden yeniye, favoriler üstte" data-alt-tr="Sıralama seçenekleri: yeniden eskiye, eskiden yeniye, favoriler üstte" data-alt-en="Sort options: newest first, oldest first, favourites on top"><figcaption><span lang="tr">Sıralama</span><span lang="en">Sorting</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/6.png" data-menu="6" alt="İki kayıt seçili: favori, paylaş ve sil düğmeleri" data-alt-tr="İki kayıt seçili: favori, paylaş ve sil düğmeleri" data-alt-en="Two records selected: favourite, share and delete buttons"><figcaption><span lang="tr">Çoklu seçim</span><span lang="en">Multi-select</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/7.png" data-menu="7" alt="Çöp kutusu: silinen kayıt geri yüklenebilir" data-alt-tr="Çöp kutusu: silinen kayıt geri yüklenebilir" data-alt-en="Trash: a deleted record can be restored"><figcaption><span lang="tr">Çöp kutusu: 30 gün</span><span lang="en">Trash: 30 days</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/8.png" data-menu="8" alt="Kayda dokununca: sesli oku, kopyala, paylaş, düzenle, sil" data-alt-tr="Kayda dokununca: sesli oku, kopyala, paylaş, düzenle, sil" data-alt-en="Tapping a record: read aloud, copy, share, edit, delete"><figcaption><span lang="tr">Kayda dokunun</span><span lang="en">Tap a record</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/9.png" data-menu="9" alt="Uygulama dili seçimi: telefonun dili, Türkçe, English" data-alt-tr="Uygulama dili seçimi: telefonun dili, Türkçe, English" data-alt-en="App language: phone language, Türkçe, English"><figcaption><span lang="tr">🌐 Uygulama dili</span><span lang="en">🌐 App language</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/10.png" data-menu="10" alt="Ayarlar ekranı" data-alt-tr="Ayarlar ekranı" data-alt-en="Settings screen"><figcaption><span lang="tr">⚙ Ayarlar</span><span lang="en">⚙ Settings</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/11.png" data-menu="11" alt="Ayarların alt kısmı: acil durum, uygulamayı değerlendir, destekçi ol" data-alt-tr="Ayarların alt kısmı: acil durum, uygulamayı değerlendir, destekçi ol" data-alt-en="Lower part of settings: emergency, rate the app, become a supporter"><figcaption><span lang="tr">Ayarlar: Destekçi ol</span><span lang="en">Settings: supporter</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/12.png" data-menu="12" alt="Ses ve bildirim ayarları" data-alt-tr="Ses ve bildirim ayarları" data-alt-en="Sound and notification settings"><figcaption><span lang="tr">Ses ve bildirim</span><span lang="en">Sound and notifications</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/13.png" data-menu="13" alt="Genel ayarlar: tema, konuşma dili, silmeden önce sor" data-alt-tr="Genel ayarlar: tema, konuşma dili, silmeden önce sor" data-alt-en="General settings: theme, spoken language, ask before deleting"><figcaption><span lang="tr">Genel ayarlar</span><span lang="en">General settings</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/14.png" data-menu="14" alt="Notlar ve yedekleme: dışa ve içe aktarma" data-alt-tr="Notlar ve yedekleme: dışa ve içe aktarma" data-alt-en="Notes and backup: export and import"><figcaption><span lang="tr">Notlar ve yedekleme</span><span lang="en">Notes and backup</span></figcaption></figure></li>
+        <ul class="galeri telefon" id="galeri-menu" tabindex="0" aria-label="Menü ve ayar ekranları">
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/1.png" alt="Ana ekran: kalan hak, durum kutusu, yedi yuvarlak düğme ve mikrofon"><figcaption>Ana ekran</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/2.png" alt="☰ menüsü: türlere göre bütün kayıtlar, favoriler ve çöp kutusu"><figcaption>☰ Bütün kayıtlar</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/3.png" alt="Yalnız notların gösterildiği tür sayfası"><figcaption>Türe göre sayfa</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/4.png" alt="⋮ menüsü: Seç ve Sırala"><figcaption>⋮ Seç ve sırala</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/5.png" alt="Sıralama seçenekleri: yeniden eskiye, eskiden yeniye, favoriler üstte"><figcaption>Sıralama</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/6.png" alt="İki kayıt seçili: favori, paylaş ve sil düğmeleri"><figcaption>Çoklu seçim</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/7.png" alt="Çöp kutusu: silinen kayıt geri yüklenebilir"><figcaption>Çöp kutusu: 30 gün</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/8.png" alt="Kayda dokununca: sesli oku, kopyala, paylaş, düzenle, sil"><figcaption>Kayda dokunun</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/9.png" alt="Uygulama dili seçimi: telefonun dili, Türkçe, English"><figcaption>🌐 Uygulama dili</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/10.png" alt="Ayarlar ekranı"><figcaption>⚙ Ayarlar</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/11.png" alt="Ayarların alt kısmı: acil durum, uygulamayı değerlendir, destekçi ol"><figcaption>Ayarlar: Destekçi ol</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/12.png" alt="Ses ve bildirim ayarları"><figcaption>Ses ve bildirim</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/13.png" alt="Genel ayarlar: tema, konuşma dili, silmeden önce sor"><figcaption>Genel ayarlar</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="assets/ekran/menu/tr/14.png" alt="Notlar ve yedekleme: dışa ve içe aktarma"><figcaption>Notlar ve yedekleme</figcaption></figure></li>
         </ul>
         <div class="oklar">
-          <button type="button" data-kaydir="galeri-menu" data-yon="-1" data-aria-tr="Önceki görüntüler" data-aria-en="Previous screenshots" aria-label="Önceki görüntüler">‹</button>
-          <button type="button" data-kaydir="galeri-menu" data-yon="1" data-aria-tr="Sonraki görüntüler" data-aria-en="Next screenshots" aria-label="Sonraki görüntüler">›</button>
+          <button type="button" data-kaydir="galeri-menu" data-yon="-1" aria-label="Önceki görüntüler">‹</button>
+          <button type="button" data-kaydir="galeri-menu" data-yon="1" aria-label="Sonraki görüntüler">›</button>
         </div>
       </div>
 
-      <h3 class="galeri-baslik"><span lang="tr">Tablet ve katlanabilir telefonlarda</span><span lang="en">On tablets and foldables</span></h3>
-      <p class="alt-baslik"><span lang="tr">Ekranın tamamını kullanır; döndürmede ve katla-aç sırasında seçimleriniz korunur.</span><span lang="en">Uses the whole screen; your choices are kept when you rotate or fold and unfold.</span></p>
+      <h3 class="galeri-baslik">Tablet ve katlanabilir telefonlarda</h3>
+      <p class="alt-baslik">Ekranın tamamını kullanır; döndürmede ve katla-aç sırasında seçimleriniz korunur.</p>
       <div class="galeri-kap">
-        <ul class="galeri genis" id="galeri-genis" tabindex="0" data-aria-tr="Tablet ve katlanabilir ekran görüntüleri" data-aria-en="Tablet and foldable screenshots" aria-label="Tablet ve katlanabilir ekran görüntüleri">
-          <li><figure><img loading="lazy" decoding="async" width="2000" height="2000" src="assets/ekran/katlanabilir/tr/1.png" data-genis="katlanabilir/1" alt="Katlanabilir telefonun iç ekranında NoteRecord ana ekranı" data-alt-tr="Katlanabilir telefonun iç ekranında NoteRecord ana ekranı" data-alt-en="NoteRecord home screen on a foldable's inner display"><figcaption><span lang="tr">Katlanabilir: ana ekran</span><span lang="en">Foldable: home screen</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="2560" height="1440" src="assets/ekran/tablet/tr/2.png" data-genis="tablet/2" alt="Tablette yatay takvim ve randevu" data-alt-tr="Tablette yatay takvim ve randevu" data-alt-en="Calendar and appointment on a tablet in landscape"><figcaption><span lang="tr">Tablet: takvim</span><span lang="en">Tablet: calendar</span></figcaption></figure></li>
-          <li><figure><img loading="lazy" decoding="async" width="1440" height="2560" src="assets/ekran/tablet/tr/3.png" data-genis="tablet/3" alt="Tablette alışveriş listesi" data-alt-tr="Tablette alışveriş listesi" data-alt-en="Shopping list on a tablet"><figcaption><span lang="tr">Tablet: alışveriş listesi</span><span lang="en">Tablet: shopping list</span></figcaption></figure></li>
+        <ul class="galeri genis" id="galeri-genis" tabindex="0" aria-label="Tablet ve katlanabilir ekran görüntüleri">
+          <li><figure><img loading="lazy" decoding="async" width="2000" height="2000" src="assets/ekran/katlanabilir/tr/1.png" alt="Katlanabilir telefonun iç ekranında NoteRecord ana ekranı"><figcaption>Katlanabilir: ana ekran</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="2560" height="1440" src="assets/ekran/tablet/tr/2.png" alt="Tablette yatay takvim ve randevu"><figcaption>Tablet: takvim</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1440" height="2560" src="assets/ekran/tablet/tr/3.png" alt="Tablette alışveriş listesi"><figcaption>Tablet: alışveriş listesi</figcaption></figure></li>
         </ul>
         <div class="oklar">
-          <button type="button" data-kaydir="galeri-genis" data-yon="-1" data-aria-tr="Önceki görüntüler" data-aria-en="Previous screenshots" aria-label="Önceki görüntüler">‹</button>
-          <button type="button" data-kaydir="galeri-genis" data-yon="1" data-aria-tr="Sonraki görüntüler" data-aria-en="Next screenshots" aria-label="Sonraki görüntüler">›</button>
+          <button type="button" data-kaydir="galeri-genis" data-yon="-1" aria-label="Önceki görüntüler">‹</button>
+          <button type="button" data-kaydir="galeri-genis" data-yon="1" aria-label="Sonraki görüntüler">›</button>
         </div>
       </div>
     </div>
@@ -379,50 +388,50 @@ footer a{color:var(--soluk)}
 
   <section id="nasil" aria-labelledby="nasil-baslik">
     <div class="kap">
-      <h2 id="nasil-baslik"><span lang="tr">Nasıl çalışır?</span><span lang="en">How it works</span></h2>
-      <p class="alt-baslik"><span lang="tr">“Takvim” ya da “liste” demenize gerek yok; NoteRecord cümleden anlar.</span><span lang="en">No need to say “calendar” or “list”; NoteRecord understands from the sentence.</span></p>
+      <h2 id="nasil-baslik">Nasıl çalışır?</h2>
+      <p class="alt-baslik">“Takvim” ya da “liste” demenize gerek yok; NoteRecord cümleden anlar.</p>
       <ol class="adimlar">
-        <li><h3><span lang="tr">Mikrofona dokunun</span><span lang="en">Tap the microphone</span></h3>
-          <p><span lang="tr">Ya da basılı tutun; parmağınızı kaldırınca kaydedilir. Mikrofonun üstündeki baloncuk ne yapacağınızı söyler.</span><span lang="en">Or hold it; it is saved when you lift your finger. A bubble above the microphone tells you what to do.</span></p></li>
-        <li><h3><span lang="tr">Doğal konuşun</span><span lang="en">Speak naturally</span></h3>
-          <p><span lang="tr">Aklınızdakini olduğu gibi söyleyin.</span><span lang="en">Say what is on your mind, the way you would say it.</span></p>
-          <span class="ornek"><span lang="tr">“Yarın saat 3'te diş hekimi”</span><span lang="en">“Dentist appointment tomorrow at 3 pm”</span></span></li>
-        <li><h3><span lang="tr">Doğru yere kaydedilir</span><span lang="en">It goes to the right place</span></h3>
-          <p><span lang="tr">Not, alışveriş listesi, hatırlatmalı randevu ya da rehberden arama: NoteRecord ne istediğinizi anlar.</span><span lang="en">A note, a shopping list, an appointment with a reminder or a call to a contact: NoteRecord knows which one you mean.</span></p></li>
+        <li><h3>Mikrofona dokunun</h3>
+          <p>Ya da basılı tutun; parmağınızı kaldırınca kaydedilir. Mikrofonun üstündeki baloncuk ne yapacağınızı söyler.</p></li>
+        <li><h3>Doğal konuşun</h3>
+          <p>Aklınızdakini olduğu gibi söyleyin.</p>
+          <span class="ornek">“Yarın saat 3'te diş hekimi”</span></li>
+        <li><h3>Doğru yere kaydedilir</h3>
+          <p>Not, alışveriş listesi, hatırlatmalı randevu ya da rehberden arama: NoteRecord ne istediğinizi anlar.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="sss" aria-labelledby="sss-baslik">
     <div class="kap">
-      <h2 id="sss-baslik"><span lang="tr">Sık sorulan sorular</span><span lang="en">Frequently asked questions</span></h2>
+      <h2 id="sss-baslik">Sık sorulan sorular</h2>
       <div class="sss">
-        <details><summary><span lang="tr">NoteRecord ücretsiz mi?</span><span lang="en">Is NoteRecord free?</span></summary>
-          <p><span lang="tr">Evet. 20 kullanım hakkıyla başlarsınız; hakkınız bitince veya bitmeden (istediğiniz zaman, istediğiniz kadar) her reklam izlediğinizde ilave 5 hak daha alırsınız; sınır yoktur. Ekrana kendiliğinden reklam çıkmaz. Reklamsız ve sınırsız kullanım için tek seferlik ödemeli, otomatik yenilenmeyen Destekçi paketi (6 ay – 3 yıl) vardır.</span><span lang="en">Yes. You start with 20 credits; before or after they run out (whenever you like, as often as you like), every ad you watch gives you 5 more; there is no limit. Ads never pop up on their own. For ad-free, unlimited use there is a Supporter pack (6 months – 3 years), a one-time payment that does not renew automatically.</span></p></details>
-        <details><summary><span lang="tr">Hesap gerekiyor mu? Verilerim nerede?</span><span lang="en">Do I need an account? Where is my data?</span></summary>
-          <p><span lang="tr">Hesap, üyelik ya da kayıt yoktur ve NoteRecord'un sunucusu yoktur. Notlarınız telefonunuzda saklanır, ses kaydı tutulmaz. Konuşmayı yazıya telefonunuzun konuşma tanıma hizmeti (genellikle Google) çevirir. Ayrıntılar gizlilik politikasında.</span><span lang="en">There is no account, sign-up or registration, and NoteRecord has no server. Your notes are stored on your phone and no audio is recorded. Speech is turned into text by your phone's speech recognition service (usually Google). Details are in the privacy policy.</span></p></details>
-        <details><summary><span lang="tr">İnternetsiz çalışır mı?</span><span lang="en">Does it work offline?</span></summary>
-          <p><span lang="tr">Çeviri, dil paketleri bir kez indirildikten sonra internetsiz yapılır. Uygun telefonlarda Lang Pro canlı not kayıtta ve karşılıklı konuşmada hem konuşma tanımayı hem çeviriyi telefonda ve internetsiz yapar (modeller bir kez indirilir; ⚙ Ayarlar → Lang Pro). Diğer telefonlarda ve sesli komutlarda konuşma tanımanın internetsiz çalışması için telefonun çevrimdışı ses paketini indirmeniz gerekir; adımlar kullanım kılavuzunda.</span><span lang="en">Translation works offline once the language packs are downloaded. On suitable phones, Lang Pro does both speech recognition and translation on the phone, offline, in live note-taking and two-way conversation (models are downloaded once; ⚙ Settings → Lang Pro). On other phones and for voice commands, download your phone's offline speech pack so speech recognition works offline too; the steps are in the user guide.</span></p></details>
-        <details><summary><span lang="tr">Hangi dilleri destekliyor?</span><span lang="en">Which languages are supported?</span></summary>
-          <p><span lang="tr">Arayüz ve sesli komutlar Türkçe ve İngilizce; mikrofon seçtiğiniz dilde dinler ve kaydeder (isterseniz Android 14 ve sonrasında iki dili birlikte dinletebilirsiniz). Karşılıklı konuşma ve canlı not kayıt 8 dilde: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça, Rusça. Acil durum sözleri de bu 8 dilde kayıtlıdır; ancak mikrofon yalnız Türkçe ve İngilizce dinlediği için Türkçe ve İngilizce tanınır.</span><span lang="en">The interface and voice commands are in English and Turkish; the microphone listens and saves in the language you choose (on Android 14 and later you can also have both languages listened to together). Two-way conversation and live note-taking cover 8 languages: English, Turkish, German, French, Spanish, Italian, Arabic and Russian. Emergency phrases are also stored in these 8 languages, but the microphone listens only in Turkish and English, so Turkish and English are recognised.</span></p></details>
-        <details><summary><span lang="tr">Yanlışlıkla sildiğim kaydı geri alabilir miyim?</span><span lang="en">Can I get back a record I deleted by mistake?</span></summary>
-          <p><span lang="tr">Evet. Silinen kayıt çöp kutusuna gider ve 30 gün orada bekler; ☰ → Çöp kutusu'ndan geri yükleyebilirsiniz. 30 gün sonra kendiliğinden kalıcı silinir.</span><span lang="en">Yes. A deleted record goes to the trash and waits there for 30 days; restore it from ☰ → Trash. After 30 days it is deleted permanently.</span></p></details>
-        <details><summary><span lang="tr">Bir sorunla karşılaşırsam ne yapmalıyım?</span><span lang="en">What if I run into a problem?</span></summary>
-          <p><span lang="tr">Uygulama kapanır, donar ya da beklenmedik çalışırsa ⚙ Ayarlar → Yardım ve belgeler → Uygulama kaydını gönder'e dokunun; ne gönderileceğini görür, isterseniz e-postayla geliştiriciye iletirsiniz. Konuşmalarınız ve notlarınız kayda yazılmaz.</span><span lang="en">If the app closes, freezes or misbehaves, tap ⚙ Settings → Help and documents → Send diagnostic log; you see what would be sent and can email it to the developer if you wish. Your speech and notes are not written to the log.</span></p></details>
-        <details><summary><span lang="tr">iPhone'da var mı?</span><span lang="en">Is it available on iPhone?</span></summary>
-          <p><span lang="tr">Şimdilik yalnız Android'de, Google Play'de. iPhone sürümü henüz yok.</span><span lang="en">For now it is Android only, on Google Play. There is no iPhone version yet.</span></p></details>
-        <details><summary><span lang="tr">Acil durum özelliği nasıl çalışır?</span><span lang="en">How does the emergency feature work?</span></summary>
-          <p><span lang="tr">Varsayılan olarak kapalıdır; ⚙ Ayarlar → Acil durum'dan açarsınız. “İmdat!” deyince ya da ana ekrana eklediğiniz kırmızı ACİL düğmesine basınca 15 saniye sonra (dokunarak iptal edilir) önce yakınınız aranır, sonra acil numara arama ekranı açılır ve konumunuz SMS ile gönderilmeye hazır olur. Acil servislerin yerini tutmaz.</span><span lang="en">It is off by default; you turn it on in ⚙ Settings → Emergency. When you say “Help!” or press the red SOS button on your home screen, after 15 seconds (tap to cancel) your contact is called first, then the emergency call screen opens and your location is ready to send by SMS. It does not replace emergency services.</span></p></details>
-        <details><summary><span lang="tr">Tablette ve katlanabilir telefonda çalışır mı?</span><span lang="en">Does it work on tablets and foldables?</span></summary>
-          <p><span lang="tr">Evet. Ekranın tamamını kullanır; döndürmede ve katla-aç sırasında seçimleriniz korunur.</span><span lang="en">Yes. It uses the whole screen, and your choices are kept when you rotate or fold and unfold.</span></p></details>
+        <details><summary>NoteRecord ücretsiz mi?</summary>
+          <p>Evet. 20 kullanım hakkıyla başlarsınız; hakkınız bitince veya bitmeden (istediğiniz zaman, istediğiniz kadar) her reklam izlediğinizde ilave 5 hak daha alırsınız; sınır yoktur. Ekrana kendiliğinden reklam çıkmaz. Reklamsız ve sınırsız kullanım için tek seferlik ödemeli, otomatik yenilenmeyen Destekçi paketi (6 ay – 3 yıl) vardır.</p></details>
+        <details><summary>Hesap gerekiyor mu? Verilerim nerede?</summary>
+          <p>Hesap, üyelik ya da kayıt yoktur ve NoteRecord'un sunucusu yoktur. Notlarınız telefonunuzda saklanır, ses kaydı tutulmaz. Konuşmayı yazıya telefonunuzun konuşma tanıma hizmeti (genellikle Google) çevirir. Ayrıntılar gizlilik politikasında.</p></details>
+        <details><summary>İnternetsiz çalışır mı?</summary>
+          <p>Çeviri, dil paketleri bir kez indirildikten sonra internetsiz yapılır. Uygun telefonlarda Lang Pro canlı not kayıtta ve karşılıklı konuşmada hem konuşma tanımayı hem çeviriyi telefonda ve internetsiz yapar (modeller bir kez indirilir; ⚙ Ayarlar → Lang Pro). Diğer telefonlarda ve sesli komutlarda konuşma tanımanın internetsiz çalışması için telefonun çevrimdışı ses paketini indirmeniz gerekir; adımlar kullanım kılavuzunda.</p></details>
+        <details><summary>Hangi dilleri destekliyor?</summary>
+          <p>Arayüz ve sesli komutlar Türkçe ve İngilizce; mikrofon seçtiğiniz dilde dinler ve kaydeder (isterseniz Android 14 ve sonrasında iki dili birlikte dinletebilirsiniz). Karşılıklı konuşma ve canlı not kayıt 8 dilde: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça, Rusça. Acil durum sözleri de bu 8 dilde kayıtlıdır; ancak mikrofon yalnız Türkçe ve İngilizce dinlediği için Türkçe ve İngilizce tanınır.</p></details>
+        <details><summary>Yanlışlıkla sildiğim kaydı geri alabilir miyim?</summary>
+          <p>Evet. Silinen kayıt çöp kutusuna gider ve 30 gün orada bekler; ☰ → Çöp kutusu'ndan geri yükleyebilirsiniz. 30 gün sonra kendiliğinden kalıcı silinir.</p></details>
+        <details><summary>Bir sorunla karşılaşırsam ne yapmalıyım?</summary>
+          <p>Uygulama kapanır, donar ya da beklenmedik çalışırsa ⚙ Ayarlar → Yardım ve belgeler → Uygulama kaydını gönder'e dokunun; ne gönderileceğini görür, isterseniz e-postayla geliştiriciye iletirsiniz. Konuşmalarınız ve notlarınız kayda yazılmaz.</p></details>
+        <details><summary>iPhone'da var mı?</summary>
+          <p>Şimdilik yalnız Android'de, Google Play'de. iPhone sürümü henüz yok.</p></details>
+        <details><summary>Acil durum özelliği nasıl çalışır?</summary>
+          <p>Varsayılan olarak kapalıdır; ⚙ Ayarlar → Acil durum'dan açarsınız. “İmdat!” deyince ya da ana ekrana eklediğiniz kırmızı ACİL düğmesine basınca 15 saniye sonra (dokunarak iptal edilir) önce yakınınız aranır, sonra acil numara arama ekranı açılır ve konumunuz SMS ile gönderilmeye hazır olur. Acil servislerin yerini tutmaz.</p></details>
+        <details><summary>Tablette ve katlanabilir telefonda çalışır mı?</summary>
+          <p>Evet. Ekranın tamamını kullanır; döndürmede ve katla-aç sırasında seçimleriniz korunur.</p></details>
       </div>
     </div>
   </section>
 
   <section id="iletisim" aria-labelledby="iletisim-baslik">
     <div class="kap">
-      <h2 id="iletisim-baslik"><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
-      <p class="alt-baslik"><span lang="tr">Soru, öneri ve hata bildirimleri için bize yazın.</span><span lang="en">Write to us with questions, ideas or bug reports.</span></p>
+      <h2 id="iletisim-baslik">İletişim</h2>
+      <p class="alt-baslik">Soru, öneri ve hata bildirimleri için bize yazın.</p>
       <ul class="baglantilar">
         <li><a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a></li>
         <li><a href="https://www.instagram.com/noterecord_all/">Instagram</a></li>
@@ -436,38 +445,65 @@ footer a{color:var(--soluk)}
 <footer>
   <div class="kap">
     <!-- Kullanıcı isteği (2026-12-22): sürüm adı pubspec.yaml'dan üretimde yazılır. -->
-    <span>© 2026 NoteRecord | <span lang="tr">Sürüm</span><span lang="en">Version</span> 1.4.11 · Ibrahim Oktay</span>
+    <span>© 2026 NoteRecord | Sürüm 1.4.12 · Ibrahim Oktay</span>
     <ul>
-      <li><a href="gizlilik-politikasi.html" data-href-tr="gizlilik-politikasi.html" data-href-en="gizlilik-politikasi.html#en"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></li>
-      <li><a href="kullanim-kosullari.html" data-href-tr="kullanim-kosullari.html" data-href-en="kullanim-kosullari.html#en"><span lang="tr">Kullanım koşulları</span><span lang="en">Terms of use</span></a></li>
-      <li><a href="kullanim-kilavuzu.html" data-href-tr="kullanim-kilavuzu.html" data-href-en="en/user-guide.html"><span lang="tr">Kullanım kılavuzu</span><span lang="en">User guide</span></a></li>
+      <li><a href="gizlilik-politikasi.html">Gizlilik politikası</a></li>
+      <li><a href="kullanim-kosullari.html">Kullanım koşulları</a></li>
+      <li><a href="kullanim-kilavuzu.html">Kullanım kılavuzu</a></li>
+    </ul>
+    <!-- SEO (2026-12-22): konu sayfaları; adresler tool/web_konular.dart ile aynı. -->
+    <ul class="konular" aria-label="Konular">
+      <li><a href="konusmayi-yaziya-dokme.html">Konuşmayı yazıya dökme</a></li>
+      <li><a href="sesle-alisveris-listesi.html">Sesle alışveriş listesi</a></li>
+      <li><a href="sesli-randevu-hatirlatma.html">Sesli randevu hatırlatma</a></li>
+      <li><a href="karsilikli-konusma-cevirisi.html">Karşılıklı konuşma çevirisi</a></li>
+      <li><a href="internetsiz-ceviri.html">İnternetsiz çeviri (Lang Pro)</a></li>
     </ul>
   </div>
 </footer>
 
 <!-- Bilgisayarda Play düğmesi sayfadan çıkarmaz; telefonla okutulacak karekodu gösterir. -->
 <dialog id="playPencere" aria-labelledby="playBaslik">
-  <h2 id="playBaslik"><span lang="tr">Android telefonunuza indirin</span><span lang="en">Get it on your Android phone</span></h2>
-  <p class="masaustu"><span lang="tr">Telefonunuzun kamerasıyla karekodu okutun; Google Play uygulaması açılır.</span><span lang="en">Scan the code with your phone's camera; the Google Play app opens.</span></p>
+  <h2 id="playBaslik">Android telefonunuza indirin</h2>
+  <p class="masaustu">Telefonunuzun kamerasıyla karekodu okutun; Google Play uygulaması açılır.</p>
   <div class="karekod masaustu" role="img" aria-label="Google Play karekodu / QR code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="100%" height="100%" fill="#fff"/><path fill="#0b2554" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM37 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM35 13h1v1h-1zM39 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM38 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM38 16h1v1h-1zM39 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM39 17h1v1h-1zM40 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM36 18h1v1h-1zM38 18h1v1h-1zM39 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM32 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM39 19h1v1h-1zM40 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM37 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM40 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM37 21h1v1h-1zM39 21h1v1h-1zM40 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM36 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM37 23h1v1h-1zM39 23h1v1h-1zM4 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM37 25h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM34 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM40 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM39 29h1v1h-1zM40 29h1v1h-1zM5 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM37 30h1v1h-1zM39 30h1v1h-1zM4 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM25 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM39 31h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM39 33h1v1h-1zM40 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM23 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM22 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM37 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM36 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM15 38h1v1h-1zM18 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM24 38h1v1h-1zM26 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM20 39h1v1h-1zM24 39h1v1h-1zM27 39h1v1h-1zM28 39h1v1h-1zM29 39h1v1h-1zM35 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM38 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM15 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM23 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM33 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z"/></svg></div>
-  <a class="dugme ana masaustu" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord" target="_blank" rel="noopener"><span lang="tr">Google Play web sayfasında aç</span><span lang="en">Open the Google Play web page</span></a>
+  <a class="dugme ana masaustu" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_tr" target="_blank" rel="noopener">Google Play web sayfasında aç</a>
   <p class="kucuk masaustu">play.google.com</p>
-  <p class="kucuk ios-not"><span lang="tr">📱 iPhone (iOS işletim sistemi) sürümü henüz yayınlanmadı.</span><span lang="en">📱 The iPhone (iOS) version has not been released yet.</span></p>
-  <button class="dugme ikinci" type="button" id="playKapat"><span lang="tr">Kapat</span><span lang="en">Close</span></button>
+  <p class="kucuk ios-not">📱 iPhone (iOS işletim sistemi) sürümü henüz yayınlanmadı.</p>
+  <button class="dugme ikinci" type="button" id="playKapat">Kapat</button>
 </dialog>
 
 <script>
 (function () {
   var kok = document.documentElement;
+  // SEO (2026-12-22): her dilin kendi sayfası var (Türkçe /, İngilizce /en/); dil sayfada sabittir.
+  var dil = kok.lang === 'en' ? 'en' : 'tr';
+  // Eski İngilizce adres (/?lang=en; YouTube ve paylaşılan bağlantılar) İngilizce sayfaya gider.
+  if (dil === 'tr' && new URLSearchParams(location.search).get('lang') === 'en') {
+    location.replace('en/' + location.hash);
+    return;
+  }
+  // Tarayıcı dili Türkçe değilse kendiliğinden yönlendirilmez (arama motorları Türkçe sayfayı da
+  // görsün); üstte İngilizce sayfayı öneren şerit çıkar. TR seçilmişse çıkmaz.
+  var serit = document.getElementById('dilSerit');
+  var secilen = null;
+  try { secilen = localStorage.getItem('noterecord-dil'); } catch (h) {}
+  if (serit && secilen !== 'tr' && (navigator.language || 'tr').toLowerCase().indexOf('tr') !== 0) serit.hidden = false;
+  document.querySelectorAll('[data-dil-sec]').forEach(function (a) {
+    a.setAttribute('aria-current', String(a.getAttribute('data-dil-sec') === dil));
+    a.addEventListener('click', function () { try { localStorage.setItem('noterecord-dil', a.getAttribute('data-dil-sec')); } catch (h) {} });
+  });
   // Android'de Google Play bağlantıları Play Store uygulamasını doğrudan açar
   // (tarayıcıda Play web sayfası açılıp kullanıcıda şüphe uyandırmasın, 2026-12-05).
   // Chrome/Samsung İnternet: intent (açılmazsa web sayfası); uygulama içi tarayıcı: market.
   function playUygulamaAdresi(adres) {
     var ua = navigator.userAgent || '';
     if (!/Android/i.test(ua)) return adres;
-    var id = 'com.ibrahimokt.noterecord';
-    if (/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua)) return 'market://details?id=' + id;
-    return 'intent://details?id=' + id + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+    // Sorgu (id ve kampanya için referrer) Play uygulamasına da aynen gider (2026-12-22).
+    var soru = adres.indexOf('?');
+    var sorgu = soru >= 0 ? adres.slice(soru + 1) : 'id=com.ibrahimokt.noterecord';
+    if (/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua)) return 'market://details?' + sorgu;
+    return 'intent://details?' + sorgu + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
       encodeURIComponent(adres) + ';end';
   }
   document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function (a) {
@@ -486,61 +522,11 @@ footer a{color:var(--soluk)}
     document.getElementById('playKapat').addEventListener('click', function () { pencere.close(); });
     pencere.addEventListener('click', function (o) { if (o.target === pencere) pencere.close(); });
   }
-  var metinler = {
-    tr: {
-      baslik: 'NoteRecord – Sesli not, liste, randevu ve arama',
-      aciklama: 'Söyleyin, gerisini NoteRecord halletsin: sesli notlar, akıllı alışveriş listeleri, hatırlatmalı randevular, sesle arama, canlı not kayıt ve 8 dilde karşılıklı konuşma çevirisi. Ücretsiz, hesap gerekmez, verileriniz telefonunuzda.'
-    },
-    en: {
-      baslik: 'NoteRecord – Voice notes, lists, appointments and calls',
-      aciklama: 'Say it once, NoteRecord sorts it out: voice notes, smart shopping lists, appointments with reminders, calling by voice, live note-taking and two-way conversation translation in 8 languages. Free, no account, your data stays on your phone.'
-    }
-  };
-
-  function dilAyarla(dil, kaydet) {
-    if (dil !== 'tr' && dil !== 'en') dil = 'tr';
-    kok.lang = dil;
-    kok.setAttribute('data-dil', dil);
-    document.title = metinler[dil].baslik;
-    var aciklama = document.querySelector('meta[name="description"]');
-    if (aciklama) aciklama.setAttribute('content', metinler[dil].aciklama);
-    document.querySelectorAll('[data-dil-sec]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-dil-sec') === dil));
-    });
-    document.querySelectorAll('[data-aria-' + dil + ']').forEach(function (e) {
-      e.setAttribute('aria-label', e.getAttribute('data-aria-' + dil));
-    });
-    document.querySelectorAll('[data-alt-' + dil + ']').forEach(function (e) {
-      e.alt = e.getAttribute('data-alt-' + dil);
-    });
-    document.querySelectorAll('[data-href-' + dil + ']').forEach(function (e) {
-      e.setAttribute('href', e.getAttribute('data-href-' + dil));
-    });
-    document.querySelectorAll('img[data-ekran]').forEach(function (e) {
-      e.src = 'assets/ekran/' + dil + '/' + e.getAttribute('data-ekran') + '.png';
-    });
-    document.querySelectorAll('img[data-genis]').forEach(function (e) {
-      var g = e.getAttribute('data-genis').split('/'); e.src = 'assets/ekran/' + g[0] + '/' + dil + '/' + g[1] + '.png';
-    });
-    document.querySelectorAll('img[data-menu]').forEach(function (e) {
-      e.src = 'assets/ekran/menu/' + dil + '/' + e.getAttribute('data-menu') + '.png';
-    });
-    menuDugmesiEtiketi();
-    if (kaydet) { try { localStorage.setItem('noterecord-dil', dil); } catch (h) {} }
-  }
-
-  // Dil: ?lang= > kayıtlı seçim > tarayıcı dili (Türkçe değilse İngilizce).
-  var istenen = new URLSearchParams(location.search).get('lang');
-  var kayitli = null;
-  try { kayitli = localStorage.getItem('noterecord-dil'); } catch (h) {}
-  var tarayici = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
-
   // Mobil menü
   var menu = document.getElementById('menu');
   var menuDugme = document.querySelector('.menu-dugme');
   function menuDugmesiEtiketi() {
     var acik = menu.classList.contains('acik');
-    var dil = kok.getAttribute('data-dil');
     menuDugme.setAttribute('aria-label', acik ? (dil === 'tr' ? 'Menüyü kapat' : 'Close menu') : (dil === 'tr' ? 'Menüyü aç' : 'Open menu'));
   }
   function menuKapat() { menu.classList.remove('acik'); menuDugme.setAttribute('aria-expanded', 'false'); menuDugmesiEtiketi(); }
@@ -555,10 +541,6 @@ footer a{color:var(--soluk)}
     if (o.key === 'Escape' && menu.classList.contains('acik')) { menuKapat(); menuDugme.focus(); }
   });
 
-  document.querySelectorAll('[data-dil-sec]').forEach(function (b) {
-    b.addEventListener('click', function () { dilAyarla(b.getAttribute('data-dil-sec'), true); });
-  });
-
   // Galeri okları: bir ekran genişliği kadar kaydırır.
   var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-kaydir]').forEach(function (b) {
@@ -567,8 +549,6 @@ footer a{color:var(--soluk)}
       g.scrollBy({ left: Number(b.getAttribute('data-yon')) * g.clientWidth * 0.85, behavior: azHareket ? 'auto' : 'smooth' });
     });
   });
-
-  dilAyarla(istenen || kayitli || tarayici, false);
 
   // Tanıtım videosu: tıklanınca kapak görselinin yerine YouTube oynatıcısı gelir.
   // Tıklanmadıkça YouTube'a bağlanılmaz; yeni sekmede açma (Ctrl/orta tık) bozulmaz.

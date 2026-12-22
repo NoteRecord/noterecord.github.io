@@ -3,12 +3,588 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoteRecord</title>
-<link rel="canonical" href="https://noterecord.github.io/?lang=en">
-<meta http-equiv="refresh" content="0; url=../index.html?lang=en">
-<script>location.replace('../index.html?lang=en' + location.hash);</script>
+<title>NoteRecord – Voice notes, lists, appointments and calls</title>
+<meta name="description" content="Say it once, NoteRecord sorts it out: voice notes, smart shopping lists, appointments with reminders, calling by voice, live note-taking and two-way conversation translation in 8 languages. Free, no account, your data stays on your phone.">
+<meta name="theme-color" content="#013678" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1724" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noterecord.github.io/en/">
+<!-- SEO (2026-12-22): Türkçe kökte, İngilizce /en/ altında; üretici bu kaynaktan iki sayfa yazar. -->
+<link rel="alternate" hreflang="tr" href="https://noterecord.github.io/">
+<link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NoteRecord">
+<meta property="og:url" content="https://noterecord.github.io/en/">
+<meta property="og:title" content="NoteRecord – Say it once, NoteRecord sorts it out">
+<meta property="og:description" content="Voice notes, shopping lists, appointments with reminders, calling by voice and two-way conversation in 8 languages. Free, no account needed.">
+<meta property="og:image" content="https://noterecord.github.io/assets/kapak.png">
+<meta property="og:image:alt" content="NoteRecord app cover image">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":["SoftwareApplication","MobileApplication"],"name":"NoteRecord","description":"Voice notes, shopping lists, appointments with reminders, calling by voice, live note-taking and two-way conversation translation in 8 languages. No account and no server; notes stay on the phone.","operatingSystem":"Android 7.0+","applicationCategory":"ProductivityApplication","inLanguage":["tr","en"],"url":"https://noterecord.github.io/en/","image":"https://noterecord.github.io/assets/kapak.png","screenshot":"https://noterecord.github.io/assets/ekran/en/1.png","downloadUrl":"https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_en","installUrl":"https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"author":{"@type":"Person","name":"Ibrahim Oktay"}}
+</script>
+<style>
+:root{--zemin:#fff;--zemin2:#f3f7fc;--kart:#fff;--yazi:#12213a;--soluk:#4d5a70;--ana:#013678;--ana-ust:#fff;--vurgu:#0a6fa8;--vurgu-acik:#6cc4ee;--cizgi:#dde6f2;--golge:0 1px 3px rgba(1,54,120,.08),0 4px 16px rgba(1,54,120,.06);--r:16px;--maks:1120px}
+@media (prefers-color-scheme:dark){:root{--zemin:#0f1724;--zemin2:#152033;--kart:#18243a;--yazi:#e8eef7;--soluk:#a9b8cc;--ana:#6cc4ee;--ana-ust:#08203a;--vurgu:#8ed3f3;--cizgi:#26354d;--golge:none}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+[data-dil="tr"] [lang="en"],[data-dil="en"] [lang="tr"]{display:none!important}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--vurgu)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);text-align:center}
+.alt-baslik{text-align:center;color:var(--soluk);max-width:640px;margin:0 auto 2rem}
+.kap{max-width:var(--maks);margin:0 auto;padding:0 20px}
+section{padding:64px 0;scroll-margin-top:64px}
+.ekran-okuyucu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.atla{position:absolute;left:12px;top:-60px;background:var(--ana);color:var(--ana-ust);padding:10px 14px;border-radius:8px;z-index:30}
+.atla:focus{top:12px}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px;border-radius:6px}
+/* Üst menü */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--zemin) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--cizgi)}
+.ust{display:flex;align-items:center;gap:12px;height:60px}
+.marka{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:1.15rem;color:var(--yazi);text-decoration:none;margin-right:auto}
+.marka img{width:36px;height:36px;border-radius:8px;flex:0 0 auto}
+.marka{min-width:0}
+.marka-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dil,.menu-dugme{flex:0 0 auto}
+@media (max-width:359px){.marka-ad{display:none}.ust{gap:8px}.dil button{min-width:42px}}
+.dil{display:flex;border:1px solid var(--cizgi);border-radius:999px;overflow:hidden}
+.dil button{font:inherit;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;border:0;background:transparent;color:var(--soluk);cursor:pointer}
+.dil button[aria-pressed="true"]{background:var(--ana);color:var(--ana-ust)}
+.menu-dugme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--cizgi);border-radius:10px;background:transparent;color:var(--yazi);cursor:pointer}
+nav ul{list-style:none;margin:0;padding:0}
+#menu{position:absolute;left:0;right:0;top:60px;background:var(--zemin);border-bottom:1px solid var(--cizgi);display:none;padding:8px 20px 16px}
+#menu.acik{display:block}
+#menu a{display:block;padding:12px 4px;color:var(--yazi);text-decoration:none;font-weight:500;border-bottom:1px solid var(--cizgi)}
+#menu li:last-child a{border-bottom:0}
+@media (min-width:1120px){.menu-dugme{display:none}#menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}#menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#menu a:hover{background:var(--zemin2)}.ust{gap:16px}}
+/* 1.3.7 (kullanıcı isteği): üst menü, altındaki kapak şeridinin lacivertinde; üzerine
+   gelince ve bulunulan sayfada belirgin açık mavi vurgu ve alt çizgi. Açık ve koyu temada aynı. */
+header{background:#0B2552;border-bottom:1px solid #1d3d73;backdrop-filter:none}
+header .marka,header .menu-dugme,#menu a{color:#EAF2FC}
+.dil{border-color:rgba(234,242,252,.35)}
+.dil button{color:#C9D4E6;transition:background-color .15s,color .15s}
+.dil button:hover{background:rgba(31,177,227,.2);color:#fff}
+.dil button[aria-pressed="true"]{background:#1FB1E3;color:#0B2552}
+/* 2026-12-22: dil düğmeleri diğer dildeki sayfaya giden bağlantıdır (/ ve /en/). */
+.dil a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;color:#C9D4E6;text-decoration:none;transition:background-color .15s,color .15s}
+.dil a:hover{background:rgba(31,177,227,.2);color:#fff}
+.dil a[aria-current="true"]{background:#1FB1E3;color:#0B2552}
+/* Tarayıcı dili Türkçe değilse İngilizce sayfayı öneren şerit (kendiliğinden yönlendirme yok). */
+.dil-serit{background:#EAF2FC;color:#0B2552;text-align:center;padding:10px 0;font-weight:600}
+.dil-serit a{color:#013678}
+.dil-serit[hidden]{display:none}
+.menu-dugme{border-color:rgba(234,242,252,.35)}
+.menu-dugme:hover{background:rgba(31,177,227,.2)}
+#menu{background:#0B2552;border-bottom-color:#1d3d73}
+#menu a{border-bottom-color:rgba(234,242,252,.12);transition:background-color .15s,color .15s,box-shadow .15s}
+#menu a:hover,#menu a:focus-visible,#menu a[aria-current]{background:rgba(31,177,227,.2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+header :focus-visible{outline-color:#5FD0F5}
+@media (min-width:1120px){#menu{background:transparent}}
+@media (prefers-reduced-motion:reduce){.dil button,#menu a{transition:none}}
+/* Düğmeler */
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
+.dugme.ana{background:var(--ana);color:var(--ana-ust)}
+.dugme.ana:hover{filter:brightness(1.12)}
+.dugme.ikinci{border:2px solid var(--ana);color:var(--ana)}
+/* Hero */
+.hero{padding:40px 0 56px;background:linear-gradient(180deg,var(--zemin2),var(--zemin))}
+.hero .kap{display:grid;gap:36px;align-items:center}
+.kapak-serit{padding-top:16px}.kapak-serit img{width:100%;border-radius:16px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.02em}
+.hero p.giris{font-size:1.15rem;color:var(--soluk);margin:0 0 24px;max-width:560px}
+.eylemler{display:flex;flex-wrap:wrap;gap:12px}
+.rozetler{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:0;list-style:none;color:var(--soluk);font-size:.95rem}
+.rozetler li::before{content:"✓ ";color:var(--vurgu);font-weight:700}
+.hero-gorsel{justify-self:center;width:min(280px,72vw)}
+.hero-gorsel img{border-radius:24px;box-shadow:var(--golge)}
+@media (min-width:860px){.hero{padding:72px 0 80px}.hero .kap{grid-template-columns:1.2fr .8fr}}
+/* Tanıtım videosu: oynatıcı yalnız tıklanınca yüklenir (youtube-nocookie) */
+#video{padding-top:24px}
+.video-kap{max-width:880px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;box-shadow:var(--golge);background:#0B2552}
+.video-ac{position:relative;display:block;width:100%;height:100%}
+.video-ac img{width:100%;height:100%;object-fit:cover}
+.oynat{position:absolute;right:16px;bottom:16px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px 0 14px;border-radius:999px;background:#1FB1E3;color:#0B2552;font-weight:700;font-size:1.05rem;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.oynat svg{width:26px;height:26px;fill:currentColor}
+.video-ac:hover .oynat,.video-ac:focus-visible .oynat{filter:brightness(1.1)}
+@media (max-width:600px){.oynat{right:8px;bottom:8px;min-height:36px;padding:0 12px 0 8px;font-size:.85rem;gap:6px}.oynat svg{width:20px;height:20px}}
+.video-kap iframe{width:100%;height:100%;border:0;display:block}
+.video-not{text-align:center;color:var(--soluk);font-size:.9rem;margin:12px auto 0;max-width:640px}
+/* Özellikler */
+.kartlar{display:grid;gap:16px;grid-template-columns:1fr;list-style:none;margin:0;padding:0}
+@media (min-width:600px){.kartlar{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.kartlar{grid-template-columns:1fr 1fr 1fr}}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--r);padding:22px;box-shadow:var(--golge)}
+.kart h3{font-size:1.1rem;margin:12px 0 6px}
+.kart p{margin:0;color:var(--soluk)}
+.simge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--zemin2);color:var(--ana)}
+.simge svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Galeri */
+#ekranlar{background:var(--zemin2)}
+.galeri-kap{position:relative}
+.galeri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;list-style:none;margin:0;scrollbar-width:thin}
+.galeri li{flex:0 0 auto;scroll-snap-align:center}
+.galeri.telefon li{width:min(240px,62vw)}
+.galeri.genis li{width:auto}
+.galeri img{border-radius:18px;border:1px solid var(--cizgi)}
+.galeri.telefon img{width:100%}
+.galeri.genis img{height:min(360px,62vw);width:auto}
+.galeri figcaption{font-size:.9rem;color:var(--soluk);text-align:center;margin-top:8px}
+.galeri figure{margin:0}
+.oklar{display:flex;justify-content:center;gap:12px;margin-top:8px}
+.oklar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--cizgi);background:var(--kart);color:var(--yazi);font-size:1.3rem;cursor:pointer}
+h3.galeri-baslik{text-align:center;margin:48px 0 6px;font-size:1.3rem}
+/* Nasıl çalışır */
+.adimlar{display:grid;gap:16px;counter-reset:adim;list-style:none;margin:0;padding:0}
+@media (min-width:860px){.adimlar{grid-template-columns:repeat(3,1fr)}}
+.adimlar li{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--r);padding:24px;position:relative}
+.adimlar li::before{counter-increment:adim;content:counter(adim);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ana);color:var(--ana-ust);font-weight:700;margin-bottom:12px}
+.adimlar h3{font-size:1.15rem}
+.adimlar p{margin:0;color:var(--soluk)}
+.ornek{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:10px;background:var(--zemin2);color:var(--yazi);font-style:italic}
+/* SSS */
+.sss{max-width:760px;margin:0 auto}
+.sss details{border-bottom:1px solid var(--cizgi)}
+.sss summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:1.05rem;position:relative}
+.sss summary::-webkit-details-marker{display:none}
+.sss summary::after{content:"+";position:absolute;right:6px;top:14px;font-size:1.5rem;color:var(--vurgu)}
+.sss details[open] summary::after{content:"−"}
+.sss details p{margin:0 0 18px;color:var(--soluk)}
+/* İletişim, alt bilgi */
+#iletisim{background:var(--zemin2);text-align:center}
+.baglantilar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:16px 0 0;padding:0}
+.baglantilar a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--cizgi);background:var(--kart);text-decoration:none;color:var(--yazi);font-weight:500}
+footer{padding:28px 0 36px;border-top:1px solid var(--cizgi);color:var(--soluk);font-size:.95rem}
+footer .kap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0}
+footer a{color:var(--soluk)}
+footer ul.konular{flex-basis:100%;font-size:.9rem}
+/* Bilgisayarda "Google Play'den indirin": karekod penceresi (2026-12-05) */
+#playPencere{border:0;border-radius:var(--r);padding:24px;max-width:min(380px,92vw);background:var(--kart);color:var(--yazi);box-shadow:0 10px 40px rgba(0,0,0,.25);text-align:center}
+#playPencere::backdrop{background:rgba(8,20,40,.55)}
+#playPencere h2{margin:0 0 8px;font-size:1.25rem}
+#playPencere p{margin:0 0 12px;color:var(--soluk)}
+#playPencere .karekod{width:200px;max-width:60vw;margin:8px auto 16px;padding:10px;background:#fff;border-radius:12px}
+#playPencere .karekod svg{display:block;width:100%;height:auto}
+#playPencere .dugme{width:100%;margin-top:8px}
+#playPencere .kucuk{font-size:.85rem;margin:6px 0 0}
+#playPencere .ios-not{font-weight:600;color:var(--yazi)}
+#playPencere.ios .masaustu{display:none}
+#playPencere.ios .ios-not{font-size:1.05rem;margin:8px 0 16px}
+</style>
 </head>
 <body>
-<p><a href="../index.html?lang=en">NoteRecord</a></p>
+<a class="atla" href="#icerik">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-mik" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="s-liste" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="s-takvim" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13v3l2 1"/></symbol>
+  <symbol id="s-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="s-not" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="s-sohbet" viewBox="0 0 24 24"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></symbol>
+  <symbol id="s-isilti" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5 13.8 11.3 12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="s-acil" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.5"/></symbol>
+  <symbol id="s-kilit" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="s-hediye" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-1.5-4-6-4-5-1.5S12 9 12 9zM12 9c1.5-4 6-4 5-1.5S12 9 12 9z"/></symbol>
+  <symbol id="s-yildiz" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></symbol>
+  <symbol id="s-ayar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+</svg>
+
+<header>
+  <div class="kap ust">
+    <a class="marka" href="#ust" aria-label="NoteRecord"><img src="../assets/logo.png" alt="" width="36" height="36"><span class="marka-ad">NoteRecord</span></a>
+    <nav aria-label="Main menu">
+      <ul id="menu">
+        <li><a href="#video">Video</a></li>
+        <li><a href="#ozellikler">Features</a></li>
+        <li><a href="#ekranlar">Screenshots</a></li>
+        <li><a href="#nasil">How it works</a></li>
+        <li><a href="#sss">FAQ</a></li>
+        <li><a href="#iletisim">Contact</a></li>
+        <li><a href="user-guide.html">Guide</a></li>
+        <li><a href="../gizlilik-politikasi.html#en">Privacy</a></li>
+        <li><a href="../kullanim-kosullari.html#en">Terms</a></li>
+      </ul>
+    </nav>
+    <div class="dil" role="group" aria-label="Dil / Language">
+      <a href="../index.html" hreflang="tr" data-dil-sec="tr" aria-label="Türkçe">TR</a>
+      <a href="index.html" hreflang="en" data-dil-sec="en" aria-label="English">EN</a>
+    </div>
+    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><use href="#s-menu"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="icerik">
+  <!-- 1.3.7 (kullanıcı isteği): menünün altında geniş mavi kapak şeridi; dile göre biri görünür. -->
+  <div class="kap kapak-serit">
+    <img lang="en" src="kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
+  </div>
+  <section class="hero" id="ust" aria-labelledby="baslik">
+    <div class="kap">
+      <div>
+        <h1 id="baslik">Say it once, NoteRecord sorts it out.</h1>
+        <p class="giris">
+          
+          Save notes, shopping lists and appointments with your voice instead of typing. Call your contacts by voice and turn meetings and lectures into text.
+        </p>
+        <div class="eylemler">
+          <a class="dugme ana" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_en">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" opacity=".85"/><path d="M13 12l3.2 3L20 12.8a1 1 0 0 0 0-1.6L16.2 9z"/></svg>
+            Get it on Google Play
+          </a>
+          <a class="dugme ikinci" href="#ozellikler">See features</a>
+        </div>
+        <ul class="rozetler">
+          <li>Free</li>
+          <li>No account needed</li>
+          <li>Your data stays on your phone</li>
+        </ul>
+      </div>
+      <div class="hero-gorsel">
+        <img src="../assets/ekran/en/1.png" width="1080" height="1920" fetchpriority="high"
+             alt="NoteRecord home screen: All records in the middle, colourful round buttons around it"
+            
+            >
+      </div>
+    </div>
+  </section>
+
+  <section id="video" aria-labelledby="video-baslik">
+    <div class="kap">
+      <h2 id="video-baslik">Promo video</h2>
+      <p class="alt-baslik">NoteRecord in two and a half minutes: voice records, menus, privacy and free use. Turkish first; English starts at 1:21.</p>
+      <div class="video-kap">
+        <a class="video-ac" lang="en" href="https://www.youtube.com/watch?v=_3ooKowVEss&amp;t=81s" data-video="_3ooKowVEss" data-baslangic="81" data-baslik="NoteRecord promo video">
+          <img src="../assets/video-kapak-en.jpg" width="1280" height="720" loading="lazy" alt="">
+          <span class="oynat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play video (1:13)</span>
+        </a>
+      </div>
+      <p class="video-not">The video loads from YouTube (privacy-enhanced player) when you press Play.</p>
+    </div>
+  </section>
+
+  <section id="ozellikler" aria-labelledby="ozellikler-baslik">
+    <div class="kap">
+      <h2 id="ozellikler-baslik">What it does</h2>
+      <p class="alt-baslik">Tap or hold the microphone and speak; NoteRecord understands what you want from the sentence and puts it in the right place.</p>
+      <ul class="kartlar">
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-mik"/></svg></div>
+          <h3>Voice notes</h3>
+          <p>Tap and speak, or hold and speak and let go to save. A bubble above the microphone tells you what to do; it listens in the language you choose.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-liste"/></svg></div>
+          <h3>Smart shopping lists</h3>
+          <p>Say “Add milk and bread to my shopping list” and a checklist is ready. Share it with your family on WhatsApp.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-takvim"/></svg></div>
+          <h3>Calendar and reminders</h3>
+          <p>Say “Tonight dinner with Sarah” and the appointment goes into the calendar with a reminder 5–60 minutes before. Import from your phone calendar in bulk, set alarms by voice, and say “Read my appointments on December 25” to hear that day.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-tel"/></svg></div>
+          <h3>Calls and contacts by voice</h3>
+          <p>Say “Call John” and the contact is found and called. “Add contact Ayşe 555…” adds a new contact.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-not"/></svg></div>
+          <h3>Live note-taking (8 languages)</h3>
+          <p>Writes down meetings and classes sentence by sentence, adds punctuation automatically and saves them as one note.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-sohbet"/></svg></div>
+          <h3>Two-way conversation (8 languages)</h3>
+          <p>Put the phone between you; everyone speaks their own language and translations are read aloud. Works offline once language packs are downloaded.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-mik"/></svg></div>
+          <h3>Lang Pro: offline and free</h3>
+          <p>On suitable phones, live note-taking and two-way conversation transcribe and translate on the phone itself; no internet needed and no extra credit used. Models are downloaded once.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-isilti"/></svg></div>
+          <h3>Clean up, summarize, PDF</h3>
+          <p>Clean up and summarize live notes on your phone; turn them into a PDF and share.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-acil"/></svg></div>
+          <h3>Emergency</h3>
+          <p>Say “Help!” or press the red SOS button; your contact is called first, then the emergency number screen opens. Off by default.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-yildiz"/></svg></div>
+          <h3>Favourites and trash</h3>
+          <p>Star important records. Press and hold to share or delete several at once; deleted records wait 30 days in the trash and can be restored.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-ayar"/></svg></div>
+          <h3>Simple and colourful</h3>
+          <p>On the home screen, All records in the middle with colourful round buttons around it; press and hold one to see what it does. All settings in one place (⚙); the ☰ menu opens your records on their own page.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-hediye"/></svg></div>
+          <h3>Free</h3>
+          <p>Start with 20 credits; before or after they run out, watch a short ad whenever you like, as often as you like, and get 5 more each time. A one-time Supporter pack removes ads.</p></li>
+        <li class="kart"><div class="simge" aria-hidden="true"><svg><use href="#s-kilit"/></svg></div>
+          <h3>Privacy first</h3>
+          <p>No account, no server, no audio recordings. Your notes are stored on your phone.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ekranlar" aria-labelledby="ekranlar-baslik">
+    <div class="kap">
+      <h2 id="ekranlar-baslik">Screenshots</h2>
+      <p class="alt-baslik">Swipe or use the arrows.</p>
+      <div class="galeri-kap">
+        <ul class="galeri telefon" id="galeri-telefon" tabindex="0" aria-label="Phone screenshots">
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/1.png" alt="Home screen: All records in the middle, colourful round buttons around it"><figcaption>Say it, it's saved as a note</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/2.png" alt="A grocery list created by voice"><figcaption>Shopping lists by voice</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/3.png" alt="Appointment calendar with reminders"><figcaption>Appointments with reminders</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/4.png" alt="A meeting note on the live note-taking screen"><figcaption>Meeting notes in 8 languages</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/5.png" alt="A cleaned up and summarized note"><figcaption>Clean up and summarize</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/6.png" alt="Two-way conversation translation between two people"><figcaption>Two-way conversation in 8 languages</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/7.png" alt="Emergency screen: your contact is called first"><figcaption>Emergency: your contact is called first</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/8.png" alt="Usage credits and optional ads"><figcaption>Free: you choose when to watch ads</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1080" height="1920" src="../assets/ekran/en/9.png" alt="Adding a new contact by voice"><figcaption>Say it, save the contact</figcaption></figure></li>
+        </ul>
+        <div class="oklar">
+          <button type="button" data-kaydir="galeri-telefon" data-yon="-1" aria-label="Previous screenshots">‹</button>
+          <button type="button" data-kaydir="galeri-telefon" data-yon="1" aria-label="Next screenshots">›</button>
+        </div>
+      </div>
+
+      <h3 class="galeri-baslik">Menus and settings</h3>
+      <p class="alt-baslik">Every menu and settings screen, starting from the home screen.</p>
+      <div class="galeri-kap">
+        <ul class="galeri telefon" id="galeri-menu" tabindex="0" aria-label="Menu and settings screens">
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/1.png" alt="Home screen: credits, status box, seven round buttons and microphone"><figcaption>Home screen</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/2.png" alt="☰ menu: all records by type, favourites and trash"><figcaption>☰ All records</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/3.png" alt="A type page showing only notes"><figcaption>A page per type</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/4.png" alt="⋮ menu: Select and Sort"><figcaption>⋮ Select and sort</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/5.png" alt="Sort options: newest first, oldest first, favourites on top"><figcaption>Sorting</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/6.png" alt="Two records selected: favourite, share and delete buttons"><figcaption>Multi-select</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/7.png" alt="Trash: a deleted record can be restored"><figcaption>Trash: 30 days</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/8.png" alt="Tapping a record: read aloud, copy, share, edit, delete"><figcaption>Tap a record</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/9.png" alt="App language: phone language, Türkçe, English"><figcaption>🌐 App language</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/10.png" alt="Settings screen"><figcaption>⚙ Settings</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/11.png" alt="Lower part of settings: emergency, rate the app, become a supporter"><figcaption>Settings: supporter</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/12.png" alt="Sound and notification settings"><figcaption>Sound and notifications</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/13.png" alt="General settings: theme, spoken language, ask before deleting"><figcaption>General settings</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="540" height="960" src="../assets/ekran/menu/en/14.png" alt="Notes and backup: export and import"><figcaption>Notes and backup</figcaption></figure></li>
+        </ul>
+        <div class="oklar">
+          <button type="button" data-kaydir="galeri-menu" data-yon="-1" aria-label="Previous screenshots">‹</button>
+          <button type="button" data-kaydir="galeri-menu" data-yon="1" aria-label="Next screenshots">›</button>
+        </div>
+      </div>
+
+      <h3 class="galeri-baslik">On tablets and foldables</h3>
+      <p class="alt-baslik">Uses the whole screen; your choices are kept when you rotate or fold and unfold.</p>
+      <div class="galeri-kap">
+        <ul class="galeri genis" id="galeri-genis" tabindex="0" aria-label="Tablet and foldable screenshots">
+          <li><figure><img loading="lazy" decoding="async" width="2000" height="2000" src="../assets/ekran/katlanabilir/en/1.png" alt="NoteRecord home screen on a foldable's inner display"><figcaption>Foldable: home screen</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="2560" height="1440" src="../assets/ekran/tablet/en/2.png" alt="Calendar and appointment on a tablet in landscape"><figcaption>Tablet: calendar</figcaption></figure></li>
+          <li><figure><img loading="lazy" decoding="async" width="1440" height="2560" src="../assets/ekran/tablet/en/3.png" alt="Shopping list on a tablet"><figcaption>Tablet: shopping list</figcaption></figure></li>
+        </ul>
+        <div class="oklar">
+          <button type="button" data-kaydir="galeri-genis" data-yon="-1" aria-label="Previous screenshots">‹</button>
+          <button type="button" data-kaydir="galeri-genis" data-yon="1" aria-label="Next screenshots">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nasil" aria-labelledby="nasil-baslik">
+    <div class="kap">
+      <h2 id="nasil-baslik">How it works</h2>
+      <p class="alt-baslik">No need to say “calendar” or “list”; NoteRecord understands from the sentence.</p>
+      <ol class="adimlar">
+        <li><h3>Tap the microphone</h3>
+          <p>Or hold it; it is saved when you lift your finger. A bubble above the microphone tells you what to do.</p></li>
+        <li><h3>Speak naturally</h3>
+          <p>Say what is on your mind, the way you would say it.</p>
+          <span class="ornek">“Dentist appointment tomorrow at 3 pm”</span></li>
+        <li><h3>It goes to the right place</h3>
+          <p>A note, a shopping list, an appointment with a reminder or a call to a contact: NoteRecord knows which one you mean.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="sss" aria-labelledby="sss-baslik">
+    <div class="kap">
+      <h2 id="sss-baslik">Frequently asked questions</h2>
+      <div class="sss">
+        <details><summary>Is NoteRecord free?</summary>
+          <p>Yes. You start with 20 credits; before or after they run out (whenever you like, as often as you like), every ad you watch gives you 5 more; there is no limit. Ads never pop up on their own. For ad-free, unlimited use there is a Supporter pack (6 months – 3 years), a one-time payment that does not renew automatically.</p></details>
+        <details><summary>Do I need an account? Where is my data?</summary>
+          <p>There is no account, sign-up or registration, and NoteRecord has no server. Your notes are stored on your phone and no audio is recorded. Speech is turned into text by your phone's speech recognition service (usually Google). Details are in the privacy policy.</p></details>
+        <details><summary>Does it work offline?</summary>
+          <p>Translation works offline once the language packs are downloaded. On suitable phones, Lang Pro does both speech recognition and translation on the phone, offline, in live note-taking and two-way conversation (models are downloaded once; ⚙ Settings → Lang Pro). On other phones and for voice commands, download your phone's offline speech pack so speech recognition works offline too; the steps are in the user guide.</p></details>
+        <details><summary>Which languages are supported?</summary>
+          <p>The interface and voice commands are in English and Turkish; the microphone listens and saves in the language you choose (on Android 14 and later you can also have both languages listened to together). Two-way conversation and live note-taking cover 8 languages: English, Turkish, German, French, Spanish, Italian, Arabic and Russian. Emergency phrases are also stored in these 8 languages, but the microphone listens only in Turkish and English, so Turkish and English are recognised.</p></details>
+        <details><summary>Can I get back a record I deleted by mistake?</summary>
+          <p>Yes. A deleted record goes to the trash and waits there for 30 days; restore it from ☰ → Trash. After 30 days it is deleted permanently.</p></details>
+        <details><summary>What if I run into a problem?</summary>
+          <p>If the app closes, freezes or misbehaves, tap ⚙ Settings → Help and documents → Send diagnostic log; you see what would be sent and can email it to the developer if you wish. Your speech and notes are not written to the log.</p></details>
+        <details><summary>Is it available on iPhone?</summary>
+          <p>For now it is Android only, on Google Play. There is no iPhone version yet.</p></details>
+        <details><summary>How does the emergency feature work?</summary>
+          <p>It is off by default; you turn it on in ⚙ Settings → Emergency. When you say “Help!” or press the red SOS button on your home screen, after 15 seconds (tap to cancel) your contact is called first, then the emergency call screen opens and your location is ready to send by SMS. It does not replace emergency services.</p></details>
+        <details><summary>Does it work on tablets and foldables?</summary>
+          <p>Yes. It uses the whole screen, and your choices are kept when you rotate or fold and unfold.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="iletisim" aria-labelledby="iletisim-baslik">
+    <div class="kap">
+      <h2 id="iletisim-baslik">Contact</h2>
+      <p class="alt-baslik">Write to us with questions, ideas or bug reports.</p>
+      <ul class="baglantilar">
+        <li><a href="mailto:ioktay@yahoo.com">ioktay@yahoo.com</a></li>
+        <li><a href="https://www.instagram.com/noterecord_all/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/noterecord">Facebook</a></li>
+        <li><a href="https://www.youtube.com/@NoteRecord-All">YouTube</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap">
+    <!-- Kullanıcı isteği (2026-12-22): sürüm adı pubspec.yaml'dan üretimde yazılır. -->
+    <span>© 2026 NoteRecord | Version 1.4.12 · Ibrahim Oktay</span>
+    <ul>
+      <li><a href="../gizlilik-politikasi.html#en">Privacy policy</a></li>
+      <li><a href="../kullanim-kosullari.html#en">Terms of use</a></li>
+      <li><a href="user-guide.html">User guide</a></li>
+    </ul>
+    <!-- SEO (2026-12-22): konu sayfaları; adresler tool/web_konular.dart ile aynı. -->
+    <ul class="konular" aria-label="Topics">
+      <li><a href="speech-to-text.html">Speech to text</a></li>
+      <li><a href="voice-shopping-list.html">Voice shopping list</a></li>
+      <li><a href="voice-appointment-reminders.html">Voice appointment reminders</a></li>
+      <li><a href="conversation-translator.html">Conversation translator</a></li>
+      <li><a href="offline-translation.html">Offline translation (Lang Pro)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- Bilgisayarda Play düğmesi sayfadan çıkarmaz; telefonla okutulacak karekodu gösterir. -->
+<dialog id="playPencere" aria-labelledby="playBaslik">
+  <h2 id="playBaslik">Get it on your Android phone</h2>
+  <p class="masaustu">Scan the code with your phone's camera; the Google Play app opens.</p>
+  <div class="karekod masaustu" role="img" aria-label="Google Play karekodu / QR code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="QR"><rect width="100%" height="100%" fill="#fff"/><path fill="#0b2554" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM37 4h1v1h-1zM38 4h1v1h-1zM39 4h1v1h-1zM40 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM37 6h1v1h-1zM38 6h1v1h-1zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM37 7h1v1h-1zM38 7h1v1h-1zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM37 10h1v1h-1zM38 10h1v1h-1zM39 10h1v1h-1zM40 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM20 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM37 12h1v1h-1zM39 12h1v1h-1zM40 12h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM32 13h1v1h-1zM35 13h1v1h-1zM39 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM22 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM38 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM38 16h1v1h-1zM39 16h1v1h-1zM40 16h1v1h-1zM4 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM35 17h1v1h-1zM36 17h1v1h-1zM37 17h1v1h-1zM39 17h1v1h-1zM40 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM36 18h1v1h-1zM38 18h1v1h-1zM39 18h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM32 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM39 19h1v1h-1zM40 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM37 20h1v1h-1zM38 20h1v1h-1zM39 20h1v1h-1zM40 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM37 21h1v1h-1zM39 21h1v1h-1zM40 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM36 22h1v1h-1zM39 22h1v1h-1zM40 22h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM33 23h1v1h-1zM35 23h1v1h-1zM37 23h1v1h-1zM39 23h1v1h-1zM4 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM40 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM37 25h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM33 26h1v1h-1zM35 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM34 27h1v1h-1zM36 27h1v1h-1zM37 27h1v1h-1zM38 27h1v1h-1zM39 27h1v1h-1zM40 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM34 28h1v1h-1zM36 28h1v1h-1zM38 28h1v1h-1zM39 28h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM28 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM34 29h1v1h-1zM36 29h1v1h-1zM39 29h1v1h-1zM40 29h1v1h-1zM5 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM37 30h1v1h-1zM39 30h1v1h-1zM4 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM20 31h1v1h-1zM25 31h1v1h-1zM30 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM36 31h1v1h-1zM39 31h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM38 32h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM21 33h1v1h-1zM22 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM28 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM38 33h1v1h-1zM39 33h1v1h-1zM40 33h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM9 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM15 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM38 34h1v1h-1zM40 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM16 35h1v1h-1zM18 35h1v1h-1zM23 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM36 35h1v1h-1zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM10 36h1v1h-1zM17 36h1v1h-1zM18 36h1v1h-1zM22 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM30 36h1v1h-1zM32 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1zM37 36h1v1h-1zM4 37h1v1h-1zM6 37h1v1h-1zM7 37h1v1h-1zM8 37h1v1h-1zM10 37h1v1h-1zM12 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM19 37h1v1h-1zM22 37h1v1h-1zM24 37h1v1h-1zM25 37h1v1h-1zM27 37h1v1h-1zM29 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM36 37h1v1h-1zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM10 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM15 38h1v1h-1zM18 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM24 38h1v1h-1zM26 38h1v1h-1zM27 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM32 38h1v1h-1zM34 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM20 39h1v1h-1zM24 39h1v1h-1zM27 39h1v1h-1zM28 39h1v1h-1zM29 39h1v1h-1zM35 39h1v1h-1zM36 39h1v1h-1zM37 39h1v1h-1zM38 39h1v1h-1zM4 40h1v1h-1zM5 40h1v1h-1zM6 40h1v1h-1zM7 40h1v1h-1zM8 40h1v1h-1zM9 40h1v1h-1zM10 40h1v1h-1zM12 40h1v1h-1zM15 40h1v1h-1zM18 40h1v1h-1zM19 40h1v1h-1zM21 40h1v1h-1zM23 40h1v1h-1zM27 40h1v1h-1zM28 40h1v1h-1zM29 40h1v1h-1zM30 40h1v1h-1zM33 40h1v1h-1zM34 40h1v1h-1zM36 40h1v1h-1zM37 40h1v1h-1zM38 40h1v1h-1zM39 40h1v1h-1zM40 40h1v1h-1z"/></svg></div>
+  <a class="dugme ana masaustu" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dana_sayfa_en" target="_blank" rel="noopener">Open the Google Play web page</a>
+  <p class="kucuk masaustu">play.google.com</p>
+  <p class="kucuk ios-not">📱 The iPhone (iOS) version has not been released yet.</p>
+  <button class="dugme ikinci" type="button" id="playKapat">Close</button>
+</dialog>
+
+<script>
+(function () {
+  var kok = document.documentElement;
+  // SEO (2026-12-22): her dilin kendi sayfası var (Türkçe /, İngilizce /en/); dil sayfada sabittir.
+  var dil = kok.lang === 'en' ? 'en' : 'tr';
+  // Eski İngilizce adres (/?lang=en; YouTube ve paylaşılan bağlantılar) İngilizce sayfaya gider.
+  if (dil === 'tr' && new URLSearchParams(location.search).get('lang') === 'en') {
+    location.replace('en/' + location.hash);
+    return;
+  }
+  // Tarayıcı dili Türkçe değilse kendiliğinden yönlendirilmez (arama motorları Türkçe sayfayı da
+  // görsün); üstte İngilizce sayfayı öneren şerit çıkar. TR seçilmişse çıkmaz.
+  var serit = document.getElementById('dilSerit');
+  var secilen = null;
+  try { secilen = localStorage.getItem('noterecord-dil'); } catch (h) {}
+  if (serit && secilen !== 'tr' && (navigator.language || 'tr').toLowerCase().indexOf('tr') !== 0) serit.hidden = false;
+  document.querySelectorAll('[data-dil-sec]').forEach(function (a) {
+    a.setAttribute('aria-current', String(a.getAttribute('data-dil-sec') === dil));
+    a.addEventListener('click', function () { try { localStorage.setItem('noterecord-dil', a.getAttribute('data-dil-sec')); } catch (h) {} });
+  });
+  // Android'de Google Play bağlantıları Play Store uygulamasını doğrudan açar
+  // (tarayıcıda Play web sayfası açılıp kullanıcıda şüphe uyandırmasın, 2026-12-05).
+  // Chrome/Samsung İnternet: intent (açılmazsa web sayfası); uygulama içi tarayıcı: market.
+  function playUygulamaAdresi(adres) {
+    var ua = navigator.userAgent || '';
+    if (!/Android/i.test(ua)) return adres;
+    // Sorgu (id ve kampanya için referrer) Play uygulamasına da aynen gider (2026-12-22).
+    var soru = adres.indexOf('?');
+    var sorgu = soru >= 0 ? adres.slice(soru + 1) : 'id=com.ibrahimokt.noterecord';
+    if (/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua)) return 'market://details?' + sorgu;
+    return 'intent://details?' + sorgu + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+      encodeURIComponent(adres) + ';end';
+  }
+  document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function (a) {
+    a.href = playUygulamaAdresi(a.href);
+  });
+  // Bilgisayarda (Android dışında) ana Play düğmesi karekod penceresini açar.
+  var pencere = document.getElementById('playPencere');
+  if (pencere && pencere.showModal && !/Android/i.test(navigator.userAgent || '')) {
+    // iPhone/iPad'de karekod yerine yalnız "iOS sürümü henüz yok" bilgisi (iPadOS kendini Mac gibi tanıtır).
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) pencere.classList.add('ios');
+    document.querySelectorAll('a.dugme.ana[href^="https://play.google.com"]').forEach(function (a) {
+      if (pencere.contains(a)) return;
+      a.addEventListener('click', function (o) { o.preventDefault(); pencere.showModal(); });
+    });
+    document.getElementById('playKapat').addEventListener('click', function () { pencere.close(); });
+    pencere.addEventListener('click', function (o) { if (o.target === pencere) pencere.close(); });
+  }
+  // Mobil menü
+  var menu = document.getElementById('menu');
+  var menuDugme = document.querySelector('.menu-dugme');
+  function menuDugmesiEtiketi() {
+    var acik = menu.classList.contains('acik');
+    menuDugme.setAttribute('aria-label', acik ? (dil === 'tr' ? 'Menüyü kapat' : 'Close menu') : (dil === 'tr' ? 'Menüyü aç' : 'Open menu'));
+  }
+  function menuKapat() { menu.classList.remove('acik'); menuDugme.setAttribute('aria-expanded', 'false'); menuDugmesiEtiketi(); }
+  menuDugme.addEventListener('click', function () {
+    var acik = menu.classList.toggle('acik');
+    menuDugme.setAttribute('aria-expanded', String(acik));
+    menuDugmesiEtiketi();
+    if (acik) { var ilk = menu.querySelector('a'); if (ilk) ilk.focus(); }
+  });
+  menu.addEventListener('click', function (o) { if (o.target.closest('a')) menuKapat(); });
+  document.addEventListener('keydown', function (o) {
+    if (o.key === 'Escape' && menu.classList.contains('acik')) { menuKapat(); menuDugme.focus(); }
+  });
+
+  // Galeri okları: bir ekran genişliği kadar kaydırır.
+  var azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-kaydir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = document.getElementById(b.getAttribute('data-kaydir'));
+      g.scrollBy({ left: Number(b.getAttribute('data-yon')) * g.clientWidth * 0.85, behavior: azHareket ? 'auto' : 'smooth' });
+    });
+  });
+
+  // Tanıtım videosu: tıklanınca kapak görselinin yerine YouTube oynatıcısı gelir.
+  // Tıklanmadıkça YouTube'a bağlanılmaz; yeni sekmede açma (Ctrl/orta tık) bozulmaz.
+  document.querySelectorAll('.video-ac').forEach(function (a) {
+    a.addEventListener('click', function (o) {
+      if (o.ctrlKey || o.metaKey || o.shiftKey || o.button !== 0) return;
+      o.preventDefault();
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-video') +
+        '?autoplay=1&rel=0&start=' + a.getAttribute('data-baslangic');
+      f.title = a.getAttribute('data-baslik');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.setAttribute('lang', a.getAttribute('lang'));
+      a.replaceWith(f);
+      f.focus();
+    });
+  });
+
+  // 1.3.7 (kullanıcı isteği): kaydırırken bulunulan bölümün menüsü vurgulanır.
+  var bolumLinkleri = Array.prototype.slice.call(document.querySelectorAll('#menu a[href^="#"]'));
+  if ('IntersectionObserver' in window && bolumLinkleri.length) {
+    var gozcu = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        if (!g.isIntersecting) return;
+        bolumLinkleri.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + g.target.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    bolumLinkleri.forEach(function (a) {
+      var bolum = document.getElementById(a.getAttribute('href').slice(1));
+      if (bolum) gozcu.observe(bolum);
+    });
+  }
+})();
+</script>
 </body>
 </html>

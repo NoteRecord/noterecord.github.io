@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech to text for meetings and lectures | NoteRecord</title>
+<meta name="description" content="NoteRecord live note-taking writes down meetings and lectures sentence by sentence, with automatic punctuation, 8 languages, clean-up, summary and PDF. Free Android app.">
+<meta name="theme-color" content="#0B2552">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://noterecord.github.io/en/speech-to-text.html">
+<link rel="alternate" hreflang="tr" href="https://noterecord.github.io/konusmayi-yaziya-dokme.html">
+<link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/speech-to-text.html">
+<link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/speech-to-text.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NoteRecord">
+<meta property="og:url" content="https://noterecord.github.io/en/speech-to-text.html">
+<meta property="og:title" content="Speech to text for meetings and lectures">
+<meta property="og:description" content="NoteRecord live note-taking writes down meetings and lectures sentence by sentence, with automatic punctuation, 8 languages, clean-up, summary and PDF. Free Android app.">
+<meta property="og:image" content="https://noterecord.github.io/assets/kapak.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NoteRecord","item":"https://noterecord.github.io/en/"},{"@type":"ListItem","position":2,"name":"Speech to text for meetings and lectures","item":"https://noterecord.github.io/en/speech-to-text.html"}]}
+</script>
+<style>
+:root{--zemin:#fff;--zemin2:#f3f7fc;--yazi:#12213a;--soluk:#4d5a70;--ana:#013678;--ana-ust:#fff;--vurgu:#0a6fa8;--cizgi:#dde6f2}
+@media (prefers-color-scheme:dark){:root{--zemin:#0f1724;--zemin2:#152033;--yazi:#e8eef7;--soluk:#a9b8cc;--ana:#6cc4ee;--ana-ust:#08203a;--vurgu:#8ed3f3;--cizgi:#26354d}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--vurgu)}
+.atla{position:absolute;left:12px;top:-60px;background:var(--ana);color:var(--ana-ust);padding:10px 14px;border-radius:8px;z-index:60}
+.atla:focus{top:12px}
+main{max-width:760px;margin:0 auto;padding:24px 20px 56px}
+.yol{color:var(--soluk);font-size:.9rem;margin:0 0 16px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin:0 0 12px;letter-spacing:-.01em}
+.giris{font-size:1.1rem;color:var(--soluk);margin:0 0 24px}
+h2{font-size:1.3rem;line-height:1.25;margin:32px 0 8px;color:var(--ana)}
+ul,ol{padding-left:1.3em}li{margin:4px 0}
+.cagri{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:36px 0;padding:20px;border-radius:16px;background:var(--zemin2);border:1px solid var(--cizgi)}
+.dugme{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--ana);color:var(--ana-ust)}
+.dugme:hover{filter:brightness(1.12)}
+footer{border-top:1px solid var(--cizgi);color:var(--soluk);font-size:.95rem;padding:24px 20px 36px}
+footer ul{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0}
+footer a{color:var(--soluk)}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">Skip to content</a>
+<style>
+.nr-ust{--nz:#0B2552;--nz2:rgba(31,177,227,.2);--ny:#EAF2FC;--ns:#C9D4E6;--na:#1FB1E3;--nau:#0B2552;--nc:rgba(234,242,252,.25);
+position:sticky;top:0;z-index:50;background:var(--nz);
+border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+/* 1.3.7 (kullanıcı isteği): ana sayfadaki gibi kapak şeridinin lacivertinde; açık ve koyu temada aynı. */
+.nr-ust *{box-sizing:border-box}
+.nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
+.nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
+.nr-marka{display:flex;align-items:center;gap:10px;min-height:44px;min-width:0;font-weight:700;font-size:1.15rem;color:var(--ny);text-decoration:none;margin-right:auto}
+.nr-marka img{width:36px;height:36px;border-radius:8px;flex:0 0 auto;display:block}
+.nr-ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nr-dil{flex:0 0 auto;display:flex;border:1px solid var(--nc);border-radius:999px;overflow:hidden}
+.nr-dil a{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem;min-width:44px;min-height:40px;color:var(--ns);text-decoration:none}
+.nr-dil a[aria-current="true"]{background:var(--na);color:var(--nau)}
+.nr-menu-dugme{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--nc);border-radius:10px;background:transparent;color:var(--ny);cursor:pointer}
+.nr-ust ul{list-style:none;margin:0;padding:0}
+#nr-menu{position:absolute;left:0;right:0;top:60px;background:var(--nz);border-bottom:1px solid var(--nc);display:none;padding:8px 20px 16px}
+#nr-menu.acik{display:block}
+#nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
+#nr-menu li:last-child a{border-bottom:0}
+#nr-menu a{transition:background-color .15s,color .15s,box-shadow .15s}
+#nr-menu a:hover,#nr-menu a:focus-visible,#nr-menu a[aria-current="page"]{background:var(--nz2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+#nr-menu a[aria-current="page"]{font-weight:700}
+.nr-dil a:hover{background:var(--nz2);color:#fff}
+.nr-menu-dugme:hover{background:var(--nz2)}
+@media (prefers-reduced-motion:reduce){#nr-menu a{transition:none}}
+.nr-ust :focus-visible{outline:3px solid #5FD0F5;outline-offset:2px;border-radius:6px}
+@media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
+@media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
+#nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
+[id]{scroll-margin-top:72px}
+</style>
+<header class="nr-ust" data-dil="en" data-sabit-dil="en"><div class="nr-kap">
+<a class="nr-marka" href="index.html" data-href-tr="../index.html" data-href-en="index.html" aria-label="NoteRecord"><img src="../assets/logo.png" alt="" width="36" height="36"><span class="nr-ad">NoteRecord</span></a>
+<nav aria-label="Ana menü" data-aria-tr="Ana menü" data-aria-en="Main menu"><ul id="nr-menu">
+<li><a href="index.html#video" data-href-tr="../index.html#video" data-href-en="index.html#video"><span lang="tr">Video</span><span lang="en">Video</span></a></li>
+<li><a href="index.html#ozellikler" data-href-tr="../index.html#ozellikler" data-href-en="index.html#ozellikler"><span lang="tr">Özellikler</span><span lang="en">Features</span></a></li>
+<li><a href="index.html#ekranlar" data-href-tr="../index.html#ekranlar" data-href-en="index.html#ekranlar"><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></a></li>
+<li><a href="index.html#nasil" data-href-tr="../index.html#nasil" data-href-en="index.html#nasil"><span lang="tr">Nasıl çalışır</span><span lang="en">How it works</span></a></li>
+<li><a href="index.html#sss" data-href-tr="../index.html#sss" data-href-en="index.html#sss"><span lang="tr">SSS</span><span lang="en">FAQ</span></a></li>
+<li><a href="index.html#iletisim" data-href-tr="../index.html#iletisim" data-href-en="index.html#iletisim"><span lang="tr">İletişim</span><span lang="en">Contact</span></a></li>
+<li><a href="../en/user-guide.html" data-href-tr="../kullanim-kilavuzu.html" data-href-en="../en/user-guide.html"><span lang="tr">Kılavuz</span><span lang="en">Guide</span></a></li>
+<li><a href="../gizlilik-politikasi.html#en" data-href-tr="../gizlilik-politikasi.html#tr" data-href-en="../gizlilik-politikasi.html#en"><span lang="tr">Gizlilik</span><span lang="en">Privacy</span></a></li>
+<li><a href="../kullanim-kosullari.html#en" data-href-tr="../kullanim-kosullari.html#tr" data-href-en="../kullanim-kosullari.html#en"><span lang="tr">Koşullar</span><span lang="en">Terms</span></a></li>
+</ul></nav>
+<div class="nr-dil" role="group" aria-label="Dil / Language"><a href="../konusmayi-yaziya-dokme.html" hreflang="tr" data-dil-sec="tr" lang="tr" aria-label="Türkçe">TR</a><a href="speech-to-text.html" hreflang="en" data-dil-sec="en" lang="en" aria-label="English">EN</a></div>
+<button class="nr-menu-dugme" type="button" aria-expanded="false" aria-controls="nr-menu" aria-label="Menüyü aç"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<script>
+(function () {
+  var u = document.querySelector('.nr-ust'), sabit = u.getAttribute('data-sabit-dil');
+  var menu = document.getElementById('nr-menu'), dugme = u.querySelector('.nr-menu-dugme');
+  function etiket() {
+    var tr = u.getAttribute('data-dil') === 'tr', acik = menu.classList.contains('acik');
+    dugme.setAttribute('aria-label', acik ? (tr ? 'Menüyü kapat' : 'Close menu') : (tr ? 'Menüyü aç' : 'Open menu'));
+  }
+  function ayarla(d) {
+    u.setAttribute('data-dil', d);
+    u.querySelectorAll('[data-href-' + d + ']').forEach(function (a) { a.setAttribute('href', a.getAttribute('data-href-' + d)); });
+    u.querySelectorAll('[data-aria-' + d + ']').forEach(function (a) { a.setAttribute('aria-label', a.getAttribute('data-aria-' + d)); });
+    u.querySelectorAll('[data-dil-sec]').forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('data-dil-sec') === d)); });
+    etiket();
+  }
+  function adrestenDil() { return location.hash === '#en' ? 'en' : 'tr'; }
+  ayarla(sabit || adrestenDil());
+  if (!sabit) window.addEventListener('hashchange', function () { ayarla(adrestenDil()); });
+  u.querySelectorAll('[data-dil-sec]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('noterecord-dil', a.getAttribute('data-dil-sec')); } catch (h) {} });
+  });
+  function kapat() { menu.classList.remove('acik'); dugme.setAttribute('aria-expanded', 'false'); etiket(); }
+  dugme.addEventListener('click', function () {
+    var acik = menu.classList.toggle('acik');
+    dugme.setAttribute('aria-expanded', String(acik)); etiket();
+    if (acik) { var ilk = menu.querySelector('a'); if (ilk) ilk.focus(); }
+  });
+  menu.addEventListener('click', function (o) { if (o.target.closest('a')) kapat(); });
+  document.addEventListener('keydown', function (o) {
+    if (o.key === 'Escape' && menu.classList.contains('acik')) { kapat(); dugme.focus(); }
+  });
+})();
+</script>
+<main id="icerik">
+<article>
+<p class="yol"><a href="index.html">NoteRecord</a> › Speech to text for meetings and lectures</p>
+<h1>Speech to text: turn meetings and lectures into notes on your phone</h1>
+<p class="giris">Stop scribbling during meetings, lectures or conversations. NoteRecord’s <strong>Live note-taking</strong> screen writes down what is said sentence by sentence, adds punctuation itself and saves everything as one note when you stop.</p>
+<h2>How to use it</h2>
+<ol>
+  <li>On the home screen tap <strong>Live note-taking</strong>.</li>
+  <li>Choose the language in the <strong>Speech language</strong> box at the top: English, Turkish, German, French, Spanish, Italian, Arabic or Russian.</li>
+  <li>Tap or hold the microphone; speech is written sentence by sentence with automatic punctuation.</li>
+  <li>Stop when done; everything is saved as one note.</li>
+</ol>
+<h2>After recording: clean up, summarize, PDF</h2>
+<ul>
+  <li><strong>Clean up</strong> removes filler words.</li>
+  <li><strong>Clean up and summarize</strong> adds a short summary of the note.</li>
+  <li><strong>Save as PDF</strong> lets you share the note as a PDF.</li>
+  <li>These work on the phone and use no credit. Earlier recordings are under <strong>Saved notes</strong> (clock icon) at the top of the screen.</li>
+</ul>
+<h2>For better results</h2>
+<ul>
+  <li>The screen listens only to the language you choose; if another language is spoken, the text comes out wrong.</li>
+  <li><strong>Meeting</strong> mode boosts a distant speaker’s voice (Android 13 and later). Place the phone in the middle of the table.</li>
+  <li>On suitable phones <strong>Lang Pro</strong> turns speech into text offline and more accurately. More: <a href="offline-translation.html">Offline translation (Lang Pro)</a>.</li>
+  <li>Tell participants before recording other people’s speech.</li>
+</ul>
+<h2>Privacy and cost</h2>
+<p>No audio is recorded; the text is stored on your phone. There is no account and no server. Speech is turned into text by your phone’s speech recognition service (usually Google); on phones where Lang Pro runs, this happens on the phone itself.</p>
+<p>Each saved live note uses one credit. The app starts with 20 credits; whenever you like, watch a short ad to get 5 more. A one-time Supporter pack removes ads.</p>
+<div class="cagri">
+<a class="dugme" href="https://play.google.com/store/apps/details?id=com.ibrahimokt.noterecord&amp;referrer=utm_source%3Dnoterecord_site%26utm_campaign%3Dkonu_yaziya_dokme_en">Get it on Google Play</a>
+<a href="user-guide.html#canli-not">Full details in the user guide</a>
+</div>
+<h2>More topics</h2>
+<ul>
+<li><a href="voice-shopping-list.html">Voice shopping list: say it, the list is ready</a></li>
+<li><a href="voice-appointment-reminders.html">Voice appointment reminders: speak it into your calendar</a></li>
+<li><a href="conversation-translator.html">Two-way conversation translator in 8 languages</a></li>
+<li><a href="offline-translation.html">Offline translation and Lang Pro</a></li>
+</ul>
+</article>
+</main>
+<footer><ul>
+<li><a href="index.html">NoteRecord</a></li>
+<li><a href="user-guide.html">User guide</a></li>
+<li><a href="../gizlilik-politikasi.html#en">Privacy policy</a></li>
+<li><a href="../kullanim-kosullari.html#en">Terms of use</a></li>
+</ul></footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  if (!/Android/i.test(ua)) return;
+  document.querySelectorAll('a[href^="https://play.google.com"]').forEach(function (a) {
+    var adres = a.href, sorgu = adres.slice(adres.indexOf('?') + 1);
+    a.href = /; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(ua) ? 'market://details?' + sorgu
+      : 'intent://details?' + sorgu + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+        encodeURIComponent(adres) + ';end';
+  });
+})();
+</script>
+</body>
+</html>

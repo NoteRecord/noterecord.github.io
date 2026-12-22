@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://noterecord.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/konusmayi-yaziya-dokme.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/konusmayi-yaziya-dokme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/speech-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/speech-to-text.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/speech-to-text.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/konusmayi-yaziya-dokme.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/speech-to-text.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/speech-to-text.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/sesle-alisveris-listesi.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/sesle-alisveris-listesi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/voice-shopping-list.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/voice-shopping-list.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/voice-shopping-list.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/sesle-alisveris-listesi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/voice-shopping-list.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/voice-shopping-list.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/sesli-randevu-hatirlatma.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/sesli-randevu-hatirlatma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/voice-appointment-reminders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/voice-appointment-reminders.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/voice-appointment-reminders.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/sesli-randevu-hatirlatma.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/voice-appointment-reminders.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/voice-appointment-reminders.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/karsilikli-konusma-cevirisi.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/karsilikli-konusma-cevirisi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/conversation-translator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/conversation-translator.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/conversation-translator.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/karsilikli-konusma-cevirisi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/conversation-translator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/conversation-translator.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/internetsiz-ceviri.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/internetsiz-ceviri.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/offline-translation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/offline-translation.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/offline-translation.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/internetsiz-ceviri.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/offline-translation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/offline-translation.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/kullanim-kilavuzu.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/kullanim-kilavuzu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/user-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/user-guide.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/en/user-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://noterecord.github.io/kullanim-kilavuzu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://noterecord.github.io/en/user-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://noterecord.github.io/en/user-guide.html"/>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/gizlilik-politikasi.html</loc>
+  </url>
+  <url>
+    <loc>https://noterecord.github.io/kullanim-kosullari.html</loc>
+  </url>
+</urlset>
