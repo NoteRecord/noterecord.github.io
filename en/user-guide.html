@@ -118,7 +118,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
 
 <h1>NoteRecord User Guide</h1>
-<p class="tarih">Version 1.4.10 · Updated: 22 December 2026</p>
+<p class="tarih">Version 1.4.11 · Updated: 22 December 2026</p>
 
 <p>NoteRecord understands what you say and saves it as a note, a shopping list or a calendar appointment. It can also call a contact, turn meetings into text and translate between two people. This guide explains the app briefly, step by step.</p>
 
@@ -153,7 +153,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <p>The first time you use the microphone, you are asked for the microphone permission and shown a short note about speech recognition. The app is in English or Turkish; change it with <strong>🌐</strong> at the top right.</p>
 
 <h2 id="ana-ekran">2. Home screen and buttons</h2>
-<p>At the top is the <strong>status box</strong>; below it <strong>☰ All records</strong>, <strong>🔍 search</strong> and <strong>📅 calendar</strong>; seven round buttons in the middle and the microphone at the bottom. At the top right are the game, 🌐 language and <strong>⚙ Settings</strong> icons.</p>
+<p>At the top is the <strong>status box</strong>; below it <strong>☰ All records</strong>, <strong>🔍 search</strong> and <strong>📅 calendar</strong>; seven round buttons in the middle and the microphone at the bottom. At the top left, next to <strong>NoteRecord</strong>, the installed version (e.g. 1.4.11) is shown in small letters. At the top right are the game, 🌐 language and <strong>⚙ Settings</strong> icons. If the phone’s font size is very large, the home screen scrolls down; the microphone always stays reachable. If your phone lacks something a feature depends on (e.g. a speech recognition service), that button or the microphone looks <strong>faded</strong>; tap it to see why and what you can do (see section 15).</p>
 <div class="tablo"><table>
   <tr><th>Button</th><th>What it does</th></tr>
   <tr><td><strong>All records</strong> (middle)</td><td>Depending on what you say, it becomes a note, a shopping list or an appointment; phone calls and adding contacts also work.</td></tr>
@@ -259,7 +259,10 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <ol>
   <li>On the home screen tap <strong>Two-way conversation</strong> and place the phone between two people.</li>
   <li>The bottom half is yours, the top half (upside down) is the other person’s. Each person chooses their language.</li>
+  <li>When the screen opens, it says aloud in both people’s languages to tap the microphone and speak.</li>
   <li>The speaker taps or holds their own microphone. What they say is written in the other person’s language and read aloud.</li>
+  <li>When the speaker finishes and taps the microphone again, it is the other person’s turn: their microphone flashes and, after the translation, “It’s the other side’s turn, please tap the microphone and speak.” is said in both languages. These spoken prompts are not said when <strong>Voice replies</strong> is off.</li>
+  <li>If you tap the microphone before the reading ends, the reading stops at once, is not recorded and the app starts listening to you.</li>
   <li>Save the conversation with <strong>💾</strong>. If you leave without saving, you are asked “Save”, “Don’t save” or “Go back”; for the first two the result is also spoken.</li>
 </ol>
 <p>Languages: Turkish, English, German, French, Spanish, Italian, Arabic and Russian. Translation runs on the phone and gives the approximate meaning; check important texts.</p>
@@ -315,6 +318,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td><strong>Notes and backup</strong></td><td>Add copied list, <strong>Export notes</strong>, <strong>Import notes</strong>, <strong>Import from phone calendar</strong>, backup reminder.</td></tr>
   <tr><td><strong>Language and translation packs</strong></td><td>Download and delete translation languages.</td></tr>
   <tr><td><strong>Lang Pro</strong></td><td>Lang Pro status (“On” as standard on supported phones), download speech recognition and translation models, <strong>Delete models</strong> (see section 10).</td></tr>
+  <tr><td><strong>What works on this phone</strong></td><td>Whether each feature works on this phone and, if not, why. When the phone is updated or the missing app is installed, the feature turns on by itself the next time the app opens; to see it at once, tap <strong>Check again</strong>.</td></tr>
   <tr><td><strong>Help and documents</strong></td><td>This guide, the privacy policy, contact and version. <strong>Send diagnostic log</strong>: if the app closes, freezes or behaves unexpectedly, it shows phone details and the problems the app recorded; the <strong>Suggestions</strong> section at the top lists steps you can take based on the log (e.g. update WebView); send them to the developer with <strong>Send by email</strong>, or via WhatsApp or as a file. The log stays on your phone and goes nowhere unless you send it; it is not included in the Google backup, and the file written for sharing is deleted afterwards. If a problem that needs fixing was recorded in the last 7 days, the row turns red; after you send it, it turns blue and says "Diagnostic log sent to the developer." Older problems and ad situations that are not the app’s fault (weak internet, no ad to show at the moment) appear in the log but do not turn the row red. Your speech and notes are not written to the log; you see the content before sending.</td></tr>
   <tr><td><strong>Emergency</strong></td><td>Turn the feature on, emergency contact, home address, test.</td></tr>
   <tr><td><strong>Add emergency button to home screen</strong>, <strong>Add microphone to Home screen</strong></td><td>Puts the red emergency button or the microphone widget on your home screen.</td></tr>
@@ -343,6 +347,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h2 id="sorunlar">15. Common problems and permissions</h2>
 <ul>
   <li><strong>Speech not recognized:</strong> check the internet and the microphone permission. Update the Google and Speech Services by Google apps in the Play Store.</li>
+  <li><strong>Which phones:</strong> NoteRecord runs on Android 7.0 and later. Some features also need something on the phone: voice commands, live note-taking and two-way conversation need a speech recognition service (the Google app), reading aloud needs Speech Services by Google, alarms need a Clock app, and earning credits with ads needs Google Play services. The <strong>Meeting</strong> listening environment needs Android 13 and detecting the spoken language automatically needs Android 14 or later. <strong>⚙ Settings → What works on this phone</strong> lists what doesn't work on your phone and why; the button of a feature that doesn't work looks faded. If your phone is updated to a new Android version or you install the missing app, NoteRecord checks this every time it opens; the feature becomes available by itself, with nothing for you to do.</li>
   <li><strong>Reminders don’t arrive:</strong> allow notifications and “Alarms and reminders”.</li>
   <li><strong>Wrong language:</strong> the microphone listens in the app language. To speak another language, change it with 🌐.</li>
   <li><strong>Permissions:</strong> microphone (voice commands), contacts and phone (calls and emergency), location (emergency only), notifications and alarms (reminders), calendar (only for bulk transfer with the phone calendar), alarm (setting alarms in the Clock app; not asked). Grant a refused permission in Android Settings → Apps → NoteRecord → Permissions.</li>

@@ -119,7 +119,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Sürüm 1.4.10 · Güncelleme: 22 Aralık 2026</p>
+<p class="tarih">Sürüm 1.4.11 · Güncelleme: 22 Aralık 2026</p>
 
 <p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
@@ -154,7 +154,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <p>Mikrofonu ilk kullanırken mikrofon izni ve konuşma tanıma hakkında kısa bir bilgi istenir. Uygulamanın dili Türkçe ya da İngilizcedir; sağ üstteki <strong>🌐</strong> simgesinden değiştirilir.</p>
 
 <h2 id="ana-ekran">2. Ana ekran ve düğmeler</h2>
-<p>Üstte <strong>durum kutusu</strong>, altında <strong>☰ Tüm kayıtlar</strong>, <strong>🔍 arama</strong> ve <strong>📅 takvim</strong>; ortada yedi yuvarlak düğme, en altta mikrofon vardır. Sağ üstte oyun, 🌐 dil ve <strong>⚙ Ayarlar</strong> simgeleri bulunur.</p>
+<p>Üstte <strong>durum kutusu</strong>, altında <strong>☰ Tüm kayıtlar</strong>, <strong>🔍 arama</strong> ve <strong>📅 takvim</strong>; ortada yedi yuvarlak düğme, en altta mikrofon vardır. Sol üstte <strong>NoteRecord</strong> yazısının yanında küçük harflerle yüklü sürüm (ör. 1.4.11) yazar. Sağ üstte oyun, 🌐 dil ve <strong>⚙ Ayarlar</strong> simgeleri bulunur. Telefonda yazı boyutu çok büyükse ana ekran aşağı kaydırılır; mikrofon her zaman ulaşılabilir kalır. Telefonunuzda bir özelliğin dayandığı parça yoksa (ör. konuşma tanıma hizmeti) o düğme ya da mikrofon <strong>soluk</strong> görünür; dokununca nedeni ve ne yapabileceğiniz yazar (bkz. Bölüm 15).</p>
 <div class="tablo"><table>
   <tr><th>Düğme</th><th>Ne yapar?</th></tr>
   <tr><td><strong>Tüm Kayıtlar</strong> (ortada)</td><td>Söylediğinize göre not, alışveriş listesi ya da randevu olur; telefonla arama ve rehbere ekleme de yapılır.</td></tr>
@@ -260,7 +260,10 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <ol>
   <li>Ana ekranda <strong>Karşılıklı konuşma</strong> düğmesine dokunun ve telefonu iki kişinin arasına koyun.</li>
   <li>Alt yarı sizin, üst yarı (ters) karşınızdakinindir. Herkes kendi dilini seçer.</li>
+  <li>Ekran açılınca, mikrofona basıp konuşulacağı iki kişinin dilinde de sesle söylenir.</li>
   <li>Konuşan kişi kendi mikrofonuna dokunur ya da basılı tutar. Söylenen, karşı tarafın dilinde yazılır ve sesli okunur.</li>
+  <li>Konuşan bitirip mikrofona yeniden basınca sıra karşı tarafa geçer: karşı tarafın mikrofonu yanıp söner ve çevirinin ardından iki dilde de “Sıra karşı tarafta, lütfen mikrofona basarak konuşun.” denir. Bu sesli uyarılar <strong>Sesli yanıtlar</strong> kapalıysa söylenmez.</li>
+  <li>Okuma bitmeden mikrofona basarsanız o an okunan ses hemen susar, kayda girmez ve sizi dinlemeye başlar.</li>
   <li><strong>💾</strong> ile konuşmayı kaydedin. Kaydetmeden çıkarsanız “Kaydet”, “Kaydetme” ya da “Geri dön” sorulur; ilk ikisinde sonuç sesli de söylenir.</li>
 </ol>
 <p>Diller: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça ve Rusça. Çeviri telefonda yapılır ve anlamı yaklaşık verir; önemli metinlerde kontrol edin.</p>
@@ -316,6 +319,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <tr><td><strong>Notlar ve yedekleme</strong></td><td>Kopyalanan listeyi ekle, <strong>Notları dışa aktar</strong>, <strong>Notları içe aktar</strong>, <strong>Telefon takviminden al</strong>, yedek hatırlatması.</td></tr>
   <tr><td><strong>Dil ve çeviri paketleri</strong></td><td>Çeviri dillerini indirme ve silme.</td></tr>
   <tr><td><strong>Lang Pro</strong></td><td>Lang Pro durumu (uygun telefonda standart olarak “Açık”), konuşma tanıma ve çeviri modellerini indirme, <strong>Modelleri sil</strong> (bkz. Bölüm 10).</td></tr>
+  <tr><td><strong>Bu telefonda ne çalışır</strong></td><td>Her özelliğin bu telefonda çalışıp çalışmadığı ve çalışmıyorsa nedeni. Telefon güncellenince ya da eksik uygulama yüklenince özellik bir sonraki açılışta kendiliğinden açılır; hemen görmek için <strong>Yeniden denetle</strong>’ye dokunun.</td></tr>
   <tr><td><strong>Yardım ve belgeler</strong></td><td>Bu kılavuz, gizlilik politikası, iletişim ve sürüm. <strong>Uygulama kaydını gönder</strong>: uygulama kapanır, donar ya da beklenmedik çalışırsa telefon bilgisi ve uygulamanın kaydettiği sorunlar gösterilir; en üstteki <strong>Öneriler</strong> bölümü kayıttan çıkan, sizin yapabileceğiniz adımları yazar (ör. WebView’u güncelleyin); <strong>E-postayla gönder</strong> ile geliştiriciye, ya da WhatsApp ya da dosya olarak gönderebilirsiniz. Kayıt yalnız telefonunuzda durur, siz göndermedikçe hiçbir yere gitmez; Google yedeğine girmez, gönderdikten sonra paylaşım için yazılan dosya silinir. Son 7 günde düzeltilmesi gereken bir sorun kaydedildiyse satır kırmızı olur; gönderdikten sonra mavi "Uygulama Kaydı geliştiriciye gönderildi." yazar. Daha eski sorunlar ve uygulamanın hatası olmayan reklam durumları (internet zayıf, o an gösterilecek reklam yok) kayıtta görünür ama satırı kırmızı yapmaz. Konuşmalarınız ve notlarınız kayda yazılmaz; göndermeden önce içeriği görürsünüz.</td></tr>
   <tr><td><strong>Acil durum</strong></td><td>Özelliği açma, yakın kişi, ev adresi, deneme.</td></tr>
   <tr><td><strong>Ana ekrana acil durum düğmesi ekle</strong>, <strong>Ana ekrana mikrofon ekle</strong></td><td>Ana ekrana kırmızı acil düğmesi ya da mikrofon widget’ı koyar.</td></tr>
@@ -344,6 +348,7 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h2 id="sorunlar">15. Sık sorunlar ve izinler</h2>
 <ul>
   <li><strong>Ses tanınmıyor:</strong> İnterneti ve mikrofon iznini kontrol edin. Play Store’dan Google ve Speech Services by Google uygulamalarını güncelleyin.</li>
+  <li><strong>Hangi telefonda çalışır:</strong> NoteRecord Android 7.0 ve üstünde çalışır. Bazı özellikler telefonda ayrıca bir parça ister: sesli komutlar, canlı not kayıt ve karşılıklı konuşma için konuşma tanıma hizmeti (Google uygulaması), sesli okuma için Speech Services by Google, alarm için Saat uygulaması, reklamla hak kazanma için Google Play Hizmetleri. <strong>Toplantı</strong> dinleme ortamı Android 13, konuşma dilini kendiliğinden algılama Android 14 ve üstünü ister. Telefonunuzda çalışmayanların listesi ve nedenleri <strong>⚙ Ayarlar → Bu telefonda ne çalışır</strong>’dadır; çalışmayan özelliğin düğmesi soluk görünür. Telefonunuz yeni bir Android sürümüne güncellenirse ya da eksik uygulamayı yüklerseniz NoteRecord bunu her açılışta kendisi denetler; özellik kendiliğinden kullanıma açılır, sizin bir şey yapmanız gerekmez.</li>
   <li><strong>Hatırlatma gelmiyor:</strong> Bildirim ve “Alarmlar ve hatırlatıcılar” iznini açın.</li>
   <li><strong>Yanlış dil:</strong> Mikrofon uygulamanın dilinde dinler. Başka dilde konuşmak için 🌐 ile dili değiştirin.</li>
   <li><strong>İzinler:</strong> Mikrofon (sesli komutlar), rehber ve telefon (arama ve acil durum), konum (yalnız acil durum), bildirim ve alarm (hatırlatmalar), takvim (yalnız telefon takvimiyle toplu aktarım), alarm (Saat uygulamasına alarm kurmak; sorulmaz). Reddedilen izni Android Ayarlar → Uygulamalar → NoteRecord → İzinler’den verebilirsiniz.</li>
