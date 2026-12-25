@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Konuşmayı yazıya dökme: toplantı ve ders notu | NoteRecord</title>
 <meta name="description" content="NoteRecord canlı not kayıt ile toplantıda ve derste konuşulanı cümle cümle yazıya döker; noktalama otomatik, 8 dil, temize çekme, özet ve PDF. Ücretsiz Android uygulaması.">
-<meta name="theme-color" content="#0B2552">
+<meta name="theme-color" content="#26215C">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://noterecord.github.io/konusmayi-yaziya-dokme.html">
 <link rel="alternate" hreflang="tr" href="https://noterecord.github.io/konusmayi-yaziya-dokme.html">
@@ -24,8 +24,8 @@
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NoteRecord","item":"https://noterecord.github.io/"},{"@type":"ListItem","position":2,"name":"Konuşmayı yazıya dökme: toplantı ve ders notu","item":"https://noterecord.github.io/konusmayi-yaziya-dokme.html"}]}
 </script>
 <style>
-:root{--zemin:#fff;--zemin2:#f3f7fc;--yazi:#12213a;--soluk:#4d5a70;--ana:#013678;--ana-ust:#fff;--vurgu:#0a6fa8;--cizgi:#dde6f2}
-@media (prefers-color-scheme:dark){:root{--zemin:#0f1724;--zemin2:#152033;--yazi:#e8eef7;--soluk:#a9b8cc;--ana:#6cc4ee;--ana-ust:#08203a;--vurgu:#8ed3f3;--cizgi:#26354d}}
+:root{--zemin:#fff;--zemin2:#f6f5ff;--yazi:#26215c;--soluk:#4c4682;--ana:#3c3489;--ana-ust:#fff;--vurgu:#534ab7;--cizgi:#dddafa}
+@media (prefers-color-scheme:dark){:root{--zemin:#26215c;--zemin2:#2d2769;--yazi:#eeedfe;--soluk:#cecbf6;--ana:#cecbf6;--ana-ust:#26215c;--vurgu:#cecbf6;--cizgi:#534ab7}}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--zemin);color:var(--yazi);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--vurgu)}
@@ -49,10 +49,10 @@ footer a{color:var(--soluk)}
 <body>
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <style>
-.nr-ust{--nz:#0B2552;--nz2:rgba(31,177,227,.2);--ny:#EAF2FC;--ns:#C9D4E6;--na:#1FB1E3;--nau:#0B2552;--nc:rgba(234,242,252,.25);
+.nr-ust{--nz:#26215C;--nz2:rgba(206,203,246,.2);--ny:#F1F0FE;--ns:#D5D2F2;--na:#CECBF6;--nau:#26215C;--nc:rgba(241,240,254,.25);
 position:sticky;top:0;z-index:50;background:var(--nz);
-border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
-/* 1.3.7 (kullanıcı isteği): ana sayfadaki gibi kapak şeridinin lacivertinde; açık ve koyu temada aynı. */
+border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ny)}
+/* 1.3.7 (kullanıcı isteği): ana sayfadaki gibi kapak şeridinin renginde; açık ve koyu temada aynı. */
 .nr-ust *{box-sizing:border-box}
 .nr-ust[data-dil="tr"] [lang="en"]:not([data-dil-sec]),.nr-ust[data-dil="en"] [lang="tr"]:not([data-dil-sec]){display:none}
 .nr-kap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:12px;height:60px}
@@ -69,12 +69,12 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 #nr-menu a{display:block;padding:12px 4px;color:var(--ny);text-decoration:none;font-weight:500;border-bottom:1px solid var(--nc)}
 #nr-menu li:last-child a{border-bottom:0}
 #nr-menu a{transition:background-color .15s,color .15s,box-shadow .15s}
-#nr-menu a:hover,#nr-menu a:focus-visible,#nr-menu a[aria-current="page"]{background:var(--nz2);color:#5FD0F5;box-shadow:inset 0 -3px 0 #1FB1E3}
+#nr-menu a:hover,#nr-menu a:focus-visible,#nr-menu a[aria-current="page"]{background:var(--nz2);color:#E4E2FB;box-shadow:inset 0 -3px 0 #CECBF6}
 #nr-menu a[aria-current="page"]{font-weight:700}
 .nr-dil a:hover{background:var(--nz2);color:#fff}
 .nr-menu-dugme:hover{background:var(--nz2)}
 @media (prefers-reduced-motion:reduce){#nr-menu a{transition:none}}
-.nr-ust :focus-visible{outline:3px solid #5FD0F5;outline-offset:2px;border-radius:6px}
+.nr-ust :focus-visible{outline:3px solid #E4E2FB;outline-offset:2px;border-radius:6px}
 @media (max-width:359px){.nr-ad{display:none}.nr-kap{gap:8px}}
 @media (min-width:1120px){.nr-menu-dugme{display:none}#nr-menu{position:static;display:flex;gap:2px;padding:0;border:0;background:transparent}
 #nr-menu a{border:0;padding:8px 9px;border-radius:8px;white-space:nowrap}#nr-menu a:hover{background:var(--nz2)}.nr-kap{gap:16px}}
@@ -135,11 +135,11 @@ border-bottom:1px solid #1d3d73;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h1>Konuşmayı yazıya dökme: toplantıyı ve dersi telefonda nota çevirin</h1>
 <p class="giris">Toplantıda, derste ya da sohbette not tutmakla uğraşmayın. NoteRecord’un <strong>Canlı not kayıt</strong> ekranı konuşulanı cümle cümle yazıya döker, noktalamayı kendisi koyar ve bitince hepsini tek not olarak kaydeder.</p>
 <h2>Nasıl kullanılır?</h2>
+<h3>Kendiliğinden başlar</h3>
 <ol>
-  <li>Ana ekranda <strong>Canlı not kayıt</strong> düğmesine dokunun.</li>
-  <li>Üstteki <strong>Konuşma dili</strong> kutusundan dili seçin: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça ya da Rusça.</li>
-  <li>Mikrofona dokunun ya da basılı tutun; konuşulanlar cümle cümle yazılır ve otomatik noktalanır.</li>
-  <li>Bitince durdurun; hepsi tek not olarak kaydedilir.</li>
+  <li>Ana ekranda “<strong>Canlı not başlat</strong>” deyin ya da <strong>☰ Menü → Canlı not kayıt</strong>’a dokunun. Konuşma dilini sorar: Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca, Arapça ya da Rusça.</li>
+  <li>Kayıt kendiliğinden başlar ve susulsa da sürer; konuşulanlar cümle cümle yazılır ve otomatik noktalanır.</li>
+  <li>“<strong>Notu bitir</strong>” deyin (İngilizce kayıtta “Stop notes”) ya da ■ düğmesine dokunun; hepsi tek not olarak kaydedilir.</li>
 </ol>
 <h2>Kayıttan sonra: temize çek, özetle, PDF</h2>
 <ul>
