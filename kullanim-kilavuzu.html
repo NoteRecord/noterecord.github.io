@@ -123,7 +123,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Sürüm 2.0.0 · Güncelleme: 25 Aralık 2026</p>
+<p class="tarih">Sürüm 2.0.1 · Güncelleme: 26 Aralık 2026</p>
 
 <p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
@@ -214,6 +214,16 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li><strong>Selam verirseniz</strong> (“Merhaba”) ya da “Ne yapabilirsin?” derseniz uygulama cevap verir ve dinlemeye devam eder; yeniden dokunmanız gerekmez.</li>
   <li><strong>Neler söyleyebilirim?</strong> Ana ekrandaki <strong>Örnek sesli komutlar</strong> konu konu örnek sözleri gösterir. Takvim, liste ve kayıt sayfalarında da o sayfanın işine yarayan sözler yazar; dokununca hepsi açılır. Aynı liste ⚙ Ayarlar → <strong>Sesli komutlar</strong>’dadır.</li>
   <li><strong>Menüleri sesle açma:</strong> Mikrofona menüde yazan adı söyleyin, o ekran açılır: “Genel ayarlar”, “Ses ve bildirim”, “Yardım ve belgeler”, “Tema”. “Aç” demeniz gerekmez. Sesle hiçbir şey silinmez; “Tüm verileri sil” yalnız düğmenin bulunduğu ekranı açar.</li>
+  <li><strong>Tek cümlede birkaç randevu:</strong> “Yarın üçte dişçi, cuma beşte toplantı” ya da “Salı ve perşembe saat 10’da fizik tedavi” deyin. NoteRecord hepsini alt alta gösterir ve bir kez sorar. “İkincisi altıda”, “yalnız birincisi” ya da “ikincisini çıkar” diyerek düzeltebilirsiniz. Her randevu 1 hak harcar.</li>
+  <li><strong>Tek cümlede farklı işler:</strong> “Yarın üçte dişçi yaz ve listeye süt ekle” ya da “Listeye ekmek ekle, sonra sabah yediye alarm kur” deyin. NoteRecord hepsini gösterip bir kez sorar; “yalnız birincisi” ya da “ikincisini çıkar” diyebilirsiniz. Her kayıt 1 hak harcar. “Not al” ile başlayan sözün tamamı not olur.</li>
+  <li><strong>Hesap ve kısa bilgi:</strong> “18 kere 25”, “1200’ün yüzde 20’si”, “5 mil kaç kilometre”, “yılbaşına kaç gün var” ya da “45 gün sonra hangi gün” deyin. İnternetsiz çalışır, kayıt oluşmaz, hak düşmez.</li>
+  <li><strong>Tatiller ve bayramlar:</strong> “Resmî tatil ne zaman”, “Ramazan Bayramı’na kaç gün var”, “2027 resmî tatilleri”, “cuma tatil mi” ya da “hafta sonuna kaç gün var” diye sorun. Randevu resmî tatile, iş randevusu hafta sonuna denk gelirse onaylamadan önce söylenir. “Ramazan Bayramı’nın ikinci günü üçte yemek” gibi tatil adıyla da randevu verebilirsiniz. Tatiller Türkiye içindir, dinî bayramlar 2035’e kadar Diyanet takvimine göredir; sonradan ilan edilen idari izinleri bilmez.</li>
+  <li><strong>Selamlaşma:</strong> “Günaydın”, “tünaydın”, “iyi akşamlar”, “kolay gelsin”, “iyi bayramlar” gibi sözlere günün saatine göre karşılık verir; iş bitince de iyi dilekle ayrılır.</li>
+  <li><strong>Sohbet:</strong> “Nasılsın”, “fıkra anlat”, “bugün günlerden ne”, “not mu randevu mu” gibi sözlere cevap verir; kayıt oluşmaz, hak düşmez. Hava durumu ya da müzik gibi yapamadığı bir şey isterseniz söyler ve not olarak kaydetmeyi sorar.</li>
+  <li><strong>NoteRecord AI:</strong> Söylediğinizin not, liste, randevu ya da alarm olduğunu anlamaya yardım eden küçük bir yapay zekâ modelidir. Telefonunuzda, internetsiz çalışır. Yapay zekâ yanılabilir, kontrol sizde olmalıdır: emin olmadığında sorar, kendi başına hiçbir şey silmez.</li>
+  <li><strong>Canlı notta İptal ve çıkış:</strong> Kayıt sürerken <strong>İptal</strong>’e basarsanız ya da ekrandan çıkmak isterseniz “Konuşma kaydedilsin mi?” diye sorulur. <strong>Geri dön</strong>’ü seçerseniz kayıt kaldığı yerden sürer. Durdur düğmesi sormadan kaydeder.</li>
+  <li><strong>Karşılıklı konuşmada İptal:</strong> Dinlerken <strong>İptal</strong>’e basarsanız o an söylenen atılır ve “Konuşma kaydedilsin mi?” diye sorulur. <strong>Geri dön</strong>’ü seçerseniz iki mikrofon parlar ve iki tarafta da kendi dilinde “Konuşmak için mikrofona basın” yazar; kim konuşacaksa kendi mikrofonuna basar.</li>
+  <li><strong>Canlı notu ya da karşılıklı konuşmayı sesle bitirme:</strong> “Bitir”, “sonlandır”, “durdur”, “stop”, “konuşmayı bitir”, “konuşmayı durdur”, “konuşmaya son ver”, “notu bitir” ya da “kaydı bitir” deyin. Yalnız bu söz söylenince biter; “projeyi yarın bitir” gibi bir cümle konuşmanın parçasıdır.</li>
   <li><strong>Alışveriş mi, not mu?</strong> “2 kg patates” ya da “maydanoz” gibi ikisi de olabilecek bir söz söylerseniz NoteRecord kaydetmeden önce sorar: “Alışveriş listesi” ya da “not” deyin.</li>
   <li><strong>Silmek</strong> sesle yapılmaz; kaydı Kayıtlarım’dan silersiniz.</li>
   <li><strong>Ne kadar bekler?</strong> “Evet” gibi tam cevaplarda hemen devam eder. Öteki cevaplarda yaklaşık 1 saniye, not yazdırırken 3, liste sayarken 4 saniye susmanızı bekler. Cümle yarım kalmışsa (“bugün akşam saat…”) biraz daha bekler. Hiç cevap vermezseniz mikrofon kapanır, soru ekranda kalır; mikrofona dokunup cevaplayabilirsiniz.</li>
