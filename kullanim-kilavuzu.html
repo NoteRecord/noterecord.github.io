@@ -126,7 +126,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kilavuz/kapak-tr.png" width="1600" height="500" alt="NoteRecord: Söyle, gerisini NoteRecord halletsin.">
 
 <h1>NoteRecord Kullanım Kılavuzu</h1>
-<p class="tarih">Sürüm 2.0.5 · Güncelleme: 31 Aralık 2026</p>
+<p class="tarih">Sürüm 2.0.6 · Güncelleme: 31 Aralık 2026</p>
 
 <p>NoteRecord, söylediğiniz cümleyi anlayıp not, alışveriş listesi ya da takvim randevusu olarak kaydeder; rehberdeki kişiyi arar, toplantıyı yazıya döker ve iki kişi arasında çeviri yapar. Bu kılavuz, uygulamayı kısaca ve adım adım anlatır.</p>
 
@@ -345,7 +345,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li><strong>⚙ Ayarlar → Dil paketleri ve Lang Pro → Lang Pro</strong>’dan konuşma tanıma modellerini (yaklaşık 606 MB) ve istediğiniz dillerin çeviri modellerini indirin. Boyut indirmeden önce gösterilir; Wi-Fi önerilir. İndirme sürerken ya da bağlantı beklenirken <strong>Vazgeç</strong>’e dokunarak durdurabilirsiniz.</li>
   <li>İngilizce için ayrı çeviri modeli gerekmez; diğer diller İngilizce üzerinden çevrilir. Model yoksa çeviri Google ML Kit ile yapılır.</li>
   <li>Dili sesten bulmak için tek seçenek vardır: <strong>⚙ Ayarlar → Konuşma ve ses → Konuşma dilini kendiliğinden algıla</strong> (varsayılan kapalı; seçili dil dinlenir). Açıkken Lang Pro varsa canlı not kayıtta Lang Pro, yoksa telefonun tanıyıcısı algılar (Türkçe ve İngilizce, Android 14 ve üstü). Aksanlı konuşmada yanılabilir.</li>
-  <li><strong>Modelleri sil</strong> onay sorar; notlarınız silinmez.</li>
+  <li>Tek bir modeli silmek için satırındaki <strong>çöp kutusu</strong> simgesine dokunun; onay sorulur. Silinen model kendiliğinden yeniden inmez, istediğinizde <strong>İndir</strong>’e dokunursunuz. <strong>Modelleri sil</strong> hepsini siler; o da onay sorar. Notlarınız silinmez.</li>
   <li>Lang Pro en az 6 GB bellek ve dotprod ile fp16 komutlarını destekleyen 64 bit işlemci ister (çoğu 2019 ve sonrası telefon; ör. Kirin 970 ve Snapdragon 835 desteklemez). Telefonunuz uygun değilse <strong>Desteklenen özellikler</strong> sayfası telefonunuzun değerlerini ve Lang Pro olmadan çalışan özellikleri gösterir.</li>
   <li>Modeller indikten sonra, her uygulama sürümünde bir kez, Lang Pro’yu kullanmadan önce uygulama onu arka planda birkaç saniye dener (konuşma tanıma ve bir çeviri). Sizin bir şey yapmanız gerekmez. Deneme bitene kadar telefonun kendi tanıyıcısı ve Google ML Kit kullanılır. Lang Pro çökerse, donarsa ya da çok yavaş kalırsa o telefonda kullanılmaz; uygulama kapanmaz ve eskisi gibi çalışır, <strong>Desteklenen özellikler</strong> sayfasında nedeni yazar. Orta hızlı telefonlarda yalnız hızlı model kullanılır. Yeni sürümde yeniden denenir.</li>
   <li>Lang Pro çalışırken uygulama art arda 2 kez kapanırsa Lang Pro o telefonda kapatılır ve yeni sürümde yeniden denenir.</li>
@@ -428,6 +428,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <ul>
   <li><strong>Ses tanınmıyor:</strong> İnterneti ve mikrofon iznini kontrol edin. Play Store’dan Google ve Speech Services by Google uygulamalarını güncelleyin.</li>
   <li><strong>Hangi telefonda çalışır:</strong> NoteRecord Android 7.0 ve üstünde çalışır. Bazı özellikler telefonda ayrıca bir parça ister: sesli komutlar, canlı not kayıt ve karşılıklı konuşma için konuşma tanıma hizmeti (Google uygulaması), sesli okuma için Speech Services by Google, alarm için Saat uygulaması, reklamla hak kazanma için Google Play Hizmetleri. <strong>Toplantı</strong> dinleme ortamı Android 13, konuşma dilini kendiliğinden algılama Android 14 ve üstünü ister. Telefonunuzda çalışmayanların listesi ve nedenleri <strong>⚙ Ayarlar → Yardım ve hakkında → Bu telefonda ne çalışır</strong>’dadır; konuşma tanıma yoksa mikrofon soluk görünür. Telefonunuz yeni bir Android sürümüne güncellenirse ya da eksik uygulamayı yüklerseniz NoteRecord bunu her açılışta kendisi denetler; özellik kendiliğinden kullanıma açılır, sizin bir şey yapmanız gerekmez.</li>
+  <li><strong>Yeni sürüm:</strong> Google Play’de yeni sürüm varsa uygulama açılınca ana ekranın altında <strong>Güncelle</strong> düğmesi çıkar. Dokununca yeni sürüm arka planda iner; inerken altta “Güncelleme arka planda iniyor” yazar ve uygulamayı kullanmaya devam edebilirsiniz. Bitince <strong>Yeniden başlat</strong>’a dokunun.</li>
   <li><strong>Hatırlatma gelmiyor:</strong> Bildirim ve “Alarmlar ve hatırlatıcılar” iznini açın.</li>
   <li><strong>Yanlış dil:</strong> Mikrofon uygulamanın dilinde dinler. Başka dilde konuşmak için <strong>☰ Menü → Uygulama dili</strong>’nden dili değiştirin.</li>
   <li><strong>İzinler:</strong> Mikrofon (sesli komutlar), rehber ve telefon (arama, numara kaydetme ve acil durum), konum (yalnız acil durum), bildirim ve alarm (hatırlatmalar), takvim (yalnız telefon takvimiyle toplu aktarım), alarm (Saat uygulamasına alarm kurmak; sorulmaz). Reddedilen izni Android Ayarlar → Uygulamalar → NoteRecord → İzinler’den verebilirsiniz.</li>

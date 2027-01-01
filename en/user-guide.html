@@ -125,7 +125,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <img class="kapak" src="kapak-en.png" width="1600" height="500" alt="NoteRecord: Say it once, NoteRecord sorts it out.">
 
 <h1>NoteRecord User Guide</h1>
-<p class="tarih">Version 2.0.5 · Updated: 31 December 2026</p>
+<p class="tarih">Version 2.0.6 · Updated: 31 December 2026</p>
 
 <p>NoteRecord understands what you say and saves it as a note, a shopping list or a calendar appointment. It can also call a contact, turn meetings into text and translate between two people. This guide explains the app briefly, step by step.</p>
 
@@ -344,7 +344,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
   <li>In <strong>⚙ Settings → Language packs and Lang Pro → Lang Pro</strong>, download the speech recognition models (about 606 MB) and the translation models for the languages you want. The size is shown before downloading; Wi-Fi is recommended. While it is downloading or waiting for a connection, tap <strong>Cancel</strong> to stop it.</li>
   <li>English needs no separate translation model; other languages are translated via English. Without a model, Google ML Kit translates.</li>
   <li>There is one option for detecting the language from voice: <strong>⚙ Settings → Speech and voice → Detect the spoken language automatically</strong> (off by default; the selected language is used). When on, Lang Pro detects it in live notes if available, otherwise the phone’s recognizer does (Turkish and English, Android 14 and later). It may be wrong with an accent.</li>
-  <li><strong>Delete models</strong> asks for confirmation; your notes aren’t deleted.</li>
+  <li>To delete a single model, tap the <strong>trash icon</strong> in its row; you’re asked to confirm. A deleted model doesn’t download again by itself; tap <strong>Download</strong> whenever you want it. <strong>Delete models</strong> removes all of them, also after confirmation. Your notes aren’t deleted.</li>
   <li>Lang Pro needs at least 6 GB of memory and a 64-bit processor with dotprod and fp16 instructions (most phones from 2019 on; e.g. Kirin 970 and Snapdragon 835 are not supported). If your phone doesn’t qualify, the <strong>Supported features</strong> page shows your phone’s values and the features that work without Lang Pro.</li>
   <li>After the models download, once per app version and before Lang Pro is used, the app tries it in the background for a few seconds (speech recognition and one translation). You don’t need to do anything. Until the test finishes, the phone’s own recognizer and Google ML Kit are used. If Lang Pro crashes, freezes or is too slow, it isn’t used on that phone; the app doesn’t close, works as before, and the <strong>Supported features</strong> page says why. On mid-speed phones only the fast model is used. It is tried again in the next version.</li>
   <li>If the app closes twice in a row while Lang Pro is running, Lang Pro is turned off on that phone and tried again in the next version.</li>
@@ -426,6 +426,7 @@ border-bottom:1px solid #3C3489;font:16px/1.6 system-ui,-apple-system,"Segoe UI"
 <h2 id="sorunlar">15. Common problems and permissions</h2>
 <ul>
   <li><strong>Speech not recognized:</strong> check the internet and the microphone permission. Update the Google and Speech Services by Google apps in the Play Store.</li>
+  <li><strong>New version:</strong> when Google Play has a new version, an <strong>Update</strong> button appears at the bottom of the main screen after you open the app. Tap it and the new version downloads in the background; while it does, the bottom of the screen says “The update is downloading in the background” and you can keep using the app. When it’s done, tap <strong>Restart</strong>.</li>
   <li><strong>Which phones:</strong> NoteRecord runs on Android 7.0 and later. Some features also need something on the phone: voice commands, live note-taking and two-way conversation need a speech recognition service (the Google app), reading aloud needs Speech Services by Google, alarms need a Clock app, and earning credits with ads needs Google Play services. The <strong>Meeting</strong> listening environment needs Android 13 and detecting the spoken language automatically needs Android 14 or later. <strong>⚙ Settings → Help and about → What works on this phone</strong> lists what doesn't work on your phone and why; if there is no speech recognition, the microphone looks faded. If your phone is updated to a new Android version or you install the missing app, NoteRecord checks this every time it opens; the feature becomes available by itself, with nothing for you to do.</li>
   <li><strong>Reminders don’t arrive:</strong> allow notifications and “Alarms and reminders”.</li>
   <li><strong>Wrong language:</strong> the microphone listens in the app language. To speak another language, change it in <strong>☰ Menu → App language</strong>.</li>
